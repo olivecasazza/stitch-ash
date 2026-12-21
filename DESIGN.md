@@ -401,27 +401,6 @@ warm-bone era.
 plain `rem` dimensions and belong to the same grid. `gutter` is fluid and
 lives here for the same reason `--text-display` does.
 
-## Motion
-
-Three durations, one easing. There is no spring, no bounce, no per-component
-timing.
-
-| Token | Value | Mirrored as | Used for |
-|---|---|---|---|
-| `transition-fast` | 120ms `ease` | `--transition-fast` | Product-card image swap, hover state |
-| `transition-base` | 200ms `ease` | `--transition-base` | Default state change |
-| `transition-slow` | 350ms `ease` | `--transition-slow` | Large surface changes only |
-
-Nothing exceeds 350ms. Motion never carries meaning on its own — it may
-confirm a state change, never be the only signal of one, and never blocks
-input.
-
-These have no frontmatter keys on purpose. The spec schema has no token type
-for a millisecond easing, and `spacing:` accepts only `px`/`rem` dimensions:
-`"120ms ease"` written there is **silently dropped** by the linter and the
-export, with no warning. Stating them here keeps them canonical without
-feeding the linter a value it cannot represent.
-
 ## Elevation & Depth
 
 **Flat.** No shadows on cards, modals, buttons, or focus. Hierarchy
@@ -512,6 +491,27 @@ Those two entries are a *vendor-emission tolerance*, not a design allowance —
 they exist because the only way to delete the bytes is to drop the plugin,
 which is a dependency change, not a CSS one. If the plugin is ever dropped,
 the entries and the override both go.
+
+## Motion
+
+Three durations, one easing. There is no spring, no bounce, no per-component
+timing.
+
+| Token | Value | Mirrored as | Used for |
+|---|---|---|---|
+| `transition-fast` | 120ms `ease` | `--transition-fast` | Product-card image swap, hover state |
+| `transition-base` | 200ms `ease` | `--transition-base` | Default state change |
+| `transition-slow` | 350ms `ease` | `--transition-slow` | Large surface changes only |
+
+Nothing exceeds 350ms. Motion never carries meaning on its own — it may
+confirm a state change, never be the only signal of one, and never blocks
+input.
+
+These have no frontmatter keys on purpose. The spec schema has no token type
+for a millisecond easing, and `spacing:` accepts only `px`/`rem` dimensions:
+`"120ms ease"` written there is **silently dropped** by the linter and the
+export, with no warning. Stating them here keeps them canonical without
+feeding the linter a value it cannot represent.
 
 ## Components
 
