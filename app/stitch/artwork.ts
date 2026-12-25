@@ -37,6 +37,9 @@ function circle(S: Settings, field?: Field): THREE.Group {
         group.add(m)
     }
     group.scale.setScalar(S.size / 2 / reach)
+    const box = new THREE.Box2(), k = group.scale.x
+    for (const ring of rings) box.union(ring.box)
+    group.userData.box = new THREE.Box2(box.min.multiplyScalar(k), box.max.multiplyScalar(k))
     return group
 }
 
@@ -55,12 +58,17 @@ function lines(rows: string[], S: Settings, field?: Field): THREE.Group {
     const k = S.size / (box.max.x - box.min.x), mid = box.getCenter(new THREE.Vector2())
     group.scale.setScalar(k)
     group.position.set(-mid.x * k, -mid.y * k, 0)
-    return new THREE.Group().add(group)
+    const placed = new THREE.Group().add(group)
+    placed.userData.box = new THREE.Box2(box.min.clone().sub(mid).multiplyScalar(k), box.max.clone().sub(mid).multiplyScalar(k))
+    return placed
 }
 
 /** The artwork a product carries, placed where its settings say. */
 export function artwork(S: Settings, field?: Field): THREE.Group {
     const g = S.art === 'circle' ? circle(S, field) : lines(S.art === 'name' ? ['stitch & ash'] : ['stitch', '& ash'], S, field)
+    g.name = 'artwork'
+    // what Studio needs to frame, move and re-sew it without rebuilding the product; `box` is the solid stitching, in cm
+    g.userData = { ...g.userData, field, size: S.size, scale: g.scale.x }
     g.position.set(S.artx, S.arty, 0)
     g.rotation.z = rad(S.arta)
     return g

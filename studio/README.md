@@ -5,10 +5,12 @@ A dev-only app for rendering our products: real pen strokes, sewn as thread, on 
 ```sh
 cd studio
 pnpm install
-pnpm dev      # panel on the right; drag turns, shift-drag pans, wheel zooms, H hides the panel
+pnpm dev      # panel on the right, H hides it
 pnpm check    # typecheck
 pnpm build    # dist/index.html, one file that opens straight from disk
 ```
+
+**Moving and resizing:** drag the design to move it, pull a corner (or scroll, or pinch) to resize it, arrow keys to nudge. Its frame turns solid when it is centred. Around it, drag turns the product, shift-drag pans and the wheel zooms.
 
 **Save** writes the sliders to `presets/<product>.json`, so a look is reviewed and versioned like code. **Download PNG** exports the framed square, with or without the background.
 
