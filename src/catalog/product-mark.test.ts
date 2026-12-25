@@ -30,7 +30,7 @@ const OPS_STATUS = /not yet available|image pending|coming soon/i;
 
 const SHIPPED_MARKUP = [
   "../../app/components/ProductCard.vue",
-  "../../app/pages/product/[handle].vue",
+  "../../app/components/product/Section.vue",
   "../../app/pages/collection/[handle].vue",
   "../../app/pages/index.vue",
 ];

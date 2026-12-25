@@ -51,8 +51,7 @@ const amount = computed(() => formatPriceAmount(props.price, locale.value))
     width: 100%;
     height: auto;
     aspect-ratio: 1;
-    object-fit: cover;
-    background: var(--charcoal);
+    object-fit: contain;
 }
 
 .product-card__line {
@@ -62,16 +61,11 @@ const amount = computed(() => formatPriceAmount(props.price, locale.value))
     min-height: 56px;
     border-block-end: var(--rule-stitch);
     font-size: var(--text-lg);
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
     transition: padding var(--transition-base);
 }
 
 .product-card__price {
     color: var(--grey-400);
-    font-feature-settings: 'tnum' 1;
-    letter-spacing: 0;
 }
 
 .product-card:is(:hover, :focus-visible) .product-card__line {

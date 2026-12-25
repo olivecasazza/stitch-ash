@@ -56,7 +56,7 @@ async function onSubmit() {
 
 <template>
   <main class="contact wrap--wide">
-    <h1 class="contact__title">Contact</h1>
+    <h1 class="page-title">Contact</h1>
 
     <form v-if="!success" class="contact__form" novalidate @submit.prevent="onSubmit">
       <label class="contact__field">
@@ -126,15 +126,6 @@ async function onSubmit() {
   max-width: 30rem;
 }
 
-.contact__title {
-  margin: 0;
-  font-size: var(--text-2xl);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  line-height: 1.1;
-  text-transform: uppercase;
-}
-
 .contact__form {
   display: grid;
   gap: var(--space-lg);
@@ -158,6 +149,13 @@ async function onSubmit() {
   background: var(--charcoal);
   color: var(--bone);
   font: inherit;
+}
+
+/* Below 16px, iOS zooms the page when a field is tapped. */
+@media (max-width: 720px) {
+  .contact__input {
+    font-size: 1rem;
+  }
 }
 
 .contact__input--area {

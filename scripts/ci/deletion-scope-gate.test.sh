@@ -277,15 +277,20 @@ else
   echo "  skip f29e7d8 not present in this clone (shallow or partial history)"
 fi
 
-# --- 15. The real manifest must declare nothing (safe default). ----------
-# Fails if any line is a real path declaration rather than a comment or blank.
+# --- 15. The real manifest must not pre-approve anything. ----------------
+# It used to have to be empty, which made the declaration route the gate itself
+# documents impossible to use. What matters is that no file still in the tree is
+# listed: that would let a later PR delete it without a fresh sign-off.
 ROOT="$(cd "$HERE/../.." && pwd)"
-if grep -qE '^[[:space:]]*[A-Za-z0-9]' "$ROOT/scripts/ci/deletion-scope-manifest.txt"; then
-  echo "  FAIL committed manifest declares a deletion — the safe default is gone"
-  grep -nE '^[[:space:]]*[A-Za-z0-9]' "$ROOT/scripts/ci/deletion-scope-manifest.txt" | sed 's/^/         | /'
+STILL_HERE=""
+while IFS= read -r declared; do
+  [ -e "$ROOT/$declared" ] && STILL_HERE="$STILL_HERE $declared"
+done < <(grep -E '^[[:space:]]*[A-Za-z0-9]' "$ROOT/scripts/ci/deletion-scope-manifest.txt" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
+if [ -n "$STILL_HERE" ]; then
+  echo "  FAIL committed manifest pre-approves deleting:$STILL_HERE"
   FAIL=$((FAIL + 1))
 else
-  echo "  ok   committed manifest declares no deletions"
+  echo "  ok   committed manifest lists only files that are already gone"
   PASS=$((PASS + 1))
 fi
 

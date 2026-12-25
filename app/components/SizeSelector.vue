@@ -1,120 +1,55 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{
-  sizes: string[]
-  modelValue?: string
-  name?: string
-}>(), {
-  modelValue: '',
-  name: 'size'
-})
-
-const emit = defineEmits<{
-  (e: 'update:modelValue', value: string): void
-}>()
-
-const selected = computed({
-  get: () => props.modelValue,
-  set: (val) => emit('update:modelValue', val)
-})
+defineProps<{ sizes: string[] }>()
+const chosen = defineModel<string>({ default: '' })
+const name = useId()
 </script>
 
 <template>
-  <fieldset class="size-selector">
-    <legend class="size-selector__legend">Size</legend>
-    <div class="size-selector__options">
-      <label
-        v-for="size in sizes"
-        :key="size"
-        class="size-selector__label"
-        :for="`size-${size.toLowerCase().replace(/\s+/g, '-')}`"
-      >
-        <input
-          class="size-selector__input"
-          type="radio"
-          :id="`size-${size.toLowerCase().replace(/\s+/g, '-')}`"
-          :name="name"
-          :value="size"
-          v-model="selected"
-        />
-        <span class="size-selector__swatch">{{ size }}</span>
-      </label>
-    </div>
+  <fieldset class="sizes">
+    <legend class="sr-only">Size</legend>
+    <label v-for="size in sizes" :key="size">
+      <input v-model="chosen" type="radio" :name="name" :value="size" class="sr-only">
+      <span>{{ size }}</span>
+    </label>
   </fieldset>
 </template>
 
 <style scoped>
-  .size-selector {
-    border: none;
-    padding: 0;
-    margin: 0;
-  }
+.sizes {
+  display: flex;
+  margin: 0 0 0 -0.6rem;
+  padding: 0;
+  border: 0;
+}
 
-  .size-selector__legend {
-    font-size: var(--text-sm);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--grey-400);
-    margin-block-end: var(--space-md);
-    padding: 0;
-  }
+.sizes label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 48px;
+  cursor: pointer;
+}
 
-  .size-selector__options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-  }
+.sizes span {
+  padding-block: 0.15em;
+  border-block-end: 2px dashed transparent;
+  color: var(--grey-400);
+  font-size: var(--text-lg);
+  transition: color var(--transition-base);
+}
 
-  /* Hide the native radio visually; keep it accessible */
-  .size-selector__input {
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
-    pointer-events: none;
-  }
+.sizes label:hover span,
+.sizes input:checked + span {
+  color: var(--white);
+}
 
-  .size-selector__label {
-    cursor: pointer;
-  }
+.sizes input:checked + span {
+  border-color: var(--bone);
+}
 
-  .size-selector__swatch {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 48px;
-    height: 48px;
-    padding-inline: var(--space-sm);
-    border: var(--rule-control);
-    font-size: var(--text-sm);
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--bone);
-    background: transparent;
-    transition:
-      border-color var(--transition-base),
-      background var(--transition-base),
-      color var(--transition-base);
-    border-radius: 0;
-  }
-
-  .size-selector__label:hover .size-selector__swatch {
-    border-color: var(--bone);
-  }
-
-  /* Checked state: white fill, dark text — 21:1 AA on black ground */
-  .size-selector__input:checked + .size-selector__swatch {
-    background: var(--white);
-    color: var(--ink-black);
-    border-color: var(--white);
-  }
-
-  /* Focus ring on swatch when input is focused. 1px stroke as declared,
-     4px offset per the `focus` token (STI-578). The swatch is the ring's
-     sibling target, not the focusable element, so the ring is drawn around
-     the visible control either way. */
-  .size-selector__input:focus-visible + .size-selector__swatch {
-    outline: 2px solid var(--focus);
-    outline-offset: 4px;
-  }
+.sizes input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
 </style>

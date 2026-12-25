@@ -38,6 +38,11 @@ onBeforeUnmount(() => {
     height: 100%;
     opacity: 0;
     pointer-events: none;
-    transition: opacity var(--transition-slow);
+    transition: opacity var(--transition-slow), filter var(--transition-slow);
+}
+
+/* An open piece stands in front of it. */
+.stitch-circle--behind {
+    filter: opacity(0.4);
 }
 </style>

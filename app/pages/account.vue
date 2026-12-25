@@ -10,7 +10,7 @@ useSeoMeta({ title: 'Orders — Stitch & Ash' })
 
 <template>
   <main class="account wrap--wide">
-    <h1 class="account__title">Orders</h1>
+    <h1 class="page-title">Orders</h1>
     <p>Sign in with the email from checkout to see status and tracking.</p>
     <a :href="CUSTOMER_ACCOUNT_URL" class="btn-primary">Open orders</a>
     <p class="account__help">Can’t find it? <NuxtLink to="/contact">Get in touch</NuxtLink>.</p>
@@ -28,15 +28,6 @@ useSeoMeta({ title: 'Orders — Stitch & Ash' })
 .account > p {
   max-width: 30rem;
   margin: 0;
-}
-
-.account__title {
-  margin: 0;
-  font-size: var(--text-2xl);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  line-height: 1.1;
-  text-transform: uppercase;
 }
 
 .account__help {

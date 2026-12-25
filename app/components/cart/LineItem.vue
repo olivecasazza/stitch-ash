@@ -216,13 +216,12 @@ async function onRemove() {
     width: 104px;
     aspect-ratio: 1;
     overflow: hidden;
-    background: var(--grey-950);
 }
 
 .line-item__image {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 .line-item__body {

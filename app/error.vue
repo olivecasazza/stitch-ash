@@ -56,7 +56,7 @@ watch(id, value => !value ? init().then(get) : get(), { immediate: true })
         <NuxtLayout circle>
             <main class="error-page wrap--wide">
                 <h1 class="sr-only">{{ props.error.statusCode }}</h1>
-                <p class="error-message">{{ errorMessage }}</p>
+                <p class="page-title error-message">{{ errorMessage }}</p>
                 <NuxtLink
                     :to="localePath('/')"
                     class="btn-primary"
@@ -72,14 +72,5 @@ watch(id, value => !value ? init().then(get) : get(), { immediate: true })
     justify-items: start;
     gap: var(--space-xl);
     padding-block-end: var(--section-xl);
-}
-
-.error-message {
-    margin: 0;
-    font-size: var(--text-2xl);
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    line-height: 1.1;
-    text-transform: uppercase;
 }
 </style>

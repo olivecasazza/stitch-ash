@@ -41,6 +41,7 @@ export function mountCircle(canvas: HTMLCanvasElement, preset: Partial<Settings>
     }
     let last = performance.now()
     renderer.setAnimationLoop((now) => {
+        if (now - last < 30) return // it turns too slowly for more than 30 frames a second to show
         const dt = Math.min(now - last, 100) / 1000
         last = now
         if (still.matches) return

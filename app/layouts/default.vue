@@ -12,7 +12,10 @@ const circle = computed(() => props.circle || route.meta.circle === true)
             href="#main-content"
             class="skip-link"
         >Skip to content</a>
-        <StitchCircle v-if="circle" />
+        <StitchCircle
+            v-if="circle"
+            :class="{ 'stitch-circle--behind': route.meta.landing && route.params.handle }"
+        />
         <Header />
         <div
             id="main-content"

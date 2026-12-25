@@ -81,10 +81,7 @@ useSeoMeta({
   align-items: center;
   gap: var(--space-sm);
   margin-block-end: var(--space-2xl);
-  font-family: var(--font-body);
   font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--grey-400);
 }
 
@@ -114,10 +111,8 @@ useSeoMeta({
 
 .blog-title {
   margin: 0 0 var(--space-3xl);
-  font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: -0.01em;
   color: var(--bone);
   line-height: 1.05;
 }
@@ -145,7 +140,6 @@ useSeoMeta({
 
 .blog-card__title {
   margin: 0 0 4px;
-  font-family: var(--font-display);
   font-weight: 500;
   font-size: var(--text-xl);
   color: var(--bone);
@@ -155,9 +149,7 @@ useSeoMeta({
   display: block;
   font-size: var(--text-xs);
   color: var(--grey-400);
-  letter-spacing: 0.04em;
   margin-block-end: 4px;
-  text-transform: uppercase;
 }
 
 .blog-card__excerpt {

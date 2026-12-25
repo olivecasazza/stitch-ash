@@ -43,7 +43,7 @@ const hasLines = computed(() => lines.value.length > 0)
 
 <template>
     <main class="cart wrap--wide">
-        <h1 class="cart__title">
+        <h1 class="page-title">
             {{ $t('cart.title') }}
         </h1>
 
@@ -72,7 +72,7 @@ const hasLines = computed(() => lines.value.length > 0)
                 {{ $t('cart.emptyTitle') }}
             </h2>
             <NuxtLink
-                :to="localePath('/shop')"
+                :to="localePath('/')"
                 class="btn-primary cart__empty-cta"
             >
                 {{ $t('cart.emptyAction') }}
@@ -166,15 +166,6 @@ const hasLines = computed(() => lines.value.length > 0)
 .cart > * {
   width: 100%;
   max-width: 40rem;
-}
-
-.cart__title {
-  margin: 0;
-  font-size: var(--text-2xl);
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  line-height: 1.1;
-  text-transform: uppercase;
 }
 
 .cart__count {
