@@ -11,7 +11,7 @@ const CONTROLS = [
     ['flourish', 'Lettering', 'Hairline sweeps', 0, 1, 0.01, 1],
     ['seed', 'Lettering', 'Writing', 1, 999, 1, 1],
 
-    ['size', 'Artwork', 'Size (cm)', 1, 45, 0.1, 1],
+    ['size', 'Artwork', 'Size (cm)', 1, 70, 0.1, 1],
     ['artx', 'Artwork', 'Across (cm)', -20, 20, 0.1, 1],
     ['arty', 'Artwork', 'Up (cm)', -30, 30, 0.1, 1],
     ['arta', 'Artwork', 'Angle', -180, 180, 1, 1],
