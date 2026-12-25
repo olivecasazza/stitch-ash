@@ -4,7 +4,7 @@
    Imported at the top of global.css — do not link directly.
 
    Compact monochrome minimal: pitch-black ground, achromatic grey hierarchy,
-   one typeface (Grenze) carrying everything, square edges everywhere,
+   one typeface (JetBrains Mono) carrying everything, square edges everywhere,
    hairline dividers in place of shadow.
 
    STI-446: each property below now names its DESIGN.md token in its own comment,
@@ -34,18 +34,18 @@
   --focus:        #FFFFFF; /* colors.focus — 2px solid square focus ring, 4px offset, no colour tint. */
 
   /* ─── Typography — one face does all the work ──────────────────────────── */
-  --font-body:    "Grenze", Georgia, serif;
-                  /* "Fallback stack" (Typography) — Georgia only until the face loads. */
+  --font-body:    "JetBrains Mono", monospace;
+                  /* "Fallback stack" (Typography) — the system mono only until the face loads. */
 
   /* Type scale — each step mirrors a typography: token of the same name.
-     Grenze throughout. */
-  --text-xs:      0.9375rem; /* typography.text-xs — 15px — small print */
-  --text-sm:      1rem;      /* typography.text-sm — 16px — secondary info */
-  --text-base:    1.125rem;  /* typography.text-base — 18px — body */
-  --text-lg:      1.25rem;   /* typography.text-lg — 20px — large body, buttons */
-  --text-xl:      1.5rem;    /* typography.text-xl — 24px — small headings */
-  --text-2xl:     2.125rem;  /* typography.text-2xl — 34px — page titles */
-  --text-3xl:     2.75rem;   /* typography.text-3xl — 44px — large headings */
+     JetBrains Mono throughout. */
+  --text-xs:      0.65625rem; /* typography.text-xs — 10.5px — small print */
+  --text-sm:      0.6875rem;      /* typography.text-sm — 11px — secondary info */
+  --text-base:    0.8125rem;  /* typography.text-base — 13px — body */
+  --text-lg:      0.875rem;   /* typography.text-lg — 14px — large body, buttons */
+  --text-xl:      1.125rem;    /* typography.text-xl — 18px — small headings */
+  --text-2xl:     1.5rem;  /* typography.text-2xl — 24px — page titles */
+  --text-3xl:     2rem;   /* typography.text-3xl — 32px — large headings */
   --text-display: clamp(2.5rem, 6vw + 1rem, 6.5rem);
                   /* "Hero display line" (Typography) — fluid, so it has no typography:
                      key; fontSize accepts only px/rem and a clamp() is a lint error. */

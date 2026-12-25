@@ -187,7 +187,7 @@ h1 {
     align-items: center;
     justify-content: space-between;
     height: var(--row);
-    font-size: clamp(1.375rem, 0.85rem + 1.4svh + 0.45vw, 2rem);
+    font-size: clamp(1.0625rem, 0.6rem + 0.8svh + 0.25vw, 1.25rem);
     transition: padding var(--transition-base), color var(--transition-base);
 }
 

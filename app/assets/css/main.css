@@ -10,7 +10,7 @@
  * response, so two builds of one commit shipped byte-different output and
  * nothing the live site served could identify which commit was deployed.
  *
- * @fontsource/grenze is pinned exactly in package.json and
+ * @fontsource/jetbrains-mono is pinned exactly in package.json and
  * integrity-hashed in pnpm-lock.yaml, so these two stylesheets are a pure
  * function of the repository. The weights match DESIGN.md `typography`, which
  * uses 400 and 500 only — adding a weight here means adding it to DESIGN.md
@@ -21,13 +21,13 @@
  * build-time non-determinism. See .github/workflows/pr-checks.yml, which
  * builds twice and fails on any artifact-hash difference.
  */
-@import "@fontsource/grenze/400.css";
-@import "@fontsource/grenze/500.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
 
 @theme {
-    --font-mono: 'Grenze', Georgia, serif;
-    --font-sans: 'Grenze', Georgia, serif;
-    --font-serif: 'Grenze', Georgia, serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-sans: 'JetBrains Mono', monospace;
+    --font-serif: 'JetBrains Mono', monospace;
 }
 
 @import "./tokens.css";

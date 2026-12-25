@@ -151,6 +151,13 @@ async function onSubmit() {
   font: inherit;
 }
 
+/* Below 16px, iOS zooms the page when a field is tapped. */
+@media (max-width: 720px) {
+  .contact__input {
+    font-size: 1rem;
+  }
+}
+
 .contact__input--area {
   min-height: 9rem;
   resize: vertical;

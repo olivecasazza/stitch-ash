@@ -12,7 +12,7 @@
  *       and every px/rem spacing value lands on the 4px grid
  *   3. every rounded.* value is mirrored to --radius-<key>, all zero
  *   4. the @nuxt/ui vendor bridge rounded.ui is zeroed in tokens.css (--ui-radius)
- *   5. typography font sizes all resolve in the tokens.css type scale, all Grenze
+ *   5. typography font sizes all resolve in the tokens.css type scale, all JetBrains Mono
  *   6. retired tokens stay retired, and no non-achromatic colour sneaks in (DT-2)
  *
  * Usage: pnpm design:drift
@@ -216,15 +216,15 @@ for (const [key, value] of designRounded) {
   }
 }
 
-// 5. typography -> type scale present in tokens.css, one face
+// 5. typography -> type scale present in tokens.css, mono only
 const cssFontSizes = new Set(
   [...tokens.entries()]
     .filter(([name]) => name.startsWith("--text-"))
     .map(([, value]) => value),
 );
 for (const [scale, fields] of designTypography) {
-  if (fields.fontFamily && !/Grenze/.test(fields.fontFamily)) {
-    fail("type-family", `typography.${scale} fontFamily is ${fields.fontFamily}, expected Grenze`);
+  if (fields.fontFamily && !/JetBrains Mono/.test(fields.fontFamily)) {
+    fail("type-family", `typography.${scale} fontFamily is ${fields.fontFamily}, expected JetBrains Mono`);
   }
   const size = fields.fontSize;
   if (size && !cssFontSizes.has(size)) {

@@ -14,25 +14,25 @@ colors:
   outline: "#5F5F5F"
   focus: "#FFFFFF"
 typography:
-  h1: { fontFamily: "Grenze", fontWeight: 400, fontSize: "2.75rem", lineHeight: 1.05, letterSpacing: "0em" }
-  h2: { fontFamily: "Grenze", fontWeight: 400, fontSize: "2.125rem", lineHeight: 1.1, letterSpacing: "0em" }
-  h3: { fontFamily: "Grenze", fontWeight: 400, fontSize: "1.5rem", lineHeight: 1.15, letterSpacing: "0em" }
-  body-lg: { fontFamily: "Grenze", fontWeight: 400, fontSize: "1.25rem", lineHeight: 1.55, letterSpacing: "0em" }
-  body: { fontFamily: "Grenze", fontWeight: 400, fontSize: "1.125rem", lineHeight: 1.55, letterSpacing: "0em" }
-  body-sm: { fontFamily: "Grenze", fontWeight: 400, fontSize: "1rem", lineHeight: 1.5, letterSpacing: "0em" }
-  label: { fontFamily: "Grenze", fontWeight: 400, fontSize: "0.9375rem", lineHeight: 1.3, letterSpacing: "0em", fontFeature: "'tnum' 1" }
-  numeric: { fontFamily: "Grenze", fontWeight: 500, fontSize: "1.125rem", lineHeight: 1.4, letterSpacing: "0em", fontFeature: "'tnum' 1" }
+  h1: { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "2rem", lineHeight: 1.05, letterSpacing: "0em" }
+  h2: { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "1.5rem", lineHeight: 1.1, letterSpacing: "0em" }
+  h3: { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "1.125rem", lineHeight: 1.15, letterSpacing: "0em" }
+  body-lg: { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "0.875rem", lineHeight: 1.55, letterSpacing: "0em" }
+  body: { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "0.8125rem", lineHeight: 1.55, letterSpacing: "0em" }
+  body-sm: { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "0.6875rem", lineHeight: 1.5, letterSpacing: "0em" }
+  label: { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "0.65625rem", lineHeight: 1.3, letterSpacing: "0em", fontFeature: "'tnum' 1" }
+  numeric: { fontFamily: "JetBrains Mono", fontWeight: 500, fontSize: "0.8125rem", lineHeight: 1.4, letterSpacing: "0em", fontFeature: "'tnum' 1" }
   # ── Type-scale steps (STI-446) ──────────────────────────────────────────────
   # tokens.css carries a --text-* step per size used by a component. The hero
   # --text-display clamp is fluid and is stated in prose under "Hero display line":
   # fontSize accepts only px/rem, so a clamp() here is a lint error.
-  text-xs:   { fontFamily: "Grenze", fontWeight: 400, fontSize: "0.9375rem", lineHeight: 1.3, letterSpacing: "0em", fontFeature: "'tnum' 1" }
-  text-sm:   { fontFamily: "Grenze", fontWeight: 400, fontSize: "1rem",   lineHeight: 1.5, letterSpacing: "0em" }
-  text-base: { fontFamily: "Grenze", fontWeight: 400, fontSize: "1.125rem", lineHeight: 1.55, letterSpacing: "0em" }
-  text-lg:   { fontFamily: "Grenze", fontWeight: 400, fontSize: "1.25rem", lineHeight: 1.55, letterSpacing: "0em" }
-  text-xl:   { fontFamily: "Grenze", fontWeight: 400, fontSize: "1.5rem",   lineHeight: 1.15, letterSpacing: "0em" }
-  text-2xl:  { fontFamily: "Grenze", fontWeight: 400, fontSize: "2.125rem",   lineHeight: 1.1,  letterSpacing: "0em" }
-  text-3xl:  { fontFamily: "Grenze", fontWeight: 400, fontSize: "2.75rem",    lineHeight: 1.05, letterSpacing: "0em" }
+  text-xs:   { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "0.65625rem", lineHeight: 1.3, letterSpacing: "0em", fontFeature: "'tnum' 1" }
+  text-sm:   { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "0.6875rem",   lineHeight: 1.5, letterSpacing: "0em" }
+  text-base: { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "0.8125rem", lineHeight: 1.55, letterSpacing: "0em" }
+  text-lg:   { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "0.875rem", lineHeight: 1.55, letterSpacing: "0em" }
+  text-xl:   { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "1.125rem",   lineHeight: 1.15, letterSpacing: "0em" }
+  text-2xl:  { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "1.5rem",   lineHeight: 1.1,  letterSpacing: "0em" }
+  text-3xl:  { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "2rem",    lineHeight: 1.05, letterSpacing: "0em" }
 spacing:
   # ── 4px base grid. `4xl`/`5xl` are the top of the scale (STI-446); the
   # section rhythm below is the same four values under the names
@@ -163,7 +163,7 @@ components:
 
 Stitch and Ash is a premium black-apparel label built around embroidered
 design. The UI is **compact monochrome minimal**: pitch-black ground, a flat
-achromatic grey hierarchy, **one typeface (Grenze) carrying everything
+achromatic grey hierarchy, **one typeface (JetBrains Mono) carrying everything
 from hero lines to body to price**, square edges everywhere, and hairline
 dividers in place of shadow. There is no editorial serif, no warm bone, no
 thread-gold accent, no rounded surfaces, no second typeface.
@@ -216,9 +216,9 @@ hue must be re-expressed through weight, underline, or border.
 
 ## Typography
 
-**One family does all the work: Grenze.** It is a reading face with the build of
-a blackletter, drawn with the same broad pen as the written name, so the page and
-the name look like one hand. It replaced JetBrains Mono on 2026-12-25.
+**One family does all the work: JetBrains Mono**, small and quiet beside the
+written name. Olive chose the face and the size on 2026-12-25 from twelve options
+on the real page.
 
 - **Case** is as written. No capitals for style, and no added letter-spacing: both
   made the shop read as a terminal.
@@ -226,8 +226,8 @@ the name look like one hand. It replaced JetBrains Mono on 2026-12-25.
   cart line's name. No italics.
 - **Size and grey** carry the hierarchy: names and prices large, facts in
   `grey-200`, their labels in `grey-400`.
-- **Grenze runs small for its point size**, so the scale starts at 15px and body
-  copy is 18px.
+- **Body copy is 13px**, product names 20px. Fields are 16px on phones, or iOS zooms
+  the page when one is tapped.
 
 ### Type scale (the `--text-*` steps)
 
@@ -236,7 +236,7 @@ The named roles (`h1`, `h2`, `h3`, `body-lg`, `body`, `body-sm`, `label`,
 same sizes under the names `tokens.css` mirrors, so every `--text-*` property
 traces to a key in this file: `text-xs` = `label`, `text-sm` = `body-sm`,
 `text-base` = `body`, `text-lg` = `body-lg`, `text-xl` = `h3`, `text-2xl` =
-`h2`, `text-3xl` = `h1`. In pixels: 15 / 16 / 18 / 20 / 24 / 34 / 44.
+`h2`, `text-3xl` = `h1`. In pixels: 10.5 / 11 / 13 / 14 / 18 / 24 / 32.
 
 ### Hero display line (`--text-display`)
 
@@ -246,7 +246,7 @@ error.
 
 ### Fallback stack (`--font-body`)
 
-`"Grenze", Georgia, serif`. Georgia only stands in while the face loads. If a
+`"JetBrains Mono", monospace`. The system mono only stands in while the face loads. If a
 screenshot shows it, the face failed to load and that is a bug.
 
 ### Scaled SVG text (the `viewBox` trap)
@@ -272,7 +272,7 @@ The rule, in both directions:
 - **The constraint is the rendered size, not the declared one.** For text set
   inside a scaled `viewBox`, size for the step that must appear on screen,
   divide by the scale factor, and round **up** to a whole user unit. The floor
-  of the ramp is 15px (`text-xs` = `label`), so no caption may render below it however the user units are spelled.
+  of the ramp is 10.5px (`text-xs` = `label`), so no caption may render below it however the user units are spelled.
 - **Decorative text may stay an attribute** when it is a logo lockup, a
   duplicate of a neighbouring text node, or otherwise carries no reading
   obligation — and it must never be the only copy of a string on the page.
@@ -647,7 +647,7 @@ policy is missing".
 
 **Don't**
 
-- Don't add a second typeface, and don't bring back a monospaced one.
+- Don't add a second typeface.
 - Don't reintroduce warm bone #F7F3EC, thread-gold #B08D57, ember
   #9F3A2F, or ash-silver #C0C0C0. These four tokens are explicitly
   retired — see the prior `Do's and Don'ts` for the rationale, which is
