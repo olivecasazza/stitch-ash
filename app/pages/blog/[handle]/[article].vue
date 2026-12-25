@@ -82,10 +82,7 @@ useSeoMeta({
   align-items: center;
   gap: var(--space-sm);
   margin-block-end: var(--space-2xl);
-  font-family: var(--font-body);
   font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--grey-400);
   flex-wrap: wrap;
 }
@@ -116,10 +113,8 @@ useSeoMeta({
 
 .article-title {
   margin: 0;
-  font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: -0.01em;
   color: var(--bone);
   line-height: 1.05;
 }
@@ -138,7 +133,6 @@ useSeoMeta({
 .article-body :deep(h2),
 .article-body :deep(h3),
 .article-body :deep(h4) {
-  font-family: var(--font-display);
   font-weight: 500;
   color: var(--bone);
   margin-block: var(--space-2xl) var(--space-lg);

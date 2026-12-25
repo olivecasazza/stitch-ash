@@ -182,6 +182,9 @@ nitro.hooks.hook('compiled', () => {
     },
 
     routeRules: {
+        // Everything for sale is on the landing. These are the addresses people and Shopify's own links use.
+        ...Object.fromEntries(['/shop', '/products', '/collections', '/collections/all'].map(path => [path, { redirect: '/' }])),
+
         // TEMPORARY: prerender disabled — pre-existing 500 on Cloudflare Pages worker
         // /': { prerender: true },
         // STI-271: legacy /products/<handle> -> canonical /product/<handle>

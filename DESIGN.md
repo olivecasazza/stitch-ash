@@ -14,29 +14,25 @@ colors:
   outline: "#5F5F5F"
   focus: "#FFFFFF"
 typography:
-  h1: { fontFamily: "JetBrains Mono", fontWeight: 500, fontSize: "2.5rem", lineHeight: 1.05, letterSpacing: "-0.02em" }
-  h2: { fontFamily: "JetBrains Mono", fontWeight: 500, fontSize: "1.75rem", lineHeight: 1.1, letterSpacing: "-0.01em" }
-  h3: { fontFamily: "JetBrains Mono", fontWeight: 500, fontSize: "1.25rem", lineHeight: 1.15, letterSpacing: "0em" }
-  body-lg: { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "0.9375rem", lineHeight: 1.55, letterSpacing: "0em" }
-  body: { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "0.8125rem", lineHeight: 1.55, letterSpacing: "0em" }
-  body-sm: { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "0.75rem", lineHeight: 1.5, letterSpacing: "0.02em" }
-  label: { fontFamily: "JetBrains Mono", fontWeight: 500, fontSize: "0.6875rem", lineHeight: 1.3, letterSpacing: "0.12em", fontFeature: "'tnum' 1" }
-  numeric: { fontFamily: "JetBrains Mono", fontWeight: 500, fontSize: "0.8125rem", lineHeight: 1.4, letterSpacing: "0em", fontFeature: "'tnum' 1" }
+  h1: { fontFamily: "Grenze", fontWeight: 400, fontSize: "2.75rem", lineHeight: 1.05, letterSpacing: "0em" }
+  h2: { fontFamily: "Grenze", fontWeight: 400, fontSize: "2.125rem", lineHeight: 1.1, letterSpacing: "0em" }
+  h3: { fontFamily: "Grenze", fontWeight: 400, fontSize: "1.5rem", lineHeight: 1.15, letterSpacing: "0em" }
+  body-lg: { fontFamily: "Grenze", fontWeight: 400, fontSize: "1.25rem", lineHeight: 1.55, letterSpacing: "0em" }
+  body: { fontFamily: "Grenze", fontWeight: 400, fontSize: "1.125rem", lineHeight: 1.55, letterSpacing: "0em" }
+  body-sm: { fontFamily: "Grenze", fontWeight: 400, fontSize: "1rem", lineHeight: 1.5, letterSpacing: "0em" }
+  label: { fontFamily: "Grenze", fontWeight: 400, fontSize: "0.9375rem", lineHeight: 1.3, letterSpacing: "0em", fontFeature: "'tnum' 1" }
+  numeric: { fontFamily: "Grenze", fontWeight: 500, fontSize: "1.125rem", lineHeight: 1.4, letterSpacing: "0em", fontFeature: "'tnum' 1" }
   # ── Type-scale steps (STI-446) ──────────────────────────────────────────────
-  # `tokens.css` carries a `--text-*` step per size used by a component, and
-  # `--font-display` / `--font-mono` as the two role aliases. The steps below
-  # are the same eight typographies under CSS-shaped names so that each
-  # `--text-*` property in the mirror has a named source token. One face:
-  # JetBrains Mono at every step. The hero `--text-display` clamp is fluid and
-  # is stated in prose under "Hero display line" — `fontSize` accepts only
-  # px/rem dimensions, so a `clamp()` here is a lint error, not a style choice.
-  text-xs:   { fontFamily: "JetBrains Mono", fontWeight: 500, fontSize: "0.6875rem", lineHeight: 1.3, letterSpacing: "0.12em", fontFeature: "'tnum' 1" }
-  text-sm:   { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "0.75rem",   lineHeight: 1.5, letterSpacing: "0.02em" }
-  text-base: { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "0.8125rem", lineHeight: 1.55, letterSpacing: "0em" }
-  text-lg:   { fontFamily: "JetBrains Mono", fontWeight: 400, fontSize: "0.9375rem", lineHeight: 1.55, letterSpacing: "0em" }
-  text-xl:   { fontFamily: "JetBrains Mono", fontWeight: 500, fontSize: "1.25rem",   lineHeight: 1.15, letterSpacing: "0em" }
-  text-2xl:  { fontFamily: "JetBrains Mono", fontWeight: 500, fontSize: "1.75rem",   lineHeight: 1.1,  letterSpacing: "-0.01em" }
-  text-3xl:  { fontFamily: "JetBrains Mono", fontWeight: 500, fontSize: "2.5rem",    lineHeight: 1.05, letterSpacing: "-0.02em" }
+  # tokens.css carries a --text-* step per size used by a component. The hero
+  # --text-display clamp is fluid and is stated in prose under "Hero display line":
+  # fontSize accepts only px/rem, so a clamp() here is a lint error.
+  text-xs:   { fontFamily: "Grenze", fontWeight: 400, fontSize: "0.9375rem", lineHeight: 1.3, letterSpacing: "0em", fontFeature: "'tnum' 1" }
+  text-sm:   { fontFamily: "Grenze", fontWeight: 400, fontSize: "1rem",   lineHeight: 1.5, letterSpacing: "0em" }
+  text-base: { fontFamily: "Grenze", fontWeight: 400, fontSize: "1.125rem", lineHeight: 1.55, letterSpacing: "0em" }
+  text-lg:   { fontFamily: "Grenze", fontWeight: 400, fontSize: "1.25rem", lineHeight: 1.55, letterSpacing: "0em" }
+  text-xl:   { fontFamily: "Grenze", fontWeight: 400, fontSize: "1.5rem",   lineHeight: 1.15, letterSpacing: "0em" }
+  text-2xl:  { fontFamily: "Grenze", fontWeight: 400, fontSize: "2.125rem",   lineHeight: 1.1,  letterSpacing: "0em" }
+  text-3xl:  { fontFamily: "Grenze", fontWeight: 400, fontSize: "2.75rem",    lineHeight: 1.05, letterSpacing: "0em" }
 spacing:
   # ── 4px base grid. `4xl`/`5xl` are the top of the scale (STI-446); the
   # section rhythm below is the same four values under the names
@@ -129,50 +125,6 @@ components:
   price:
     textColor:        "{colors.grey-200}"
     typography:       "{typography.numeric}"
-  accordion-body:
-    # The panel is transparent. It used to be `charcoal`, which put the body
-    # copy on a 12px inset slab while the summary sat at x=0 — the column
-    # then had two left edges, and six open sections stacked into slabs.
-    # Facts and labels now share one left edge; only the rules separate them.
-    backgroundColor: transparent
-    textColor:       "{colors.bone}"
-    # Body facts render at `text-base` (13px), not `body-sm` (12px). They are
-    # the substance of the page, and 12px read as a footnote to an 11px label.
-    typography:      "{typography.body}"
-    padding:         "0 0 16px"
-  # The `<summary>` is a DISCLOSURE CONTROL, not body copy, and is
-  # deliberately NOT covered by `accordion-body` (STI-521). It reads
-  # uppercase with an icon and must be the heavier of the two, or the panel
-  # it opens outweighs its own trigger. It is declared on `label` (500 /
-  # 11px / 0.12em), the system's control-voice step — the same step badges,
-  # buttons and form labels use — and NOT on `body-sm`. STI-515 shipped it
-  # on `body-sm` (400) as a temporary landing on the nearest declared step;
-  # that is superseded here.
-  #
-  # STI-659 ruled on the open naming question raised by STI-634 and the
-  # answer is (a): this stays a `typography.label` INSTANCE and gets no step
-  # of its own. The rule is settled by the type scale, not by taste — a
-  # "distinct" step would have to differ from `label` in some property, and
-  # every property is already the one that control voice wants: 500 weight
-  # over a 400 panel, 11px so the panel outweighs its trigger, 0.12em
-  # tracking, tabular figures, uppercase. A second step differing only in
-  # name would be a duplicate with a different key, and the type scale's
-  # stated invariant is one step per size. Declaring it here as a component
-  # that RESOLVES to `label` is what makes it traceable; a parallel step
-  # would make it a second source for the same 11px.
-  #
-  # Its hit height is set by `padding-block: spacing.lg` (16px) top and bottom
-  # over `label`'s 1.3 line-height at 11px: 46.3px, clearing the 44px
-  # minimum tap target. `spacing.md` (12px) gave 38.3px.
-  #
-  # Hover and focus are different states and are not merged: hover is a
-  # colour nudge to `grey-400` with no ring, and `:focus-visible` is the
-  # standard 2px `focus` ring at a 4px offset, with the label held at `bone`
-  # — dimming a label on focus reads as a disabled state.
-  accordion-summary:
-    textColor:       "{colors.bone}"
-    typography:      "{typography.label}"
-    rounded:         "{rounded.none}"
   # The header cart count chip. `numeric` is the system's count step and
   # carries `fontFeature: "'tnum' 1"`, which is the actual reason this is
   # `numeric` and not `label`: a bare integer must be tabular or the
@@ -181,15 +133,13 @@ components:
   # The `1.4em` min-width/height box is NOT the constraint — it is
   # expressed in `em` of the chip's own font-size, so it scales with the
   # type and stays valid at any step. STI-515 stepped the size DOWN to
-  # 11px to fit a fixed box that was never fixed. Use the full
-  # `numeric` 13px / 0.8125rem; the box follows it.
+  # `label` to fit a fixed box that was never fixed. Use the full
+  # `numeric` size; the box follows it.
   cart-pill-count:
     backgroundColor: "{colors.ink}"
     textColor:       "{colors.bone}"
     typography:      "{typography.numeric}"
     rounded:         "{rounded.none}"
-  accordion-icon:
-    textColor: "{colors.grey-400}"
   # ── Hairline rules (STI-446) ────────────────────────────────────────────────
   # The single allowed "depth" (see Elevation & Depth). `rule` is the standard
   # 1px divider in `border-rule`; `rule-light` is the same hairline with the
@@ -213,7 +163,7 @@ components:
 
 Stitch and Ash is a premium black-apparel label built around embroidered
 design. The UI is **compact monochrome minimal**: pitch-black ground, a flat
-achromatic grey hierarchy, **one typeface (JetBrains Mono) carrying everything
+achromatic grey hierarchy, **one typeface (Grenze) carrying everything
 from hero lines to body to price**, square edges everywhere, and hairline
 dividers in place of shadow. There is no editorial serif, no warm bone, no
 thread-gold accent, no rounded surfaces, no second typeface.
@@ -266,67 +216,38 @@ hue must be re-expressed through weight, underline, or border.
 
 ## Typography
 
-**One family does all the work.** JetBrains Mono, with tabular figures on
-every numeric and tracked uppercase on every label. The previous stack
-(Playfair Display + Inter + JetBrains Mono) collapses to a single mono
-face; nothing else reaches the surface.
+**One family does all the work: Grenze.** It is a reading face with the build of
+a blackletter, drawn with the same broad pen as the written name, so the page and
+the name look like one hand. It replaced JetBrains Mono on 2026-12-25.
 
-- **Display (`h1`, `h2`)** — JetBrains Mono 500 weight, tight `lineHeight`,
-  negative letter-spacing. Compact hero text — never editorial-feeling.
-- **Section heads (`h3`)** — 1.25rem, weight 500, no italics, no
-  decorative flourishes.
-- **Body (`body-lg`, `body`, `body-sm`)** — 12–15px range, 1.5 line-height,
-  plain. Bold is reserved for emphasis; underline or `text-transform:
-  uppercase` carries hierarchy instead.
-- **Labels (`label`)** — tracked uppercase at 11px, `font-feature: 'tnum'`
-  on by default. Used for nav, badges, captions, button text, form labels.
-- **Numbers (`numeric`)** — tabular figures; prices, sizes, SKUs, dates,
-  counts. Never proportional.
-
-`letter-spacing` stays negative on display, zero on body, positive on
-labels. The "editorial" feeling that previously lived in Playfair is now
-expressed through whitespace and rule lines alone.
+- **Case** is as written. No capitals for style, and no added letter-spacing: both
+  made the shop read as a terminal.
+- **Weight** is 400. 500 marks the one thing in a group that matters, such as a
+  cart line's name. No italics.
+- **Size and grey** carry the hierarchy: names and prices large, facts in
+  `grey-200`, their labels in `grey-400`.
+- **Grenze runs small for its point size**, so the scale starts at 15px and body
+  copy is 18px.
 
 ### Type scale (the `--text-*` steps)
 
-`typography:` above carries two parallel sets of names. The named roles
-(`h1`, `h2`, `h3`, `body-lg`, `body`, `body-sm`, `label`, `numeric`) are what
-components are described against; the `text-*` steps are the same eight
-typographies under the CSS-shaped names `tokens.css` mirrors, so every
-`--text-*` custom property traces to a key in this file rather than to a
-number written in a stylesheet. The two sets must not drift: `text-xs` =
-`label`, `text-sm` = `body-sm`, `text-base` = `body`, `text-lg` = `body-lg`,
-`text-xl` = `h3`, `text-2xl` = `h2`, `text-3xl` = `h1`.
-
-The size steps are 11 / 12 / 13 / 15 / 20 / 28 / 40px. There is no step
-between 15 and 20 or between 20 and 28; hierarchy inside a band is carried by
-weight and letter-spacing, not by a new size.
+The named roles (`h1`, `h2`, `h3`, `body-lg`, `body`, `body-sm`, `label`,
+`numeric`) are what components are described against. The `text-*` steps are the
+same sizes under the names `tokens.css` mirrors, so every `--text-*` property
+traces to a key in this file: `text-xs` = `label`, `text-sm` = `body-sm`,
+`text-base` = `body`, `text-lg` = `body-lg`, `text-xl` = `h3`, `text-2xl` =
+`h2`, `text-3xl` = `h1`. In pixels: 15 / 16 / 18 / 20 / 24 / 34 / 44.
 
 ### Hero display line (`--text-display`)
 
-The hero line is the one fluid type value in the system:
-`clamp(2.5rem, 6vw + 1rem, 6.5rem)` — 40px at the floor, 104px at the
-ceiling, tracking the viewport between. It is mirrored as `--text-display` and
-sits *above* `text-3xl` (`h1`) rather than replacing it: `--text-3xl` is the
-fixed page-heading size, `--text-display` is the hero only.
+The one fluid size: `clamp(2.5rem, 6vw + 1rem, 6.5rem)`. It has no `typography:`
+key because the spec types `fontSize` as px/rem, so a `clamp()` there is a lint
+error.
 
-It has no `typography:` key on purpose. The spec schema types `fontSize` as a
-Dimension (px/rem), so a `clamp()` there is a lint **error**, not a style
-choice. Stating it in prose is the only way to keep it canonical while
-linting at 0 errors.
+### Fallback stack (`--font-body`)
 
-### Mono fallback stack (`--font-mono`, `--font-display`)
-
-`--font-mono` is the face stack `"JetBrains Mono", "Fira Code", "Cascadia
-Code", "Consolas", monospace`; `--font-display` and `--font-body` both alias
-it. One brand face, so there is no display/body distinction to make — the two
-role aliases exist to mirror the historical names, not to permit a second
-typeface.
-
-Everything below JetBrains Mono is an *availability* fallback for a machine
-that lacks the brand face. A fallback rendering is a degraded state, not an
-approved one: if a screenshot shows Fira Code or Consolas, the face failed to
-load and that is a bug to fix, not a variant to accept.
+`"Grenze", Georgia, serif`. Georgia only stands in while the face loads. If a
+screenshot shows it, the face failed to load and that is a bug.
 
 ### Scaled SVG text (the `viewBox` trap)
 
@@ -351,8 +272,7 @@ The rule, in both directions:
 - **The constraint is the rendered size, not the declared one.** For text set
   inside a scaled `viewBox`, size for the step that must appear on screen,
   divide by the scale factor, and round **up** to a whole user unit. The floor
-  of the ramp is 11px (`text-xs` = `label`), so no tracked uppercase caption
-  may render below 11px however the user units are spelled.
+  of the ramp is 15px (`text-xs` = `label`), so no caption may render below it however the user units are spelled.
 - **Decorative text may stay an attribute** when it is a logo lockup, a
   duplicate of a neighbouring text node, or otherwise carries no reading
   obligation — and it must never be the only copy of a string on the page.
@@ -427,7 +347,7 @@ Three named shorthands, all 1px. They exist so a border is never typed as a
 raw `border` declaration at the call site:
 
 - `rule` — `1px solid var(--border-rule)`. The standard divider: table rows,
-  accordion edges, section breaks.
+  section breaks.
 - `rule-light` — the same hairline with the colour expressed as
   `color-mix(in srgb, var(--border-rule) 100%, transparent)`. At 100% it
   renders identically to `rule`; the explicit form is what stops a future
@@ -558,19 +478,27 @@ pointer, holds still under `prefers-reduced-motion`, and if it cannot be drawn
 the page is plain black.
 
 ### Product tile
-A square picture, then name and price on one line closed by `rule-stitch`. No
-plate, badge, spec line or quick add. The whole tile is one link.
+A picture with no background, then name and price on one line closed by
+`rule-stitch`. No plate, badge, spec line or quick add. The whole tile is one link.
 
-### Product page
-Picture left, facts right, sized so both fit under the header at 1440x900. One
-column below 768px, picture first.
+### An open piece
+There is no separate product page. A piece opens under its row on the landing, and
+pressing the row again closes it. It has its own address, `/product/<handle>`, so it
+can be shared and the back button works.
 
-- **Pictures** are the Studio renderings, and the page says "Rendering" beneath
-  them. When a piece has photographs in Shopify, delete its `renders` in
+- **Order:** facts, then sizes and the button on one line. On a phone, sizes and
+  button come first. Nothing folds away.
+- **Picture** stands beside the column, in front of the circle, which dims to 40%.
+  On a phone it sits between the row and the facts.
+- **Pictures** are Studio exports with no background, and the page says "Rendering"
+  beneath them. When a piece has photographs in Shopify, delete its `renders` in
   `app/data/products.ts` and the photographs take over.
-- **Order:** name, price, size, button, details. One left edge, 24px steps.
+- **Match what ships:** the hoodie is modelled on the blank's own size chart, and
+  the hoodie, patch and landing circle use the same lettering settings.
+- **Sizes** are plain letters; the chosen one is white with a dashed underline.
 - **Button** reads "Add to cart". Disabled, it reads "Sold out", or "Unavailable"
   when the store cannot be reached. Nothing else.
+- `/shop`, `/products` and `/collections` go to the landing.
 
 ### Product copy
 Product copy is a spec sheet, not prose. It states what the thing is; it
@@ -579,8 +507,8 @@ does not sell it.
 - **Format** — the Shopify description (`bodyHtml` in
   `catalog/products/*.yaml`) is one or more `<h3>Label</h3>` +
   `<ul><li>line</li>…</ul>` pairs and nothing else. No `<p>`, no prose.
-- **Place** — the PDP shows no description block. The details expander is
-  the only place product facts live, one panel per section.
+- **Place** — under the piece's row on the landing, one line per section, all
+  of it showing.
 - **Label** — one of Material, Fit, Construction, Embroidery, Size,
   Application, Care, Shipping & Returns. Nothing else.
 - **Limits** — at most 7 sections per product, at most 4 lines per section.
@@ -595,11 +523,11 @@ does not sell it.
   labels, limits, line rules and uniqueness, and on any drift between the
   catalog YAML and the static mirror in `app/data/products.ts`.
 
-Example (sku-001), as the expander sections read:
+Example (sku-001), as the lines read:
 
 ```
 Material — Heavyweight fleece.
-Fit — Oversized.
+Fit — Dropped shoulder.
 Embroidery — Grey thread on black. / Large circle on the back.
 Care — Cold wash, inside out. / Tumble dry low or hang. / Do not dry-clean.
 Shipping & Returns — Made to order. / Tracked shipping. / [returns lines — see below]
@@ -677,15 +605,7 @@ policy is missing".
 - The current page is marked by a dashed underline, never a pill.
 
 ### Badges
-- Transparent fill, hairline `primary` border, tracked-uppercase `label`
-  typography, `0px 8px` padding. Used for `EMBROIDERED`, `LIMITED RUN`,
-  `LOW STOCK`, `MADE TO ORDER`. The padding is grid-pure and reads as a
-  tag rather than a pill: `label` is 11px / 1.3, so its own leading already
-  supplies the breathing room, and a vertical pad on top of it would spend
-  vertical space on a micro-label that is meant to sit quietly on a product
-  card. The inline step is `8px`, not `4px`, because `0.12em` tracking on
-  uppercase needs the extra inline room; `4px` would crowd the tracked
-  edge against the hairline.
+- Transparent fill, hairline `primary` border, `label` type, `0px 8px` padding.
 - The boundary is `1px solid var(--primary)` — the `rule` shorthand's
   colour, not `rule-control`. `rule-control` is reserved for form
   controls that must clear SC 1.4.11 3:1; a badge is a decorative
@@ -699,48 +619,6 @@ policy is missing".
   deleted, not reconciled — two declarations of the same class that
   disagree is a defect regardless of which one wins the cascade.
 
-### Accordion
-- The expander is the **only** place a product's facts live. There is no
-  separate description block on the PDP: sections come from Shopify's
-  `descriptionHtml` via `specSections` (Material / Fit / Construction /
-  Embroidery / Size / Application / Care / Shipping & Returns), with a
-  static mirror in `app/data/products.ts` for a product that has no
-  description yet.
-- **The panel is transparent and flush with the summary.** It is not
-  `charcoal` and it is not inset. An inset slab gave the column two left
-  edges — labels at x=0, facts 12px in — and turned six open sections into
-  stacked slabs. Labels and lines now share one left edge; the hairlines
-  do the separating. Padding is `0 0 16px`.
-- Facts render at `text-base` (13px), not `text-sm` (12px): they are the
-  substance of the page, and 12px read as a footnote.
-- The `<summary>` is a disclosure control, not body copy. It is declared
-  on `components.accordion-summary` → `typography.label` (500 / 11px /
-  0.12em), the system's control-voice step, and is deliberately **not**
-  covered by `components.accordion-body`. A 400-weight trigger under a
-  400-weight panel reads as body copy and the panel outweighs its own
-  trigger. The label is 11px; that narrowing is intended.
-- Hover and focus are separate states, not one rule. `:hover` is a
-  colour nudge to `grey-400` with **no ring** — a mouse user should not
-  get a focus affordance. `:focus-visible` is the standard 2px `focus`
-  ring at a 4px offset, and holds the label at `bone`; dimming a label on
-  focus reads as a disabled state. The one link in the expander
-  (Shipping & Returns → Contact) follows the same ring rule and sits on
-  the same left edge as everything else.
-- The summary's hit height is **46.3px** (`padding-block: spacing.lg`,
-  16px top and bottom, over `label`'s 1.3 line-height at 11px), clearing
-  the 44px minimum tap target. `spacing.md` gave 38.3px.
-- The **first section is open by default** — Material, the most relevant
-  fact — and nothing else sets `open`.
-- **Empty renders nothing.** With zero sections the component emits no
-  markup at all, and the PDP hides the heading and wrapper too, so no
-  orphan hairline is drawn.
-- The panel animates via `::details-content` on `height` and
-  `content-visibility` (`allow-discrete`) over `transition-base`, with
-  `interpolate-size: allow-keywords` scoped to `.accordion`, so the panel
-  and the chevron rotate on the same duration instead of the panel
-  snapping under a rotating chevron. Under
-  `prefers-reduced-motion: reduce` every transition here is `none`.
-  Browsers without `::details-content` simply snap.
 
 ## Do's and Don'ts
 
@@ -769,9 +647,7 @@ policy is missing".
 
 **Don't**
 
-- Don't bring back Playfair Display, Inter, or any non-monospace face at
-  the surface level. Inter remains an internal fallback for pathological
-  glyphs only; it does not appear in typography tokens.
+- Don't add a second typeface, and don't bring back a monospaced one.
 - Don't reintroduce warm bone #F7F3EC, thread-gold #B08D57, ember
   #9F3A2F, or ash-silver #C0C0C0. These four tokens are explicitly
   retired — see the prior `Do's and Don'ts` for the rationale, which is
@@ -780,10 +656,8 @@ policy is missing".
   `rounded:` key in this seed is `"0"`; future keys must also be `"0"`.
 - Don't bring back the section eyebrow or kicker, or the deleted
   `components.eyebrow` token that carried it. The step is retired, not
-  deprecated: a section's heading carries its own weight, and a tracked
-  uppercase line above it only re-states the heading in quieter type. The
-  11px micro-label is `label`'s size, and duplicating it per section is how
-  the undeclared-drift this token closed came back.
+  deprecated: a section's heading carries its own weight, and a small
+  line above it only re-states the heading in quieter type.
 - Don't adopt prose styling (`prose` / `Prose`) without `rounded.prose`
   mirrored into `tokens.css` first. `@tailwindcss/typography`'s `.375rem`
   pre and `.3125rem` kbd corners are the vendor's default, not a design

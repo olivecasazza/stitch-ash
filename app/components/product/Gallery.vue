@@ -62,8 +62,7 @@ watch(() => props.pictures, () => shown.value = 0)
     width: 100%;
     height: auto;
     aspect-ratio: 1;
-    object-fit: cover;
-    background: var(--charcoal);
+    object-fit: contain;
 }
 
 .gallery__foot {
@@ -99,6 +98,6 @@ watch(() => props.pictures, () => shown.value = 0)
 .gallery__note {
     margin-inline-start: auto;
     color: var(--grey-400);
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
 }
 </style>

@@ -82,7 +82,7 @@ const checkoutReady = computed(() => !loading.value && lines.value.length > 0)
       description: 'sr-only',
       // The slideover title is a control-face label, not a heading: 11px /
       // 500 / 0.12em / uppercase on bone (14.3:1 on charcoal).
-      title: 'text-[var(--bone)] text-[length:var(--text-xs)] font-medium tracking-[0.12em] uppercase',
+      title: 'text-[var(--bone)] text-[length:var(--text-base)] font-medium',
       content: 'cart-panel',
     }"
   >
@@ -122,7 +122,7 @@ const checkoutReady = computed(() => !loading.value && lines.value.length > 0)
                  below supplies the focus outline. -->
             <button
               type="button"
-              class="shrink-0 inline-flex items-center justify-center min-h-11 min-w-11 px-2 text-[var(--bone)] text-[length:var(--text-xs)] font-medium tracking-[0.12em] uppercase underline-offset-4 enabled:hover:underline disabled:text-[var(--grey-400)]"
+              class="shrink-0 inline-flex items-center justify-center min-h-11 min-w-11 px-2 text-[var(--bone)] text-[length:var(--text-base)] font-medium underline-offset-4 enabled:hover:underline disabled:text-[var(--grey-400)]"
               :disabled="row.removed.undoing"
               @click="undo(row.id)"
             >
@@ -136,7 +136,7 @@ const checkoutReady = computed(() => !loading.value && lines.value.length > 0)
            Pending undo rows hold it off until they expire. -->
       <p
         v-if="rows.length === 0"
-        class="my-auto text-center text-[var(--grey-400)] text-[length:var(--text-xs)] font-medium tracking-[0.12em] uppercase"
+        class="my-auto text-center text-[var(--grey-400)] text-[length:var(--text-base)] font-medium"
       >
         {{ $t('cart.empty') }}
       </p>
@@ -168,7 +168,7 @@ const checkoutReady = computed(() => !loading.value && lines.value.length > 0)
           v-if="subtotal"
           class="flex items-center justify-between gap-3 w-full"
         >
-          <p class="text-[var(--grey-400)] text-[length:var(--text-xs)] font-medium tracking-[0.12em] uppercase">
+          <p class="text-[var(--grey-400)] text-[length:var(--text-base)] font-medium">
             {{ $t('cart.subtotal') }}
           </p>
 
@@ -194,7 +194,7 @@ const checkoutReady = computed(() => !loading.value && lines.value.length > 0)
           :label="$t('cart.checkout')"
           trailing-icon="i-lucide-arrow-right"
           :ui="{
-            base: 'w-full justify-center min-h-11 rounded-none shadow-none ring-0 bg-[var(--white)] text-[var(--ink-black)] hover:bg-[var(--white)] hover:text-[var(--ink-black)] active:bg-[var(--white)] active:text-[var(--ink-black)] px-4 py-3 text-[length:var(--text-xs)] font-medium tracking-[0.12em] uppercase',
+            base: 'w-full justify-center min-h-11 rounded-none shadow-none ring-0 bg-[var(--white)] text-[var(--ink-black)] hover:bg-[var(--white)] hover:text-[var(--ink-black)] active:bg-[var(--white)] active:text-[var(--ink-black)] px-4 py-3 text-[length:var(--text-base)] font-medium',
             trailingIcon: 'size-4',
           }"
         />
@@ -205,7 +205,7 @@ const checkoutReady = computed(() => !loading.value && lines.value.length > 0)
           disabled
           :label="$t('cart.checkout')"
           :ui="{
-            base: 'w-full justify-center min-h-11 rounded-none shadow-none ring-0 bg-[var(--white)] text-[var(--ink-black)] hover:bg-[var(--white)] hover:text-[var(--ink-black)] active:bg-[var(--white)] active:text-[var(--ink-black)] px-4 py-3 text-[length:var(--text-xs)] font-medium tracking-[0.12em] uppercase',
+            base: 'w-full justify-center min-h-11 rounded-none shadow-none ring-0 bg-[var(--white)] text-[var(--ink-black)] hover:bg-[var(--white)] hover:text-[var(--ink-black)] active:bg-[var(--white)] active:text-[var(--ink-black)] px-4 py-3 text-[length:var(--text-base)] font-medium',
           }"
         />
       </div>

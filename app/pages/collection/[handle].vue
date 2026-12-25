@@ -94,10 +94,7 @@ useSeoMeta({
   align-items: center;
   gap: var(--space-sm);
   margin-block-end: var(--space-2xl);
-  font-family: var(--font-body);
   font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--grey-400);
 }
 
@@ -127,10 +124,8 @@ useSeoMeta({
 
 .collection-title {
   margin: 0 0 var(--space-xl);
-  font-family: var(--font-display);
   font-weight: 500;
   font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: -0.01em;
   color: var(--bone);
   line-height: 1.05;
 }

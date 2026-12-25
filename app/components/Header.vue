@@ -3,7 +3,7 @@ const { quantity } = useCart()
 const localePath = useLocalePath()
 const route = useRoute()
 
-const home = computed(() => route.path === localePath('/'))
+const home = computed(() => route.meta.landing === true)
 const cartLabel = computed(() => `Cart, ${quantity.value ?? 0} items`)
 </script>
 
@@ -24,7 +24,7 @@ const cartLabel = computed(() => `Cart, ${quantity.value ?? 0} items`)
         >
             <NuxtLink
                 v-if="!home"
-                :to="localePath('/shop')"
+                :to="localePath('/')"
             >Shop</NuxtLink>
             <NuxtLink :to="localePath('/contact')">Contact</NuxtLink>
             <NuxtLink
@@ -70,10 +70,7 @@ const cartLabel = computed(() => `Cart, ${quantity.value ?? 0} items`)
     display: flex;
     gap: clamp(1rem, 2vw, 1.75rem);
     margin-inline-start: auto;
-    font-size: var(--text-xs);
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: var(--text-base);
 }
 
 .site-header__nav a {

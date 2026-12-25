@@ -4,7 +4,7 @@
    Imported at the top of global.css — do not link directly.
 
    Compact monochrome minimal: pitch-black ground, achromatic grey hierarchy,
-   one typeface (JetBrains Mono) carrying everything, square edges everywhere,
+   one typeface (Grenze) carrying everything, square edges everywhere,
    hairline dividers in place of shadow.
 
    STI-446: each property below now names its DESIGN.md token in its own comment,
@@ -34,23 +34,18 @@
   --focus:        #FFFFFF; /* colors.focus — 2px solid square focus ring, 4px offset, no colour tint. */
 
   /* ─── Typography — one face does all the work ──────────────────────────── */
-  --font-mono:    "JetBrains Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
-                  /* "Mono fallback stack" (Typography) — availability fallbacks below
-                     JetBrains Mono, never an approved alternative face. */
-  --font-body:    var(--font-mono);
-                  /* "Mono fallback stack" (Typography) — role alias of the single brand face. */
-  --font-display: var(--font-mono);
-                  /* "Mono fallback stack" (Typography) — role alias; display is mono, never a serif. */
+  --font-body:    "Grenze", Georgia, serif;
+                  /* "Fallback stack" (Typography) — Georgia only until the face loads. */
 
   /* Type scale — each step mirrors a typography: token of the same name.
-     JetBrains Mono throughout; tabular figures on every numeric. */
-  --text-xs:      0.6875rem; /* typography.text-xs   — 11px — tracked uppercase labels */
-  --text-sm:      0.75rem;   /* typography.text-sm   — 12px — secondary info */
-  --text-base:    0.8125rem; /* typography.text-base — 13px — body */
-  --text-lg:      0.9375rem; /* typography.text-lg   — 15px — large body */
-  --text-xl:      1.25rem;   /* typography.text-xl   — 20px — small headings */
-  --text-2xl:     1.75rem;   /* typography.text-2xl  — 28px — section headings */
-  --text-3xl:     2.5rem;    /* typography.text-3xl  — 40px — page headings */
+     Grenze throughout. */
+  --text-xs:      0.9375rem; /* typography.text-xs — 15px — small print */
+  --text-sm:      1rem;      /* typography.text-sm — 16px — secondary info */
+  --text-base:    1.125rem;  /* typography.text-base — 18px — body */
+  --text-lg:      1.25rem;   /* typography.text-lg — 20px — large body, buttons */
+  --text-xl:      1.5rem;    /* typography.text-xl — 24px — small headings */
+  --text-2xl:     2.125rem;  /* typography.text-2xl — 34px — page titles */
+  --text-3xl:     2.75rem;   /* typography.text-3xl — 44px — large headings */
   --text-display: clamp(2.5rem, 6vw + 1rem, 6.5rem);
                   /* "Hero display line" (Typography) — fluid, so it has no typography:
                      key; fontSize accepts only px/rem and a clamp() is a lint error. */
@@ -160,11 +155,6 @@
   --ui-color-neutral-900: var(--white);        /* colors.white */
 
   /* ─── Component tokens ───────────────────────────────────────────────────── */
-  --accordion-body-bg:     transparent;     /* components.accordion-body.backgroundColor */
-  --accordion-body-text:  var(--bone);      /* components.accordion-body.textColor */
-  --accordion-icon:       var(--grey-400);  /* components.accordion-icon.textColor */
-
-  /* ─── Shadow — flat. No shadow tokens. ─────────────────────────────────── */
 
   /* ─── Transitions ──────────────────────────────────────────────────────── */
   /* "Motion" (Motion). Millisecond easings have no frontmatter token type and

@@ -32,7 +32,7 @@ import {
 /** Every route that can render a customer-facing 404. */
 const NOT_FOUND_ROUTES = [
     'app/pages/collection/[handle].vue',
-    'app/pages/product/[handle].vue',
+    'app/pages/index.vue',
     'app/pages/blog/[handle]/index.vue',
     'app/pages/blog/[handle]/[article].vue',
 ] as const
@@ -292,7 +292,7 @@ test('the shipped error page routes every 404 through the scrub', () => {
     )
 
     // The rendered element must be the scrubbed value.
-    const messageElement = errorPage.match(/<p[^>]*class="error-message"[^>]*>([\s\S]*?)<\/p>/)
+    const messageElement = errorPage.match(/<p[^>]*class="[^"]*\berror-message"[^>]*>([\s\S]*?)<\/p>/)
     assert.notEqual(messageElement, null, 'app/error.vue no longer renders an .error-message element')
     assert.match(
         messageElement![1]!.trim(),

@@ -40,7 +40,7 @@ export const PRODUCTS: StaticProduct[] = [
         price: 110,
         details: [
             { label: 'Material', lines: ['Heavyweight fleece.'] },
-            { label: 'Fit', lines: ['Oversized.'] },
+            { label: 'Fit', lines: ['Dropped shoulder.'] },
             { label: 'Embroidery', lines: ['Grey thread on black.', 'Large circle on the back.'] },
             { label: 'Care', lines: ['Cold wash, inside out.', 'Tumble dry low or hang.', 'Do not dry-clean.'] },
             { label: 'Shipping & Returns', lines: ['Made to order.', 'Tracked shipping.', 'No returns. Faulty or wrong items replaced.'] },
@@ -74,7 +74,7 @@ export const PRODUCTS: StaticProduct[] = [
         price: 6,
         details: [
             { label: 'Material', lines: ['Black twill.', 'Corded edge.'] },
-            { label: 'Size', lines: ['6 × 6 cm design area.'] },
+            { label: 'Size', lines: ['Round, 9 cm across.'] },
             { label: 'Embroidery', lines: ['Grey thread on black.'] },
             { label: 'Application', lines: ['Adhesive back, or sew on.'] },
             { label: 'Care', lines: ['Sewn on: cold wash, inside out.'] },
@@ -82,7 +82,7 @@ export const PRODUCTS: StaticProduct[] = [
         ],
         sizes: [{ label: 'One size', value: 'one-size' }],
         renders: [
-            { src: '/renders/patch.webp', alt: 'Square black patch, stitch & ash in grey thread over two lines' },
+            { src: '/renders/patch.webp', alt: 'Round black patch, stitch & ash in rings of grey thread' },
             { src: '/renders/patch-close.webp', alt: 'The stitched letters up close' },
         ],
     },
