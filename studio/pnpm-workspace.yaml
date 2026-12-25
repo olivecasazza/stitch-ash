@@ -1,0 +1,6 @@
+# Its own workspace root, so studio packages never enter the storefront's lockfile.
+packages:
+  - .
+
+allowBuilds:
+  esbuild: true
