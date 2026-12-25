@@ -1,33 +1,25 @@
 id: stitch-ash.sku-001
-title: Embroidered Hoodie
+title: Hoodie
 handle: sku-001
 productType: Hoodies
 vendor: STITCH AND ASH
 status: ACTIVE
 tags:
   - embroidered
-  - black-on-black
   - made-to-order
 bodyHtml: |
   <h3>Material</h3>
   <ul>
-    <li>Cotton fleece.</li>
-    <li>Brushed interior.</li>
+    <li>Heavyweight fleece.</li>
   </ul>
   <h3>Fit</h3>
   <ul>
     <li>Oversized.</li>
-    <li>Dropped shoulder.</li>
-  </ul>
-  <h3>Construction</h3>
-  <ul>
-    <li>Double-stitched seams.</li>
   </ul>
   <h3>Embroidery</h3>
   <ul>
-    <li>Black thread on black.</li>
-    <li>Design on chest.</li>
-    <li>Mark on left sleeve.</li>
+    <li>Grey thread on black.</li>
+    <li>Large circle on the back.</li>
   </ul>
   <h3>Care</h3>
   <ul>
@@ -37,7 +29,7 @@ bodyHtml: |
   </ul>
   <h3>Shipping &amp; Returns</h3>
   <ul>
-    <li>Made to order in small batches.</li>
+    <li>Made to order.</li>
     <li>Tracked shipping.</li>
     <li>No returns. Faulty or wrong items replaced.</li>
   </ul>
@@ -46,27 +38,27 @@ options:
     values: ["S", "M", "L", "XL", "XXL"]
 variants:
   - sku: sku-001-S
-    price: "185.00"
+    price: "110.00"
     option1: S
     inventoryManagement: SHOPIFY
     inventoryPolicy: CONTINUE
   - sku: sku-001-M
-    price: "185.00"
+    price: "110.00"
     option1: M
     inventoryManagement: SHOPIFY
     inventoryPolicy: CONTINUE
   - sku: sku-001-L
-    price: "185.00"
+    price: "110.00"
     option1: L
     inventoryManagement: SHOPIFY
     inventoryPolicy: CONTINUE
   - sku: sku-001-XL
-    price: "185.00"
+    price: "110.00"
     option1: XL
     inventoryManagement: SHOPIFY
     inventoryPolicy: CONTINUE
   - sku: sku-001-XXL
-    price: "185.00"
+    price: "110.00"
     option1: XXL
     inventoryManagement: SHOPIFY
     inventoryPolicy: CONTINUE

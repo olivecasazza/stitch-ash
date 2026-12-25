@@ -71,9 +71,9 @@
   /* "Layout measures" (Layout). content-max and content-wide are rem dimensions
      and also live under spacing.*; gutter is fluid and cannot. */
   --content-max:  68.75rem; /* spacing.content-max — standard page content container */
-  --content-wide: 80rem;    /* spacing.content-wide — full-bleed sections */
+  --content-wide: 100rem;   /* spacing.content-wide — header and every page */
   --measure:      65ch;     /* spacing.measure — long-form reading column */
-  --gutter:       clamp(1rem, 2vw + 0.5rem, 2.5rem);
+  --gutter:       clamp(1.25rem, 4.5vw, 4.5rem);
                    /* "Page gutter" (Layout) — fluid; a clamp() in spacing: is silently dropped. */
 
   /* Section spacing — aliases of the 4px scale, not new steps.
@@ -178,6 +178,7 @@
   --rule-light:  1px solid color-mix(in srgb, var(--border-rule) 100%, transparent);
                  /* rule-light — same hairline, explicit colour, colors.border-rule.
                     A shorthand border is not a Dimension, so it has no frontmatter key. */
+  --rule-stitch: 1px dashed var(--primary);   /* rule-stitch — a running stitch, colors.primary */
   --rule-control: 1px solid var(--outline);   /* rule-control — the form-control boundary,
                     colors.outline. The one exception to the border-rule rule: a control
                     boundary is not a decorative hairline, so SC 1.4.11 3:1 applies. */

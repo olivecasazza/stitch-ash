@@ -1,54 +1,60 @@
 <script setup lang="ts">
-// STI-223-3: centered max-width dark shell
+const props = defineProps<{ circle?: boolean }>()
+const route = useRoute()
+
+/** Quiet pages get the circle behind them. Pages with pictures or a cart stay plain. */
+const circle = computed(() => props.circle || route.meta.circle === true)
 </script>
 
 <template>
-  <div class="page-shell">
-    <a href="#main-content" class="skip-link">
-      Skip to content
-    </a>
-
-    <Header />
-
-    <UMain id="main-content" class="page-main">
-      <slot />
-    </UMain>
-  </div>
+    <div class="page-shell">
+        <a
+            href="#main-content"
+            class="skip-link"
+        >Skip to content</a>
+        <StitchCircle v-if="circle" />
+        <Header />
+        <div
+            id="main-content"
+            class="page-main"
+            tabindex="-1"
+        >
+            <slot />
+        </div>
+    </div>
 </template>
 
 <style>
-/* page-shell wraps everything in near-black with centered layout */
 .page-shell {
-  background: var(--ink-black);
-  color: var(--bone);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    overflow-x: clip;
 }
 
 .page-main {
-  flex: 1;
-  background: var(--ink-black);
+    position: relative;
+    display: grid;
+    flex: 1;
 }
 
-/* Skip to content — visible on focus for keyboard users */
+.page-main:focus {
+    outline: none;
+}
+
 .skip-link {
-  position: absolute;
-  top: -100%;
-  left: var(--space-xl);
-  z-index: 100;
-  padding: var(--space-sm) var(--space-xl);
-  background: var(--bone);
-  color: var(--ink-black);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  text-decoration: none;
-  transition: top var(--transition-fast);
+    position: absolute;
+    top: -100%;
+    left: var(--gutter);
+    z-index: 100;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--white);
+    color: var(--ink-black);
+    font-size: var(--text-sm);
 }
 
 .skip-link:focus {
-  top: var(--space-lg);
-  outline: 2px solid var(--bone);
-  outline-offset: 4px;
+    top: var(--space-md);
 }
 </style>

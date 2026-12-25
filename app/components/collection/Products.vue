@@ -122,17 +122,11 @@ watch(() => collection.value?.products.pageInfo, async () => await nextTick().th
                 </UButton>
             </div>
 
-            <!-- One column of hairline index rows, the same `.index-rows`
-                 treatment /products and the homepage capsule use. The old
-                 3-column Tailwind tile grid is what squeezed full-width rows
-                 into ~210px columns. `:handle` / `:loading` are gone: they are
-                 not ProductCard props any more and were falling through onto
-                 the row's <NuxtLink> as junk attributes. -->
-            <div class="index-rows">
+            <div class="product-tiles">
                 <ProductCard
                     v-for="product in products"
                     :key="product.id"
-                    :href="`/product/${product.handle}`"
+                    :handle="product.handle"
                     :name="product.title"
                     :price="product.priceRange?.minVariantPrice?.amount ?? ''"
                     :image-src="product.featuredImage?.url"

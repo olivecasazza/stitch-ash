@@ -28,6 +28,7 @@ hooks/
 # frozen copies that look like current evidence; record the measurement in a
 # decision doc or an issue comment instead, and re-fetch before citing.
 *.html
+!studio/index.html
 
 # STI-542: written by scripts/write-build-id.mjs on every build. Committing it
 # would bake one build's commit into the repo and it would go stale the moment

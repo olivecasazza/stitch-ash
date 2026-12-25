@@ -57,7 +57,7 @@ spacing:
   section-xl: "96px"
   measure:     "65ch"
   content-max: "68.75rem"
-  content-wide: "80rem"
+  content-wide: "100rem"
 rounded:
   none: "0px"
   sm:   "0px"
@@ -368,8 +368,8 @@ Compact modern rhythm on a **4px base grid** (tightened from the prior
 0.5rem grid). Section spacing is reduced roughly 40% from the previous
 warm-bone era.
 
-- **Page gutter** — `clamp(1rem, 2vw + 0.5rem, 2.5rem)`. About half the
-  previous upper bound; mobile reads tighter, desktop stays generous.
+- **Page gutter** — `clamp(1.25rem, 4.5vw, 4.5rem)`, the same on every page, so the
+  header, the landing and the inner pages share one left edge.
   Mirrored as `--gutter`. Like `--text-display`, it is a `clamp()` and so
   cannot be a `spacing:` key (dimensions only); it is stated here.
 - **Section spacing** — `section-sm 32px`, `section-md 48px`,
@@ -378,6 +378,9 @@ warm-bone era.
   the names components consume, and they are **aliases of the scale, not new
   steps**: `section-sm` = `2xl`, `section-md` = `3xl`, `section-lg` = `4xl`,
   `section-xl` = `5xl`. If the two ever disagree, the scale wins.
+- **Running stitch** — `rule-stitch`, `1px dashed` in `primary`, mirrored as
+  `--rule-stitch`. It separates rows, tiles and detail panels. Plain `rule`
+  stays for vendor surfaces.
 - **Base unit** — `4px`. Every padding, gap, and offset snaps to it. No
   `13px` or `7px`; either 12 or 16. The grid governs **spacing geometry**.
   **Stroke geometry** is out of its scope and is deliberately off-grid: the
@@ -400,27 +403,6 @@ warm-bone era.
 `content-max` and `content-wide` are `spacing:` keys above because they are
 plain `rem` dimensions and belong to the same grid. `gutter` is fluid and
 lives here for the same reason `--text-display` does.
-
-## Motion
-
-Three durations, one easing. There is no spring, no bounce, no per-component
-timing.
-
-| Token | Value | Mirrored as | Used for |
-|---|---|---|---|
-| `transition-fast` | 120ms `ease` | `--transition-fast` | Product-card image swap, hover state |
-| `transition-base` | 200ms `ease` | `--transition-base` | Default state change |
-| `transition-slow` | 350ms `ease` | `--transition-slow` | Large surface changes only |
-
-Nothing exceeds 350ms. Motion never carries meaning on its own — it may
-confirm a state change, never be the only signal of one, and never blocks
-input.
-
-These have no frontmatter keys on purpose. The spec schema has no token type
-for a millisecond easing, and `spacing:` accepts only `px`/`rem` dimensions:
-`"120ms ease"` written there is **silently dropped** by the linter and the
-export, with no warning. Stating them here keeps them canonical without
-feeding the linter a value it cannot represent.
 
 ## Elevation & Depth
 
@@ -513,6 +495,27 @@ they exist because the only way to delete the bytes is to drop the plugin,
 which is a dependency change, not a CSS one. If the plugin is ever dropped,
 the entries and the override both go.
 
+## Motion
+
+Three durations, one easing. There is no spring, no bounce, no per-component
+timing.
+
+| Token | Value | Mirrored as | Used for |
+|---|---|---|---|
+| `transition-fast` | 120ms `ease` | `--transition-fast` | Product-card image swap, hover state |
+| `transition-base` | 200ms `ease` | `--transition-base` | Default state change |
+| `transition-slow` | 350ms `ease` | `--transition-slow` | Large surface changes only |
+
+Nothing exceeds 350ms. Motion never carries meaning on its own — it may
+confirm a state change, never be the only signal of one, and never blocks
+input.
+
+These have no frontmatter keys on purpose. The spec schema has no token type
+for a millisecond easing, and `spacing:` accepts only `px`/`rem` dimensions:
+`"120ms ease"` written there is **silently dropped** by the linter and the
+export, with no warning. Stating them here keeps them canonical without
+feeding the linter a value it cannot represent.
+
 ## Components
 
 ### Buttons
@@ -534,47 +537,40 @@ the entries and the override both go.
 - Labels sit above inputs in `label` typography.
 - Validation messages use grey-400 weight plus underline; never red text.
 
-### Product row
-The card is a hairline-ruled **index row**, not a plate. A grid of these reads
-as the catalogue's table of contents, which is what the site is: a spec sheet.
+### Landing
+The whole shop in one screen: the written name, and one row per piece with its
+price. On anything 520px tall or more it does not scroll, on a phone or a desk.
+The stitched circle turns behind it.
 
-- **Flush left, no fill, no border box.** No charcoal plate, no box outline,
-  no shadow. The 1px `rule` hairline is `border-block-start` — the row is
-  separated from the one above it, so a grid of rows reads as one ruled list
-  without any cell owning its own frame.
-- **The whole row is one link.** `min-height: 44px` clears the tap-target
-  minimum, and `:focus-visible` is the standard 2px `focus` ring at a 4px
-  offset — the same ring as every other control on the site.
-- **Facts, in columns.** Name, price (`numeric` typography, weight 500,
-  tabular figures), the size range, and up to three spec values share one
-  baseline-aligned row on wide viewports, so the grid reads across as a
-  datasheet instead of reflowing per cell. Under 768px the same facts and
-  the same order stack into one block; nothing is dropped.
-- **The thumbnail is optional.** A small 4:5 image at the leading edge,
-  only when the product has one. When it does not, no space is reserved and
-  no placeholder box is drawn — an absent image must not leave a hole in the
-  row.
-- **No hover lift, no quick add.** Hover is a colour nudge to `white` and,
-  when a second image exists, a 120ms opacity swap to the macro detail.
-  Quick add does not exist; the row goes to the PDP for size selection.
+- Rows are links, `clamp(44px, 7.6svh, 68px)` tall (48px floor on a phone),
+  separated by `rule-stitch`.
+- There is no tagline, no statement and no copy other than names and prices.
+
+### Written name (`WrittenName`)
+The name as drawn by the pen in `studio/pen`, traced to `app/assets/name.svg`.
+It takes the text colour. Full size on the landing, small in the header
+elsewhere. It is artwork, not type: never re-set it in a font.
+
+### Stitched circle (`StitchCircle`)
+Decoration behind quiet pages only: landing, contact, orders and errors.
+Settings are `studio/presets/homepage.json`, tuned in Studio. It ignores the
+pointer, holds still under `prefers-reduced-motion`, and if it cannot be drawn
+the page is plain black.
+
+### Product tile
+A square picture, then name and price on one line closed by `rule-stitch`. No
+plate, badge, spec line or quick add. The whole tile is one link.
 
 ### Product page
-The PDP has two states and the base state is the product's real state, not a
-fallback.
+Picture left, facts right, sized so both fit under the header at 1440x900. One
+column below 768px, picture first.
 
-- **No imagery → one measured column.** `grid-template-columns:
-  minmax(0, 1fr)`, justified to the start, so the page is a single column at
-  the prose measure rather than a stretched or empty second track.
-- **Imagery → two columns.** The second track is a modifier applied only when
-  Shopify actually returns images, at ≥ 768px. A product with no photography
-  never pays for a media column it cannot fill.
-- **One shared left edge.** Badge, `h1`, price, size selector, CTA and the
-  details expander all sit on the same left edge of the same column. There is
-  no inset, no plate, and no second alignment to read across.
-- **One vertical step.** The spine is `--space-xl` (24px) throughout: the
-  heading is out of flow and the accordion contributes no leading of its own,
-  so a single row-gap governs the whole column and the CTA cannot drift onto a
-  32px step.
+- **Pictures** are the Studio renderings, and the page says "Rendering" beneath
+  them. When a piece has photographs in Shopify, delete its `renders` in
+  `app/data/products.ts` and the photographs take over.
+- **Order:** name, price, size, button, details. One left edge, 24px steps.
+- **Button** reads "Add to cart". Disabled, it reads "Sold out", or "Unavailable"
+  when the store cannot be reached. Nothing else.
 
 ### Product copy
 Product copy is a spec sheet, not prose. It states what the thing is; it
@@ -602,14 +598,15 @@ does not sell it.
 Example (sku-001), as the expander sections read:
 
 ```
-Material — Cotton fleece. / Brushed interior.
-Fit — Oversized. / Dropped shoulder.
-Construction — Double-stitched seams.
-Embroidery — Black thread on black. / Design on chest. / Mark on left sleeve.
+Material — Heavyweight fleece.
+Fit — Oversized.
+Embroidery — Grey thread on black. / Large circle on the back.
 Care — Cold wash, inside out. / Tumble dry low or hang. / Do not dry-clean.
-Shipping & Returns — Made to order in small batches. / Tracked
-shipping. / [returns lines — see below]
+Shipping & Returns — Made to order. / Tracked shipping. / [returns lines — see below]
 ```
+
+Only state what is true of the piece we actually ship. A fact with no supplier
+behind it (a fibre content, a lead time, who sews it) stays off the page.
 
 **The returns lines are not written here.** STI-681: the store published
 "Returns within 14 days, unworn." on sku-001 and "Final sale." on sku-002 and
@@ -672,49 +669,12 @@ negative controls, since "I could not ask" must never be reported as "the
 policy is missing".
 
 ### Navigation
-- Sticky, transparent over hero, ink-black on scroll.
-- One row and nothing else: the wordmark on the left, linking home, and the
-  cart indicator on the right as a numeric ("02") with no badge box. There is
-  no site footer.
-- The cart hit area is at least 44px tall, and the row fits a 320px viewport
-  with no horizontal overflow.
-- Active route marked with an underline, never a background pill.
-
-**Open decision (STI-633) — the row above vs. a two-link nav.** Commit
-`f29e7d8` (#207, operator-authored) reduced the header to wordmark + cart and
-banned secondary nav in the same commit that deleted the pages the nav
-pointed at. That ban is **not** re-affirmed here; it is recorded as an
-unresolved spec question, because the storefront currently has **no route into
-its own catalogue**:
-
-- At `main` @ `4662958` the only anchors in the chrome are the wordmark (`/`)
-  and `#main-content`. `Shop`, `Story` and `Account` are gone from the row.
-- `app/pages/products.vue` (the canonical full-capsule listing, STI-241) is
-  reachable from no nav link. It survives only as a direct URL and as the
-  "keep browsing" link on `/account`. `/collections`, `/contact` and `/blog`
-  are likewise unlinked from the chrome.
-- So a first-time visitor on `/` sees the hero and a product grid (STI-579)
-  whose cards link to PDPs, and **no way to reach the full capsule, a
-  collection index, or contact without knowing a URL.** For a store whose
-  entire product is a made-to-order capsule, that is a navigation hole, not a
-  minimalism.
-- The "Shop / Story / Account" quartet this rule replaced was itself
-  incidental — it was what #207 deleted, not a reviewed spec — so the choice
-  is between *some* nav and *no* nav, not between two settled designs.
-
-**What is not open:** the visual treatment. A restored link reuses the
-existing `.nav-link` selector, sits between the wordmark and the cart button,
-inherits the underline active-route rule above, adds no new token, and does
-not reintroduce a footer. Compact monochrome minimalism is a typographic and
-spatial discipline (DT-2); a single monochrome link does not violate it.
-
-**Blocked on an operator call** between: (a) restore two links — `Shop` →
-`/products`, `Story` → `/#statement` — which is the smallest change that
-closes the catalogue hole; (b) restore the full quartet including `Account`
-→ `/account`; or (c) confirm the reduction and accept that the capsule has no
-nav entry. This decision is the only thing gating [STI-633](/STI/issues/STI-633);
-the code already matches option (c), so (c) is the status quo and shipping it
-is a decision, not an omission.
+- One row on every page: the written name on the left, linking home (the
+  landing omits it, since the name is the page); Shop, Contact and Cart on the
+  right in `label`. Not sticky. No footer.
+- The cart shows its count as a number. Every target is at least 44px, and the
+  row fits a 320px viewport.
+- The current page is marked by a dashed underline, never a pill.
 
 ### Badges
 - Transparent fill, hairline `primary` border, tracked-uppercase `label`
@@ -781,17 +741,6 @@ is a decision, not an omission.
   snapping under a rotating chevron. Under
   `prefers-reduced-motion: reduce` every transition here is `none`.
   Browsers without `::details-content` simply snap.
-
-### Header
-- Sticky but subtle; transparent over hero, ink-black after scroll.
-- Left: wordmark, linking home. Right: cart, and nothing else.
-- Cart indicator should be numeric and quiet, not a large badge.
-- The count chip is `components.cart-pill-count` → `typography.numeric`
-  (13px / 500 / tabular). It is `numeric` and not `label` because a
-  bare integer must be tabular — proportional figures jitter between
-  `9` and `10`. The `1.4em` box is `em`-relative to the chip's own
-  font-size, so it scales with the type and is not a reason to step the
-  size down.
 
 ## Do's and Don'ts
 

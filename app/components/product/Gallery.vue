@@ -1,73 +1,104 @@
 <script setup lang="ts">
-import type { ProductFieldsFragment, ProductVariantFieldsFragment } from '#shopify/storefront'
-
 const props = defineProps<{
-    product: ProductFieldsFragment
-    selectedVariant?: ProductVariantFieldsFragment
-    thumbnails?: boolean
+    pictures: { src: string, alt: string }[]
+    /** Printed under the picture, e.g. to say it is a rendering. */
+    note?: string
 }>()
 
-const carousel = useTemplateRef('carousel')
-
-const images = computed(() => flattenConnection(props.product.images))
-
-const sliderImages = computed(() => {
-    if (props.selectedVariant?.image) {
-        const variantImage = props.selectedVariant.image
-
-        return [
-            variantImage,
-            ...images.value.filter(image => image.url !== variantImage.url),
-        ]
-    }
-
-    return images.value
-})
-
-watch(() => props.selectedVariant, () => carousel.value?.emblaApi?.scrollTo(0))
+const shown = ref(0)
+const current = computed(() => props.pictures[shown.value] ?? props.pictures[0])
+watch(() => props.pictures, () => shown.value = 0)
 </script>
 
 <template>
-    <div class="w-full">
-        <UCarousel
-            v-if="sliderImages.length > 1"
-            ref="carousel"
-            v-slot="{ item, index }"
-            :items="sliderImages"
-            :ui="{
-                prev: 'left-3!',
-                next: 'right-3!',
-            }"
-            class="mb-6 lg:mb-8"
-            arrows
-            loop
+    <figure
+        v-if="current"
+        class="gallery"
+    >
+        <img
+            :src="current.src"
+            :alt="current.alt"
+            class="gallery__main"
+            width="1400"
+            height="1400"
+            fetchpriority="high"
         >
-            <ProductImage
-                :image="item"
-                :loading="index === 0 ? 'eager' : 'lazy'"
-                :title="`${props.product.title}${index !== 0 ? ` (${index})` : ''}`"
-            />
-        </UCarousel>
-
-        <ProductImage
-            v-else
-            :image="sliderImages[0]"
-            :title="props.product.title"
-            class="mb-6 lg:mb-8"
-            loading="eager"
-        />
-
-        <div
-            v-if="props.thumbnails && images.length > 1"
-            class="hidden lg:grid grid-cols-12 gap-8 mb-6 lg:mb-8"
-        >
-            <ProductImage
-                v-for="(image, index) in images"
-                :key="image.url"
-                :image="image ?? undefined"
-                :title="`${props.product.title} Thumbnail ${index !== 0 ? ` (${index})` : ''}`"
-                class="col-span-6"
-            />
-        </div>
-    </div>
+        <figcaption class="gallery__foot">
+            <span
+                v-if="pictures.length > 1"
+                class="gallery__picks"
+            >
+                <button
+                    v-for="(picture, i) in pictures"
+                    :key="picture.src"
+                    type="button"
+                    :aria-label="`Picture ${i + 1}`"
+                    :aria-pressed="i === shown"
+                    @click="shown = i"
+                >
+                    <img
+                        :src="picture.src"
+                        alt=""
+                        width="56"
+                        height="56"
+                    >
+                </button>
+            </span>
+            <span
+                v-if="note"
+                class="gallery__note"
+            >{{ note }}</span>
+        </figcaption>
+    </figure>
 </template>
+
+<style scoped>
+.gallery {
+    margin: 0;
+}
+
+.gallery__main {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: var(--charcoal);
+}
+
+.gallery__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-block-start: var(--space-sm);
+}
+
+.gallery__picks {
+    display: flex;
+    gap: var(--space-sm);
+}
+
+.gallery__picks button {
+    display: block;
+    padding: 0;
+    border-block-end: 2px solid transparent;
+    cursor: pointer;
+}
+
+.gallery__picks button[aria-pressed='true'] {
+    border-color: var(--bone);
+}
+
+.gallery__picks img {
+    display: block;
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+}
+
+.gallery__note {
+    margin-inline-start: auto;
+    color: var(--grey-400);
+    font-size: var(--text-sm);
+}
+</style>

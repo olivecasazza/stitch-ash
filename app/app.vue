@@ -24,6 +24,8 @@ useHead({
 
     title: shopName,
 
+    link: [{ rel: 'icon', type: 'image/svg+xml', href: '/icon.svg' }],
+
     meta: [
         { property: 'og:image', content: brandImage },
         { property: 'og:image:type', content: 'image/png' },

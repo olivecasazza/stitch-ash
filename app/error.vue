@@ -53,18 +53,14 @@ watch(id, value => !value ? init().then(get) : get(), { immediate: true })
 
 <template>
     <UApp :locale="locales[language]">
-        <NuxtLayout>
-            <main class="error-page wrap measure">
-                <div class="error-card">
-                    <h1 class="error-code">{{ props.error.statusCode }}</h1>
-                    <p class="error-message">{{ errorMessage }}</p>
-                    <NuxtLink
-                        :to="localePath('/')"
-                        class="error-link"
-                    >
-                        &larr; Back to home
-                    </NuxtLink>
-                </div>
+        <NuxtLayout circle>
+            <main class="error-page wrap--wide">
+                <h1 class="sr-only">{{ props.error.statusCode }}</h1>
+                <p class="error-message">{{ errorMessage }}</p>
+                <NuxtLink
+                    :to="localePath('/')"
+                    class="btn-primary"
+                >Home</NuxtLink>
             </main>
         </NuxtLayout>
     </UApp>
@@ -72,62 +68,18 @@ watch(id, value => !value ? init().then(get) : get(), { immediate: true })
 
 <style scoped>
 .error-page {
-    padding-block: clamp(4rem, 12vw, 8rem);
-    text-align: center;
-}
-
-.error-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    align-content: center;
+    justify-items: start;
     gap: var(--space-xl);
-}
-
-.error-code {
-    margin: 0;
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: clamp(4rem, 12vw, 8rem);
-    line-height: 1;
-    /* STI-444: was var(--border-rule), which tokens.css documents as
-       "dividers only, never a control boundary" and which measures 1.37:1 on
-       the --ink-black ground — the 404 was effectively invisible at every
-       viewport. --grey-400 is the secondary-text token already used by
-       .error-message below and measures 6.99:1, so this is a component-only
-       change with no tokens.css or DESIGN.md edit. */
-    color: var(--grey-400);
-    letter-spacing: -0.03em;
+    padding-block-end: var(--section-xl);
 }
 
 .error-message {
     margin: 0;
-    font-size: var(--text-lg);
-    color: var(--grey-400);
-    line-height: 1.5;
-    max-width: 36ch;
-}
-
-.error-link {
-    display: inline-block;
-    margin-block-start: var(--space-lg);
-    font-size: var(--text-sm);
+    font-size: var(--text-2xl);
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
+    line-height: 1.1;
     text-transform: uppercase;
-    color: var(--bone);
-    text-decoration: none;
-    border-bottom: 1px solid var(--border-rule);
-    padding-block-end: 2px;
-    transition: border-color var(--transition-base);
-}
-
-.error-link:hover,
-.error-link:focus-visible {
-    border-color: var(--bone);
-    /* components.focus-ring — 2px stroke, 4px offset (STI-578). This control
-         carried `outline: none` on :focus-visible, leaving a colour shift as its
-         whole focus affordance; same defect STI-608 and STI-614 ruled on. */
-    outline: 2px solid var(--focus);
-    outline-offset: 4px;
 }
 </style>

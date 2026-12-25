@@ -81,10 +81,10 @@ const selected = computed({
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 40px;
-    height: 40px;
+    min-width: 48px;
+    height: 48px;
     padding-inline: var(--space-sm);
-    border: 1px solid var(--grey-400);
+    border: var(--rule-control);
     font-size: var(--text-sm);
     font-weight: 500;
     letter-spacing: 0.05em;
@@ -114,7 +114,7 @@ const selected = computed({
      sibling target, not the focusable element, so the ring is drawn around
      the visible control either way. */
   .size-selector__input:focus-visible + .size-selector__swatch {
-    outline: 1px solid var(--bone);
+    outline: 2px solid var(--focus);
     outline-offset: 4px;
   }
 </style>

@@ -32,7 +32,7 @@ defineProps<{
 
 <style scoped>
   .accordion {
-    border-top: var(--rule);
+    border-top: var(--rule-stitch);
     /* Height is animated between 0 and auto, which needs keyword interpolation.
        Scoped to .accordion so no other disclosure in the app inherits it. */
     interpolate-size: allow-keywords;
@@ -54,7 +54,7 @@ defineProps<{
   }
 
   .accordion__item {
-    border-bottom: var(--rule);
+    border-bottom: var(--rule-stitch);
   }
 
   .accordion__item + .accordion__item {

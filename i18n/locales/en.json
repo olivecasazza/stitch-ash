@@ -6,14 +6,13 @@
         "removed": "{title} removed.",
         "undo": "Undo",
         "subtotal": "Subtotal",
-"checkout": "Checkout",
+        "checkout": "Checkout",
         "open": "Open Cart",
         "items": "Items",
         "itemCount": "no items | one item | {count} items",
         "note": "Shipping and taxes are calculated at checkout.",
         "emptyTitle": "Your cart is empty.",
-        "emptyNote": "Nothing selected. Add from the capsule.",
-        "emptyAction": "Shop the capsule",
+        "emptyAction": "Shop",
         "toast": {
             "add": "Item added to cart.",
             "update": "Cart updated.",
@@ -65,7 +64,7 @@
         "clear": "Clear Filters"
     },
     "seo": {
-        "description": "Stitch and Ash — black-on-black embroidered apparel, made to order."
+        "description": "Embroidered hoodies, keychains and patches."
     },
     "error": {
         "home": "Back to Homepage",

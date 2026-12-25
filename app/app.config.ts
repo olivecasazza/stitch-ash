@@ -1,6 +1,6 @@
 export default defineAppConfig({
     shopify: {
-        shopName: 'STITCH AND ASH',
+        shopName: 'Stitch & Ash',
 
         collection: {
             perPage: 12,

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { CartLineFieldsFragment } from '#shopify/storefront'
 
+import { renderOf } from '~/data/products'
+
 const props = defineProps<{
     line: CartLineFieldsFragment
 }>()
@@ -15,6 +17,7 @@ const variant = computed(() => props.line.merchandise)
 const to = computed(() => localePath(`/product/${variant.value.product.handle}`))
 
 const imageUrl = computed(() => variant.value.image?.url)
+const render = computed(() => renderOf(variant.value.product.handle))
 
 // Shopify names the option of a single-variant product "Default Title". It is
 // a placeholder, not a choice, so it never reaches the row.
@@ -91,7 +94,18 @@ async function onRemove() {
             :aria-label="`${$t('product.view')}: '${variant.product.title}'`"
         >
             <div
-                v-if="imageUrl"
+                v-if="render"
+                class="line-item__frame"
+            >
+                <img
+                    :src="render.src"
+                    :alt="render.alt"
+                    class="line-item__image"
+                    loading="lazy"
+                >
+            </div>
+            <div
+                v-else-if="imageUrl"
                 class="line-item__frame"
             >
                 <NuxtImg
@@ -103,11 +117,6 @@ async function onRemove() {
                     class="line-item__image"
                 />
             </div>
-            <div
-                v-else
-                class="line-item__plate"
-                aria-hidden="true"
-            />
         </NuxtLink>
 
         <div class="line-item__body">
@@ -195,7 +204,7 @@ async function onRemove() {
     display: flex;
     gap: 16px;
     padding: 16px 0;
-    border-bottom: var(--rule);
+    border-bottom: var(--rule-stitch);
 }
 
 .line-item__media {
@@ -203,17 +212,11 @@ async function onRemove() {
     display: block;
 }
 
-/* 4:5 with `object-fit: cover`. The box holds the aspect; the image fills it
-   without stretching, which the previous square `fill` box did. */
-.line-item__frame,
-.line-item__plate {
-    width: 96px;
-    aspect-ratio: 4 / 5;
-    background: var(--grey-950);
-}
-
 .line-item__frame {
+    width: 104px;
+    aspect-ratio: 1;
     overflow: hidden;
+    background: var(--grey-950);
 }
 
 .line-item__image {
