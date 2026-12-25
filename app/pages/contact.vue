@@ -1,7 +1,6 @@
 <script setup lang="ts">
-// Contact page (STI-254 D2). Posts to /api/bug-report as a customer
-// (non-admin) submission; the function routes customer submissions to the
-// human-admin queue (STITCH_BUG_REPORTS KV) and returns 202 on accept.
+// Posts to /api/bug-report, which saves the message in the STITCH_BUG_REPORTS
+// KV namespace and fails if it could not.
 
 definePageMeta({ circle: true })
 
@@ -33,32 +32,20 @@ async function onSubmit() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        // The /api/bug-report endpoint accepts customer posts via these fields.
-        // Customer submissions are routed to the human-admin queue (KV).
         description: message.value.trim(),
         email: email.value.trim(),
         route: '/contact',
-        severity: 'low',
-        reportedFrom: 'contact-form',
-        // context for the admin reader — not surfaced as ops copy
         contactName: name.value.trim(),
       }),
     })
-    if (res.status === 202 || res.status === 201) {
+    if (res.ok) {
       success.value = true
       name.value = ''
       email.value = ''
       message.value = ''
       return
     }
-    let detail = `Not sent (${res.status}). Try again.`
-    try {
-      const body = await res.json()
-      if (body?.error) detail = `${detail} ${body.error}`
-    } catch {
-      // Ignore JSON parse errors; keep the status-only fallback.
-    }
-    errorMsg.value = detail
+    errorMsg.value = `Not sent (${res.status}). Try again.`
   } catch (err) {
     errorMsg.value = 'Not sent. Check your connection and try again.'
   } finally {
