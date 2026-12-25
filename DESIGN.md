@@ -793,6 +793,53 @@ is a decision, not an omission.
   font-size, so it scales with the type and is not a reason to step the
   size down.
 
+## Brand Artwork
+
+The brand mark is **drawn lettering used as an image**. It is not a typeface
+and adds none to the UI: everything under "Typography" still holds, and the
+site stays mono. This section governs the logo, garment artwork, patches,
+stickers and lanyards.
+
+### Lettering
+
+- **The lettering is the logo.** It spells `stitch & ash`, with the
+  ampersand, and nothing else. A needle, seal or thorn drawing is a
+  secondary piece and never replaces the name.
+- **The name reads first.** If a viewer has to work out the word, the piece
+  fails, however good the ornament is.
+- **Hand: heavy, tall, narrow blackletter**, written with a broad pen held
+  at a steady angle. Stroke ends are sharp cuts, not rounded.
+- **It must look written, not typeset.** Repeated letters are never
+  identical copies. No stamped, mirrored or pasted repeats, and no
+  font-like regularity: slant, size and spacing drift the way a hand does.
+- **Finish: flat ink or engraved line.** No bevel, no 3D, no gradient, no
+  glow, and no fake brush or paper texture.
+- **Hairlines are long, deliberate sweeps.** Short spikes off a stroke read
+  as barbs and are not drawn.
+
+### Colour
+
+- Art files are **mid grey #6E6E6E on pure black #000000**, one flat value.
+- #6E6E6E is an artwork value. It is **not a UI token** and never appears in
+  `tokens.css`; the twelve named colors above still bound the interface.
+
+### Compositions
+
+- **Line** — the name written once on a single baseline.
+- **Nested rings** — the name repeated around a circle, each ring inside
+  the last and smaller, with an open centre. Every ring is written fresh;
+  the rings are near-symmetric, never a rotated copy of one another.
+- **Needle** — a plain needle with the name. No thorns or barbs on it.
+- Also approved to develop: bladed strokes, an engraved-line version, the
+  name across a thorn crown, and a wide arched band.
+
+### Sources
+
+- References are for inspiration only. **Never trace, paste or redraw
+  someone else's piece.**
+- Say how a piece was made. Artwork drawn by software is not described as
+  hand-drawn.
+
 ## Do's and Don'ts
 
 **Do**
