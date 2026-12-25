@@ -1,7 +1,7 @@
 import type * as THREE from 'three'
 import type { Settings } from '../settings'
 import { hoodie } from './hoodie'
-import { lanyard } from './lanyard'
+import { keychain } from './keychain'
 import { patch } from './patch'
 import { homepage } from './homepage'
 
@@ -14,4 +14,4 @@ export interface Product {
 }
 
 /** Keyed by preset file name. To add a product: one file here, one JSON in presets/. */
-export const products: Record<string, Product> = { hoodie, patch, lanyard, homepage }
+export const products: Record<string, Product> = { hoodie, keychain, patch, homepage }

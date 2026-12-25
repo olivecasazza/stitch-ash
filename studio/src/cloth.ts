@@ -2,8 +2,8 @@ import * as THREE from 'three'
 import { random } from './letters'
 import { look, type Field } from './material'
 
-export type Weave = 'fleece' | 'rib' | 'twill' | 'webbing' | 'metal' | 'plastic'
-const WEAVES: Weave[] = ['fleece', 'rib', 'twill', 'webbing', 'metal', 'plastic']
+const WEAVES = ['fleece', 'rib', 'twill', 'metal', 'plastic'] as const
+export type Weave = (typeof WEAVES)[number]
 
 /** A fold: a ridge along a line, `soft` cm wide and `high` cm proud (negative for a crease). */
 export interface Fold { points: [number, number][], soft: number, high: number }
@@ -175,14 +175,11 @@ void main() {
     } else if (uWeave < 2.5) {              // twill: fine diagonals
         float k = (g.x + g.y) / .085, c = fract(k) - .5, s = seen(k);
         tilt = normalize(side + up) * c * 1.5 * s + up * sin(6.2832 * (g.x - g.y) / .06) * .15 * s; tone = 1. - .3 * s * smoothstep(.3, .5, abs(c));
-    } else if (uWeave < 3.5) {              // webbing: herringbone
-        float col = floor(g.x / .5), k = (g.y + (mod(col, 2.) < .5 ? 1. : -1.) * g.x * .9) / .11, c = fract(k) - .5, s = seen(k);
-        tilt = up * c * 1.4 * s; tone = 1. - .35 * s * smoothstep(.28, .5, abs(c));
     }
     vec3 N = normalize(vec3(tilt * weave - slope(vP.xy), 1.)), L = normalize(uLight), V = normalize(cameraPosition - vP), H = normalize(L + V);
     float lit = max(dot(N, L), 0.), c;
-    if (uWeave > 3.5) {                     // hardware
-        float metal = step(uWeave, 4.5), wear = noise(vP.xy * vec2(7., 60.));
+    if (uWeave > 2.5) {                     // hardware
+        float metal = step(uWeave, 3.5), wear = noise(vP.xy * vec2(7., 60.));
         float sky = smoothstep(-.2, .9, N.y * .8 + N.x * -.4);
         c = mix(cloth * .8, .1, metal) * (amb + key * lit * .5) + mix(.06, .9, metal) * pow(max(dot(N, H), 0.), mix(24., 60., metal)) + metal * sky * (.2 + .04 * wear);
     } else c = cloth * tone * (amb + key * lit) + fuzz * pow(1. - N.z, 1.3) * (.35 + lit) * (.8 + .4 * noise(vP.xy * 40.));

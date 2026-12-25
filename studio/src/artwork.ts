@@ -109,15 +109,3 @@ export const seams = (paths: Stroke[], T: number, r: Random, field?: Field) => t
 
 /** A corded edge: thread wrapped over a border. */
 export const cord = (path: Stroke, T: number, r: Random, field?: Field) => threads(sew(loose([path], false), flat, T, r), T, 1, field)
-
-/** The name repeated end to end along a path, `size` cm tall. */
-export function running(S: Settings, path: Path, field?: Field): THREE.Mesh[] {
-    const r = random(S.seed), one = write('stitch & ash ', { ...S, loose: 0 }, random(1), true).width, u = S.size / 9
-    const n = Math.max(1, Math.floor(path.length / (one * u))), { letters, width } = write('stitch & ash '.repeat(n), S, r, true), gap = path.length / width
-    const place: Place = (x, dx, y) => {
-        const [p, t] = path.on(x * gap + dx * u), h = (y - 3.3) * u
-        return [p.x - t.y * h, p.y + t.x * h]
-    }
-    const T = S.thread / 10
-    return threads(sew(letters, place, T, r), T, 1, field)
-}
