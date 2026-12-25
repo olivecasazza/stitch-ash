@@ -44,5 +44,8 @@ const oneFile = (): Plugin => ({
 
 export default defineConfig({
     plugins: [presets(), oneFile()],
+    // the renderer lives with the storefront in ../app/stitch; it must use this app's copy of three
+    resolve: { dedupe: ['three'] },
+    server: { fs: { allow: ['..'] } },
     build: { assetsInlineLimit: Infinity, modulePreload: false },
 })

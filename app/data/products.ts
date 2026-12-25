@@ -1,144 +1,92 @@
 /**
- * Product lineup — single source of truth for static product data.
- *
- * Used for:
- *   - Homepage ProductCard render
- *   - PDP fallback when Shopify Storefront API has no matching product (pre-launch)
- *   - getStaticPaths pre-render list
- *
- * All three pieces are embroidered black-on-black. Each carries two embroidered
- * elements: a ComfyUI-generated design and a small brand-name mark.
+ * The three pieces, as the repo knows them. Shopify is the source of truth on
+ * the live site for names, prices and facts; this mirror fills in when it returns
+ * nothing, and carries the pictures until there are photographs. `details` must match the
+ * catalog YAML word for word (src/catalog/product-copy.test.ts).
  */
-
 export interface ProductSize {
-  label: string;
-  value: string;
+    label: string
+    value: string
 }
 
 export interface ProductAccordionSection {
-  label: string;
-  /** One fact per line, DESIGN.md "Product copy". */
-  lines: string[];
+    label: string
+    /** One fact per line, DESIGN.md "Product copy". */
+    lines: string[]
+}
+
+export interface ProductPicture {
+    src: string
+    alt: string
 }
 
 export interface StaticProduct {
-  /** Shopify handle / URL slug — must match Shopify product handle when live. */
-  handle: string;
-  /** Human-readable product name. */
-  name: string;
-  /** Price in USD (whole dollars). */
-  price: number;
-  /** Available sizes. Single-entry ["One size"] for non-sized items. */
-  sizes: ProductSize[];
-  /** Badge variant for ProductCard + PDP. Optional — only set when a card
-   *  warrants one (per UX_FRAMEWORK: "use sparingly"). Not set on every card. */
-  badge?: "made-to-order";
-  /** Every product fact, as expander sections. Static mirror of the catalog
-   *  YAML `bodyHtml` pairs, used when Shopify returns no description.
-   *  DESIGN.md "Product copy". */
-  details: ProductAccordionSection[];
-  /** Optional product image URL for ProductCard. */
-  imageSrc?: string;
-  /** Optional alt text for product image. */
-  imageAlt?: string;
-  /** Silhouette for the product image plate, per SKU. STI-541: the storefront
-   *  shipped one generic hoodie outline for every product, so the Lanyard and
-   *  Sticker cards pictured a hoodie. Declared per SKU so this cannot recur. */
+    /** Shopify handle and URL slug. */
+    handle: string
+    name: string
+    /** Whole US dollars. */
+    price: number
+    /** One "One size" entry for unsized pieces. */
+    sizes: ProductSize[]
+    details: ProductAccordionSection[]
+    /** Exported from studio/, and labelled as renderings on the page. They win over Shopify's pictures: delete them once real photographs are uploaded. */
+    renders: ProductPicture[]
 }
 
-// TODO (STI-318): Replace imageSrc values with real Shopify CDN URLs once commerce-eng
-// uploads product photography. Expected format:
-// https://cdn.shopify.com/s/files/{product-id}/{image-id}.{ext}
-//
-// STI-541 measured this on the live storefront rather than assuming it. The
-// Storefront read behind /collection/featured returns real products —
-// gid://shopify/Product/15107230335021, availableForSale true, price 185.0 —
-// with `featuredImage: null` and `images.edges: []`. The catalog has no
-// photography to serve, so the image plate is the honest customer-facing state
-// until commerce-eng uploads it. Do not read `imageSrc: undefined` as a bug
-// local to this file: it mirrors the catalog.
-const PRODUCTS_DATA: StaticProduct[] = [
-  {
-    handle: "sku-001",
-    name: "Embroidered Hoodie",
-    price: 185,
-    details: [
-      { label: "Material", lines: ["Cotton fleece.", "Brushed interior."] },
-      { label: "Fit", lines: ["Oversized.", "Dropped shoulder."] },
-      { label: "Construction", lines: ["Double-stitched seams."] },
-      {
-        label: "Embroidery",
-        lines: ["Black thread on black.", "Design on chest.", "Mark on left sleeve."],
-      },
-      {
-        label: "Care",
-        lines: ["Cold wash, inside out.", "Tumble dry low or hang.", "Do not dry-clean."],
-      },
-      {
-        label: "Shipping & Returns",
-        lines: [
-          "Made to order in small batches.",
-          "Tracked shipping.",
-          "No returns. Faulty or wrong items replaced.",
+export const PRODUCTS: StaticProduct[] = [
+    {
+        handle: 'sku-001',
+        name: 'Hoodie',
+        price: 110,
+        details: [
+            { label: 'Material', lines: ['Heavyweight fleece.'] },
+            { label: 'Fit', lines: ['Oversized.'] },
+            { label: 'Embroidery', lines: ['Grey thread on black.', 'Large circle on the back.'] },
+            { label: 'Care', lines: ['Cold wash, inside out.', 'Tumble dry low or hang.', 'Do not dry-clean.'] },
+            { label: 'Shipping & Returns', lines: ['Made to order.', 'Tracked shipping.', 'No returns. Faulty or wrong items replaced.'] },
         ],
-      },
-    ],
-    sizes: [
-      { label: "S", value: "S" },
-      { label: "M", value: "M" },
-      { label: "L", value: "L" },
-      { label: "XL", value: "XL" },
-      { label: "XXL", value: "XXL" },
-    ],
-    imageSrc: undefined,
-    imageAlt: "Embroidered Hoodie — flat lay on black surface",
-  },
-  {
-    handle: "sku-002",
-    name: "Embroidered Lanyard",
-    price: 35,
-    details: [
-      {
-        label: "Material",
-        lines: ["Woven black fabric.", "Double-stitched edges.", "Breakaway clip."],
-      },
-      { label: "Size", lines: ["90 cm."] },
-      {
-        label: "Embroidery",
-        lines: ["Black thread on black.", "Mark repeated full length."],
-      },
-      { label: "Care", lines: ["Spot clean only."] },
-      {
-        label: "Shipping & Returns",
-        lines: ["Made to order.", "Tracked shipping.", "No returns. Faulty or wrong items replaced."],
-      },
-    ],
-    sizes: [{ label: "One size", value: "one-size" }],
-    imageSrc: undefined,
-    imageAlt: "Embroidered Lanyard — hanging with breakaway clip",
-  },
-  {
-    handle: "sku-003",
-    name: "Embroidered Sticker",
-    price: 15,
-    details: [
-      { label: "Material", lines: ["Embroidered patch.", "Merrowed border."] },
-      { label: "Size", lines: ["6 × 6 cm design area."] },
-      { label: "Embroidery", lines: ["Black thread on black."] },
-      { label: "Application", lines: ["Adhesive back.", "Heat-press onto fabric."] },
-      {
-        label: "Care",
-        lines: ["On fabric: cold wash inside out, hang dry.", "Loose: keep dry."],
-      },
-      {
-        label: "Shipping & Returns",
-        lines: ["Made to order.", "Tracked shipping.", "No returns. Faulty or wrong items replaced."],
-      },
-    ],
-    sizes: [{ label: "One size", value: "one-size" }],
-    imageSrc: undefined,
-    imageAlt: "Embroidered Sticker patch on black fabric",
-  },
-];
+        sizes: [{ label: 'S', value: 'S' }, { label: 'M', value: 'M' }, { label: 'L', value: 'L' }, { label: 'XL', value: 'XL' }, { label: 'XXL', value: 'XXL' }],
+        renders: [
+            { src: '/renders/hoodie.webp', alt: 'Black hoodie from the back, a circle of grey stitched lettering between the shoulders' },
+            { src: '/renders/hoodie-close.webp', alt: 'The stitched circle up close' },
+        ],
+    },
+    {
+        handle: 'sku-002',
+        name: 'Keychain',
+        price: 10,
+        details: [
+            { label: 'Material', lines: ['Black twill.', 'Corded edge.', 'Metal split ring.'] },
+            { label: 'Size', lines: ['14 × 3 cm.'] },
+            { label: 'Embroidery', lines: ['Grey thread on black.'] },
+            { label: 'Care', lines: ['Spot clean only.'] },
+            { label: 'Shipping & Returns', lines: ['Tracked shipping.', 'No returns. Faulty or wrong items replaced.'] },
+        ],
+        sizes: [{ label: 'One size', value: 'one-size' }],
+        renders: [
+            { src: '/renders/keychain.webp', alt: 'Black flight-tag keychain, stitch & ash in grey thread, metal split ring' },
+            { src: '/renders/keychain-close.webp', alt: 'The eyelet, ring and lettering up close' },
+        ],
+    },
+    {
+        handle: 'sku-003',
+        name: 'Patch',
+        price: 6,
+        details: [
+            { label: 'Material', lines: ['Black twill.', 'Corded edge.'] },
+            { label: 'Size', lines: ['6 × 6 cm design area.'] },
+            { label: 'Embroidery', lines: ['Grey thread on black.'] },
+            { label: 'Application', lines: ['Adhesive back, or sew on.'] },
+            { label: 'Care', lines: ['Sewn on: cold wash, inside out.'] },
+            { label: 'Shipping & Returns', lines: ['Tracked shipping.', 'No returns. Faulty or wrong items replaced.'] },
+        ],
+        sizes: [{ label: 'One size', value: 'one-size' }],
+        renders: [
+            { src: '/renders/patch.webp', alt: 'Square black patch, stitch & ash in grey thread over two lines' },
+            { src: '/renders/patch-close.webp', alt: 'The stitched letters up close' },
+        ],
+    },
+]
 
-export { PRODUCTS_DATA as PRODUCTS };
+/** The rendering a listing shows for a handle Shopify has no picture for. */
+export const renderOf = (handle: string) => PRODUCTS.find(p => p.handle === handle)?.renders[0]

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { artwork, cord, Path } from '../artwork'
+import { artwork, cord, Path } from '../../../app/stitch/artwork'
 import { cut, type Piece } from '../cloth'
-import { random } from '../letters'
+import { random } from '../../../app/stitch/letters'
 import type { Product } from '.'
 
 // A flight tag: 14 x 3.2 cm of twill with a corded edge, hung from a split ring. The name reads along it.

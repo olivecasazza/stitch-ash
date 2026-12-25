@@ -83,13 +83,8 @@ const { data: products } = await useStorefrontData(key, `#graphql
         arrows
         loop
     >
-        <!-- One full-width index row per slide. The carousel used to shrink
-             each item to a third of the viewport, which is a tile column and
-             broke the row: ProductCard is a hairline row, not a card. `:handle`
-             and `:loading` were never ProductCard props and fell through onto
-             the row's <NuxtLink> as junk attributes. -->
         <ProductCard
-            :href="`/product/${product.handle}`"
+            :handle="product.handle"
             :name="product.title"
             :price="product.priceRange?.minVariantPrice?.amount ?? ''"
             :image-src="product.featuredImage?.url"

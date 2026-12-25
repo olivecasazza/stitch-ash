@@ -1,6 +1,6 @@
 # Studio
 
-A dev-only app for rendering our products: real pen strokes, sewn as thread, on cloth. It never ships with the storefront and keeps its own dependencies.
+A dev-only app for rendering our products: real pen strokes, sewn as thread, on cloth. The app never ships and keeps its own dependencies. The stitch renderer itself is `app/stitch/`, shared with the storefront, and the homepage circle there reads `presets/homepage.json`: saving it here changes the site.
 
 ```sh
 cd studio
@@ -14,8 +14,10 @@ pnpm build    # dist/index.html, one file that opens straight from disk
 
 Sizes are in centimetres and thread in millimetres. A real 40-weight embroidery thread is about 0.4 mm.
 
-To add a product: write `src/products/<name>.ts`, list it in `src/products/index.ts`, and add `presets/<name>.json`. The panel shows whichever settings the preset names (all of them are in `src/settings.ts`).
+To add a product: write `src/products/<name>.ts`, list it in `src/products/index.ts`, and add `presets/<name>.json`. The panel shows whichever settings the preset names (all of them are in `../app/stitch/settings.ts`).
 
-These are renderings, not photographs, and must not be passed off as pictures of a finished product.
+These are renderings, not photographs. Wherever the shop shows one it says so.
 
 The letters come from the pen program in `pen/`; see `pen/letters.py` to write new ones.
+
+The pictures in `public/renders/` are this app's 2048 px exports, as 1400 px WebP.

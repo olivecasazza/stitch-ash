@@ -1,20 +1,12 @@
 <script setup lang="ts">
+import { PRODUCTS } from '~/data/products'
 
-// STI-579: the capsule grid rendered `PRODUCTS` from `app/data/products.ts`.
-// It now reads the Storefront API, the same way `/product/[handle]` and
-// `/collection/[handle]` already do, so a catalog change in Shopify is what
-// changes this page. Capped at 4 so the homepage stays a capsule preview and
-// `/products` stays the full listing; `PRODUCTS` is still the pre-launch
-// fallback on the PDP and is intentionally not deleted.
-//
-// `sortKey: 'TITLE'` reproduces the order the static array rendered in. See the
-// longer note in `app/pages/products.vue` on why the root `products()` field
-// rejects `COLLECTION_DEFAULT`.
+definePageMeta({ circle: true })
+
 const { locale } = useI18n()
+const localePath = useLocalePath()
 
-const key = computed(() => `home-products-${locale.value}`)
-
-const { data: connection, status } = await useStorefrontData(key, `#graphql
+const { data: connection } = await useStorefrontData(computed(() => `home-products-${locale.value}`), `#graphql
   query FetchHomeProducts(
       $first: Int,
       $sortKey: ProductSortKeys,
@@ -31,167 +23,114 @@ const { data: connection, status } = await useStorefrontData(key, `#graphql
   ${IMAGE_FRAGMENT}
   ${PRICE_FRAGMENT}
 `, {
-  variables: computed(() => productListInputSchema.parse({
-    first: 4,
-    sortKey: 'TITLE',
-    reverse: false,
-  })),
-  transform: data => data?.products,
-  cache: 'long',
+    // The root `products` field has no COLLECTION_DEFAULT order (src/catalog/root-product-sort-keys.test.ts).
+    variables: computed(() => productListInputSchema.parse({ first: 4, sortKey: 'TITLE', reverse: false })),
+    transform: data => data?.products,
+    cache: 'long',
 })
 
-const products = computed(() => flattenConnection(connection.value))
+/** Shopify first. The repo's copy only stands in while the store cannot be reached. */
+const rows = computed(() => {
+    const live = flattenConnection(connection.value).map(p => ({
+        handle: p.handle,
+        name: p.title,
+        price: formatPriceAmount(p.priceRange?.minVariantPrice?.amount, locale.value),
+    }))
+    return live.length ? live : PRODUCTS.map(p => ({ handle: p.handle, name: p.name, price: String(p.price) }))
+})
 
 useSeoMeta({
-  title: 'STITCH AND ASH — Embroidered Apparel',
-  description: 'Minimal, embroidered, and black on black. Heavyweight cotton fleece hoodies, double-stitched to last.'
+    title: 'Stitch & Ash',
+    description: 'Embroidered hoodies, keychains and patches.',
 })
 </script>
 
 <template>
-  <main>
-    <!-- HERO — the sheet's title block. Flush left, page-sized wordmark. -->
-    <section class="hero wrap">
-      <h1 class="hero__mark">
-        <svg
-          class="mark"
-          viewBox="0 0 700 100"
-          preserveAspectRatio="xMinYMid meet"
-          role="img"
-          aria-label="STITCH AND ASH"
-        >
-          <text
-            x="0"
-            y="72"
-            text-anchor="start"
-            font-family="'JetBrains Mono', monospace"
-            font-size="73"
-            letter-spacing="4"
-            font-weight="500"
-          >STITCH &amp; ASH</text>
-        </svg>
-      </h1>
-      <ul class="hero__facts">
-        <li>Black on black.</li>
-        <li>Embroidered.</li>
-        <li>Heavyweight cotton fleece.</li>
-        <li>Double-stitched.</li>
-        <li>Made to order.</li>
-      </ul>
-    </section>
-
-    <!-- PRODUCTS — the index itself. Heading is sr-only: the grid is the
-         heading, and no label line sits above it. -->
-    <section class="wrap products-section" aria-labelledby="prod-h">
-      <h2 id="prod-h" class="sr-only">The first capsule</h2>
-      <div v-if="products.length" class="index-rows">
-        <ProductCard
-          v-for="p in products"
-          :key="p.id"
-          :href="`/product/${p.handle}`"
-          :name="p.title"
-          :price="p.priceRange?.minVariantPrice?.amount ?? ''"
-          :image-src="p.featuredImage?.url"
-          :image-alt="p.featuredImage?.altText ?? p.title"
-        />
-      </div>
-      <p v-else-if="status === 'pending'" class="note" role="status" aria-live="polite">
-        Loading the capsule.
-      </p>
-      <p v-else class="note">
-        Capsule restocking. Check back shortly.
-      </p>
-    </section>
-
-    <!-- BRAND STATEMENT — approved copy, set flush left in the measure.
-         The hairline and the space above it do the separating; no band. -->
-    <section id="statement" class="statement">
-      <div class="wrap measure">
-        <p>Black cotton, black thread, one pair of hands. Embroidery is the point.</p>
-      </div>
-    </section>
-  </main>
+    <main class="home wrap--wide">
+        <div class="home__column">
+            <h1><WrittenName /></h1>
+            <ol
+                class="home__rows"
+                aria-label="Shop"
+            >
+                <li
+                    v-for="row in rows"
+                    :key="row.handle"
+                >
+                    <NuxtLink :to="localePath(`/product/${row.handle}`)">
+                        {{ row.name }} <span v-if="row.price">${{ row.price }}</span>
+                    </NuxtLink>
+                </li>
+            </ol>
+        </div>
+    </main>
 </template>
 
 <style scoped>
-/* ─── Title block ──────────────────────────────────────────────────────── */
+/* The whole shop in one screen: the name, and what there is. */
+.home {
+    --row: clamp(44px, 7.6svh, 68px);
 
-/* `.hero` is centred globally; the sheet's opening is flush left. */
-.hero {
-  padding-block: var(--space-4xl) var(--section-lg);
-  border-block-end: var(--rule);
-  text-align: start;
+    display: grid;
+    align-items: center;
+    padding-block-end: clamp(1.5rem, 9svh, 5.5rem);
 }
 
-.hero__mark {
-  margin: 0;
-  font-weight: 500;
+.home__column {
+    width: min(44vw, 90svh);
 }
 
-/* The SVG viewBox is `0 0 700 100`, so the shopper sees
-   `font-size x (renderedWidth / 700)`. `font-size` here is a presentation
-   attribute in user units, never a CSS declaration, so it cannot resolve
-   through tokens.css: 73 user units at a 24rem (384px) box renders at
-   73 x (384 / 700) ~= 40px, the `text-3xl` page-heading step. Declared
-   width is capped so the size cannot drift under the type floor. */
-.hero__mark svg {
-  display: block;
-  width: 24rem;
-  max-width: 100%;
-  height: auto;
+h1 {
+    margin: 0;
 }
 
-/* The old tagline was a ragged three-line sentence. It is now five fact
-   lines, one per row, flush left, no ragged wrap and nothing invented. */
-.hero__facts {
-  margin: var(--space-xl) 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: var(--space-xs);
-  font-size: var(--text-lg);
-  line-height: 1.5;
-  color: var(--grey-200);
+.home__rows {
+    margin: clamp(12px, 3svh, 36px) 0 0;
+    padding: 0;
+    list-style: none;
 }
 
-/* ─── The index ────────────────────────────────────────────────────────── */
-
-.products-section {
-  padding-block: var(--section-lg) var(--section-md);
+.home__rows a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--row);
+    border-block-end: var(--rule-stitch);
+    font-size: clamp(0.95rem, 0.55rem + 1.1svh + 0.35vw, 1.4rem);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: padding var(--transition-base), color var(--transition-base);
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
+.home__rows li:first-child a {
+    border-block-start: var(--rule-stitch);
 }
 
-.note {
-  font-size: var(--text-base);
-  color: var(--grey-400);
+.home__rows span {
+    color: var(--grey-400);
+    font-feature-settings: 'tnum' 1;
+    letter-spacing: 0;
 }
 
-/* ─── Statement ────────────────────────────────────────────────────────── */
-
-/* Hairline on top, space below the grid; the filled band and the `.eyebrow`
-   label are gone, so nothing here is decoration. */
-.statement {
-  border-block-start: var(--rule);
-  padding-block: var(--section-lg) var(--section-xl);
-  text-align: start;
+.home__rows a:is(:hover, :focus-visible) {
+    padding-inline: clamp(6px, 1vw, 14px);
+    color: var(--white);
 }
 
-.statement p {
-  margin: 0;
-  font-size: var(--text-2xl);
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-  color: var(--bone);
+.home__rows a:is(:hover, :focus-visible) span {
+    color: var(--white);
+}
+
+@media (max-width: 720px) {
+    .home {
+        --row: clamp(48px, 7.4svh, 60px);
+
+        align-items: end;
+    }
+
+    .home__column {
+        width: 100%;
+    }
 }
 </style>

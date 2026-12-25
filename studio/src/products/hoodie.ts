@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { artwork, Path, seams } from '../artwork'
+import { artwork, Path, seams } from '../../../app/stitch/artwork'
 import { cut, type Fold, type Piece } from '../cloth'
-import { random } from '../letters'
+import { random } from '../../../app/stitch/letters'
 import type { Product } from '.'
 
 type Point = [number, number]

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { artwork, cord, Path } from '../artwork'
+import { artwork, cord, Path } from '../../../app/stitch/artwork'
 import { cut } from '../cloth'
-import { random } from '../letters'
+import { random } from '../../../app/stitch/letters'
 import type { Product } from '.'
 
 const W = 6.6, BORDER = 0.3 // a 6 cm design area inside a corded edge

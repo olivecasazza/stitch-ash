@@ -1,6 +1,6 @@
 """Write every letter of the name a dozen times with the pen and export the strokes.
 
-Usage, from studio/: python3 pen/letters.py SEED src/letters.json   (needs numpy, scipy, pillow)
+Usage, from studio/: python3 pen/letters.py SEED ../app/stitch/letters.json   (needs numpy, scipy, pillow)
 
 The studio composes rings from this pool in the browser, so the letter shapes are exactly the pen's: each
 stroke is a ribbon swept by the nib, stored as its two edges (ax, ay, bx, by per point, units x100, x-height 500).

@@ -1,5 +1,5 @@
 import type * as THREE from 'three'
-import type { Settings } from '../settings'
+import type { Settings } from '../../../app/stitch/settings'
 import { hoodie } from './hoodie'
 import { keychain } from './keychain'
 import { patch } from './patch'

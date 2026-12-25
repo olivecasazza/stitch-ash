@@ -1,28 +1,25 @@
 id: stitch-ash.sku-002
-title: Embroidered Lanyard
+title: Keychain
 handle: sku-002
 productType: Accessories
 vendor: STITCH AND ASH
 status: ACTIVE
 tags:
   - embroidered
-  - black-on-black
-  - made-to-order
 bodyHtml: |
   <h3>Material</h3>
   <ul>
-    <li>Woven black fabric.</li>
-    <li>Double-stitched edges.</li>
-    <li>Breakaway clip.</li>
+    <li>Black twill.</li>
+    <li>Corded edge.</li>
+    <li>Metal split ring.</li>
   </ul>
   <h3>Size</h3>
   <ul>
-    <li>90 cm.</li>
+    <li>14 × 3 cm.</li>
   </ul>
   <h3>Embroidery</h3>
   <ul>
-    <li>Black thread on black.</li>
-    <li>Mark repeated full length.</li>
+    <li>Grey thread on black.</li>
   </ul>
   <h3>Care</h3>
   <ul>
@@ -30,7 +27,6 @@ bodyHtml: |
   </ul>
   <h3>Shipping &amp; Returns</h3>
   <ul>
-    <li>Made to order.</li>
     <li>Tracked shipping.</li>
     <li>No returns. Faulty or wrong items replaced.</li>
   </ul>
@@ -39,7 +35,7 @@ options:
     values: ["Default Title"]
 variants:
   - sku: sku-002
-    price: "35.00"
+    price: "10.00"
     option1: "Default Title"
     inventoryManagement: SHOPIFY
     inventoryPolicy: CONTINUE

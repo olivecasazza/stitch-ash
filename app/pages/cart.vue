@@ -26,8 +26,7 @@
 const { loading, lines, quantity, subtotal, checkoutUrl } = useCart()
 
 useSeoMeta({
-    title: 'Cart — STITCH AND ASH',
-    description: 'Your cart. Selected items and your subtotal.',
+    title: 'Cart — Stitch & Ash',
 })
 
 const localePath = useLocalePath()
@@ -43,7 +42,7 @@ const hasLines = computed(() => lines.value.length > 0)
 </script>
 
 <template>
-    <main class="cart wrap">
+    <main class="cart wrap--wide">
         <h1 class="cart__title">
             {{ $t('cart.title') }}
         </h1>
@@ -72,11 +71,8 @@ const hasLines = computed(() => lines.value.length > 0)
             >
                 {{ $t('cart.emptyTitle') }}
             </h2>
-            <p class="cart__empty-note">
-                {{ $t('cart.emptyNote') }}
-            </p>
             <NuxtLink
-                :to="localePath('/products')"
+                :to="localePath('/shop')"
                 class="btn-primary cart__empty-cta"
             >
                 {{ $t('cart.emptyAction') }}
@@ -162,114 +158,68 @@ const hasLines = computed(() => lines.value.length > 0)
 </template>
 
 <style scoped>
-/* Page shell. Same padding rhythm as app/pages/contact.vue: the h1 on the
-   display step, then content. */
 .cart {
-  padding-block-start: var(--space-2xl);
-  padding-block-end: var(--space-5xl);
+  align-content: start;
+  padding-block: var(--space-2xl) var(--section-xl);
+}
+
+.cart > * {
+  width: 100%;
+  max-width: 40rem;
 }
 
 .cart__title {
-  font-family: var(--font-display);
-  font-size: var(--text-3xl);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
   margin: 0;
-  color: var(--bone);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+  text-transform: uppercase;
 }
 
-/* components.numeric — typography.numeric is 13px / 500 / tnum. A count is a
-   bare integer, so it is tabular or the digit jitters between 9 and 10
-   (STI-521). Grey-400 because it is a secondary voice; `bone` is reserved for
-   copy the reader is expected to read. */
 .cart__count {
   margin: var(--space-sm) 0 0;
   color: var(--grey-400);
-  font-size: var(--text-base);
-  font-weight: 500;
-  font-feature-settings: "tnum" 1;
-  line-height: 1.4;
 }
 
 .cart__sub {
-  font-family: var(--font-body);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: 0.12em;
-  font-feature-settings: "tnum" 1;
-  text-transform: uppercase;
-  color: var(--grey-400);
-  margin: 0 0 var(--space-lg);
+  position: absolute;
+  clip-path: inset(50%);
 }
 
 .cart__lines {
+  margin: var(--space-2xl) 0 0;
+  padding: 0;
+  border-block-start: var(--rule-stitch);
   list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: var(--rule-light);
-}
-
-/* CartLineItem owns the row's own geometry (its `border-bottom` hairline, its
-   4:5 media box, its stepper). This rule only removes the list marker gutter
-   and makes the page ground legible for the stepper's own hover, which was
-   tuned for the charcoal slideover: `--grey-950` on `--ink-black` is 1.19:1,
-   so the hover step needs the charcoal it was designed against. The page gives
-   it one. */
-.cart__line {
-  margin: 0;
-  padding: 0;
-  background: var(--charcoal);
-  padding-inline: var(--space-lg);
-}
-
-.cart__line + .cart__line {
-  border-top: var(--rule-light);
 }
 
 .cart__footer {
-  display: flex;
-  flex-direction: column;
+  display: grid;
   gap: var(--space-lg);
-  margin-block-start: var(--space-2xl);
-  padding-block-start: var(--space-xl);
-  border-block-start: var(--rule-light);
+  margin-block-start: var(--space-xl);
 }
 
 .cart__totals {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-md);
 }
 
 .cart__totals-label {
   margin: 0;
   color: var(--grey-400);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: 0.12em;
-  font-feature-settings: "tnum" 1;
-  text-transform: uppercase;
-}
-
-/* components.price — typography.numeric, grey-200. The em dash while a
-   subtotal is genuinely absent keeps the row's height stable instead of
-   collapsing; it is not a money value and is never read as one. */
-.cart__totals-amount {
-  color: var(--grey-200);
-  font-size: var(--text-base);
-  font-weight: 500;
-  font-feature-settings: "tnum" 1;
-  line-height: 1.4;
 }
 
 .cart__totals-value {
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
+}
+
+.cart__totals-amount {
+  color: var(--bone);
+  font-size: var(--text-lg);
 }
 
 .cart__spinner {
@@ -280,77 +230,19 @@ const hasLines = computed(() => lines.value.length > 0)
   margin: 0;
   color: var(--grey-400);
   font-size: var(--text-sm);
-  line-height: 1.4;
 }
 
-.cart__checkout {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-sm);
-  align-self: flex-start;
-  min-height: 44px;
-  text-decoration: none;
-}
-
-.cart__checkout-icon {
-  width: var(--space-lg);
-  height: var(--space-lg);
-}
-
-/* components.button-disabled — DESIGN.md declares the disabled state as
-   `primary` border, `grey-400` text, no fill. `.btn-primary` is the primary
-   token, so the disabled override is stated here rather than inherited from a
-   component that does not exist yet. */
-.cart__checkout:disabled,
-.cart__checkout[aria-disabled="true"] {
-  background: transparent;
-  border-color: var(--primary);
-  color: var(--grey-400);
-  cursor: not-allowed;
-}
-
-/* Empty state. No plate, no fill: DESIGN.md has no card for "nothing here", so
-   it reads as type on the page ground with a hairline above it, the same
-   way `.contact__panel` marks a section boundary. */
 .cart__empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xl);
   margin-block-start: var(--space-xl);
-  padding-block-start: var(--space-2xl);
-  border-block-start: var(--rule-light);
 }
 
 .cart__empty-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: 0em;
-  color: var(--bone);
-}
-
-.cart__empty-note {
-  margin: var(--space-md) 0 0;
-  max-width: var(--measure);
   color: var(--grey-400);
-  font-size: var(--text-base);
-  line-height: 1.55;
-}
-
-.cart__empty-cta {
-  display: inline-flex;
-  align-items: center;
-  margin-block-start: var(--space-xl);
-  min-height: 44px;
-  text-decoration: none;
-}
-
-/* components.focus-ring — 2px stroke in `colors.focus`, 4px offset. The base
-   rule in global.css is a 1px `--bone` hairline at the same offset; every
-   focusable this page owns declares the ring itself, so the cart is readable
-   by keyboard at the token's own weight (STI-578 / STI-608 lineage). */
-.cart :is(a, button):focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 4px;
+  font-size: var(--text-lg);
+  font-weight: 400;
 }
 </style>

@@ -3,10 +3,11 @@ import '@fontsource/jetbrains-mono/latin-500.css'
 import './studio.css'
 import GUI from 'lil-gui'
 import * as THREE from 'three'
+import { aimAtPage } from '../../app/stitch/circle'
 import { table } from './cloth'
-import { relight } from './material'
+import { relight } from '../../app/stitch/material'
 import { products } from './products'
-import { controls, NEUTRAL, RING_ONLY, type NumberKey, type Settings } from './settings'
+import { controls, NEUTRAL, RING_ONLY, type NumberKey, type Settings } from '../../app/stitch/settings'
 
 const presets = Object.fromEntries(Object.entries(import.meta.glob<Partial<Settings>>('../presets/*.json', { eager: true, import: 'default' }))
     .map(([path, preset]) => [path.match(/(\w+)\.json$/)![1]!, preset]))
@@ -50,20 +51,13 @@ function rebuild() {
 }
 
 function place(w: number, h: number) {
-    const reach = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
     if (product.page) {
-        // the circle is drawn as if on its own square, of which the window shows a part
-        const m = phone.matches, d = (m ? S.mwide : S.wide) / 100 * Math.max(w, h), far = 1.03 * S.size / 2 / reach
-        camera.aspect = 1
-        camera.setViewOffset(d, d, d / 2 - (m ? S.mcx : S.cx) / 100 * w, d / 2 - (m ? S.mcy : S.cy) / 100 * h, w, h)
-        camera.position.set(light.x * S.parallax * S.size / 2, light.y * S.parallax * S.size / 2, far)
-        camera.up.set(0, 1, 0)
-        camera.lookAt(0, 0, 0)
+        aimAtPage(camera, S, light, w, h, phone.matches)
     }
     else {
         // the framed square always fits, whatever shape the window is
         camera.aspect = w / h
-        const far = S.frame / 2 / reach / Math.min(1, w / h), yaw = THREE.MathUtils.degToRad(S.yaw), tilt = THREE.MathUtils.degToRad(S.pitch3d), roll = THREE.MathUtils.degToRad(S.roll)
+        const reach = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), far = S.frame / 2 / reach / Math.min(1, w / h), yaw = THREE.MathUtils.degToRad(S.yaw), tilt = THREE.MathUtils.degToRad(S.pitch3d), roll = THREE.MathUtils.degToRad(S.roll)
         camera.position.set(S.panx + far * Math.sin(yaw) * Math.cos(tilt), S.pany - far * Math.sin(tilt), far * Math.cos(yaw) * Math.cos(tilt))
         camera.up.set(Math.sin(roll), Math.cos(roll), 0)
         camera.lookAt(S.panx, S.pany, 0)

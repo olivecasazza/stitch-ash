@@ -1,6 +1,6 @@
 import * as THREE from 'three'
-import { random } from './letters'
-import { look, type Field } from './material'
+import { random } from '../../app/stitch/letters'
+import { look, type Field } from '../../app/stitch/material'
 
 const WEAVES = ['fleece', 'rib', 'twill', 'metal', 'plastic'] as const
 export type Weave = (typeof WEAVES)[number]
