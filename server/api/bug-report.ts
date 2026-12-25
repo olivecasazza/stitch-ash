@@ -13,14 +13,11 @@ const sanitizeSeverity = (severity: any) => {
   return "medium";
 };
 
-const isAdminSubmission = (payload: any, event: any, env: any) => {
-  const token = getHeader(event, "x-admin-bug-token") || "";
-  if (env.ADMIN_BUG_REPORT_TOKEN && token === env.ADMIN_BUG_REPORT_TOKEN) return true;
-
-  // Admin UI is deliberately explicit (`?admin=1`). Regular users never set
-  // this and are routed to a human-admin-friendly queue instead of Paperclip.
-  return payload.adminMode === true || payload.adminMode === "true";
-};
+// Paperclip issues are picked up by agents, so only a caller holding the token
+// may create one. Nothing in the request body can grant it.
+const isAdminSubmission = (event: any, env: any) =>
+  Boolean(env.ADMIN_BUG_REPORT_TOKEN) &&
+  getHeader(event, "x-admin-bug-token") === env.ADMIN_BUG_REPORT_TOKEN;
 
 const formatDiagnostics = (diagnostics: any) => {
   if (!diagnostics) return "{}";
@@ -90,27 +87,31 @@ async function createPaperclipIssue(payload: any, env: any) {
 }
 
 async function storeHumanAdminReport(payload: any, env: any) {
+  if (!env.STITCH_BUG_REPORTS) {
+    throw createError({
+      statusCode: 503,
+      statusMessage: "Messages cannot be saved right now.",
+    });
+  }
   const id = `${ADMIN_FEEDBACK_PREFIX}${Date.now()}:${crypto.randomUUID()}`;
   const report = {
     id,
     kind: "human-admin-feedback",
     description: asString(payload.description),
+    name: asString(payload.contactName),
     email: asString(payload.email),
     route: asString(payload.route),
     diagnostics: payload.diagnostics ?? null,
     createdAt: new Date().toISOString(),
   };
 
-  // On Cloudflare Pages, STITCH_BUG_REPORTS is bound as a KV namespace
-  if (env.STITCH_BUG_REPORTS) {
-    await env.STITCH_BUG_REPORTS.put(id, JSON.stringify(report), {
-      metadata: {
-        route: report.route,
-        email: report.email,
-        kind: report.kind,
-      },
-    });
-  }
+  await env.STITCH_BUG_REPORTS.put(id, JSON.stringify(report), {
+    metadata: {
+      route: report.route,
+      email: report.email,
+      kind: report.kind,
+    },
+  });
 
   return report;
 }
@@ -136,7 +137,7 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  if (isAdminSubmission(payload, event, env)) {
+  if (isAdminSubmission(event, env)) {
     const result = await createPaperclipIssue(payload, env);
     if (!result.ok) {
       throw createError({
@@ -155,6 +156,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const report = await storeHumanAdminReport(payload, env);
+  setResponseStatus(event, 201);
   return {
     destination: "human-admin-queue",
     id: report.id,
