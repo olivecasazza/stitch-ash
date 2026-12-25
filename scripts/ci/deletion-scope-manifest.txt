@@ -11,9 +11,9 @@
 # --name-only`), never off the PR description, so a mismatch between the title
 # and the diff cannot authorise anything.
 #
-# DECLARED DELETIONS: none.
+# DECLARED DELETIONS: see the end of this file.
 #
-# This file is intentionally empty of declarations. That is the safe default:
+# An empty list is the safe default:
 # an undeclared deletion fails the gate, so the silent path is closed. Add an
 # entry only when a deletion is intended and reviewed:
 #
@@ -45,3 +45,47 @@
 # The baseline must be a non-negative count, and HEAD must still have at least
 # that many assertions, so an override cannot silently absorb a later gutting.
 # Missing issue, sign-off or reason, or a non-numeric baseline, stays a failure.
+
+# Approved by Olive on 2026-12-25, recorded in GitHub issue #259. The STI ids are the issues these files came from.
+
+app/pages/product/[handle].vue
+# issue: STI-579
+# sign-off: Olive Casazza
+# reason: products open in place on the landing; the address lives on in app/pages/index/product/[handle].vue
+
+app/components/DetailsAccordion.vue
+# issue: STI-579
+# sign-off: Olive Casazza
+# reason: facts show as plain lines in app/components/product/Section.vue
+
+app/pages/shop.vue
+# issue: STI-241
+# sign-off: Olive Casazza
+# reason: listed the same three products as the landing, where it now redirects
+
+app/pages/products.vue
+# issue: STI-241
+# sign-off: Olive Casazza
+# reason: listed the same three products as the landing, where it now redirects
+
+app/pages/collections/index.vue
+# issue: STI-241
+# sign-off: Olive Casazza
+# reason: listed the same three products as the landing, where it now redirects
+
+app/pages/collections/all.vue
+# issue: STI-241
+# sign-off: Olive Casazza
+# reason: listed the same three products as the landing, where it now redirects
+
+app/components/ProductGrid.vue
+# issue: STI-241
+# sign-off: Olive Casazza
+# reason: only drew those listing pages
+
+src/catalog/pdp-provenance.test.ts
+# issue: STI-579
+# sign-off: Olive Casazza
+# reason: renamed; its four resolver cases covered code that is gone
+# replacement: src/catalog/pdp-product.test.ts
+
