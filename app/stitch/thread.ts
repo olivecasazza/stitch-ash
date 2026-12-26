@@ -108,9 +108,9 @@ void main() {
     tilt = mix(tilt, p * vW.y * u * 1.5 * relief + t * (smoothstep(.6, .84, dash) - (1. - smoothstep(0., .2, dash))) * relief * fine, run);
     vec3 N = normalize(vec3(tilt - slope(vP.xy), 1.)), F = vec3(mix(p, t, run), 0.);
     F = normalize(F - N * dot(N, F));                                  // the way the fibres run
-    vec3 L = normalize(uLight), V = normalize(cameraPosition - vP), H = normalize(L + V);
-    float lit = max(dot(N, L), 0.), fh = dot(F, H);
-    float shine = pow(max(1. - fh * fh, 0.), gloss) * smoothstep(-.1, .35, dot(N, L));   // thread shines across its fibres
+    vec3 L = normalize(lamp(vP)), V = normalize(cameraPosition - vP), H = normalize(L + V);
+    float lit = max(dot(N, L), 0.) * glow(vP), fh = dot(F, H);
+    float shine = pow(max(1. - fh * fh, 0.), gloss) * smoothstep(-.1, .35, dot(N, L)) * glow(vP);   // thread shines across its fibres
     float groove = 1. - .55 * fine * (1. - run) * pow(abs(f) * 2., 2.5);
     float tone = uDim * groove * (1. - .3 * pow(au, 6.)) * (1. + vary * (h - .5) * fine);
     gl_FragColor = vec4(display(tone * (shade * (amb + key * lit) + sheen * shine)), a);

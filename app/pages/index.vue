@@ -80,6 +80,7 @@ const pieces = computed<Piece[]>(() => {
             // the Studio renderings, until app/data/products.ts drops them for photographs
             pictures: renders.length ? renders : flattenConnection(p.images).map(i => ({ src: i.url as string, alt: i.altText ?? p.title })),
             rendered: renders.length > 0,
+            model: renders.length ? known?.model : undefined,
             variants,
         }
     })

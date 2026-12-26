@@ -3,6 +3,7 @@
  * can be tested without a browser.
  */
 import type { ProductAccordionSection, ProductPicture } from '../data/products'
+import type { Model } from '../stitch/products'
 
 export interface Piece {
   handle: string;
@@ -13,6 +14,8 @@ export interface Piece {
   pictures: ProductPicture[];
   /** The pictures are Studio renderings, and the page has to say so. */
   rendered: boolean;
+  /** Which 3D model draws the piece live over those renderings. */
+  model?: Model;
   variants: PdpVariant[];
 }
 

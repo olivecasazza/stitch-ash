@@ -473,8 +473,8 @@ elsewhere. It is artwork, not type: never re-set it in a font.
 
 ### Stitched circle (`StitchCircle`)
 Decoration behind quiet pages only: landing, contact, orders and errors.
-Settings are `studio/presets/homepage.json`, tuned in Studio. It ignores the
-pointer, holds still under `prefers-reduced-motion`, and if it cannot be drawn
+Settings are `studio/presets/homepage.json`, tuned in Studio. Its light follows the
+pointer. It holds still under `prefers-reduced-motion`, and if it cannot be drawn
 the page is plain black.
 
 ### Product tile
@@ -490,8 +490,10 @@ can be shared and the back button works.
   button come first. Nothing folds away.
 - **Picture** stands beside the column, in front of the circle, which dims to 40%.
   On a phone it sits between the row and the facts.
-- **Pictures** are Studio exports with no background, and the page says "Rendering"
-  beneath them. When a piece has photographs in Shopify, delete its `renders` in
+- **Pictures** are drawn live from the same models and presets as Studio, and the page
+  says "Rendering" beneath them. The pointer carries the light; until it moves, the light
+  rests where Studio left it, and under `prefers-reduced-motion` it stays there. The files
+  in `public/renders/` show first, and are all there is without WebGL. When a piece has photographs in Shopify, delete its `renders` in
   `app/data/products.ts` and the photographs take over.
 - **Match what ships:** the hoodie is modelled on the blank's own size chart, and
   the hoodie, patch and landing circle use the same lettering settings.
