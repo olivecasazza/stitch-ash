@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { artwork, cord, Path } from '../../../app/stitch/artwork'
+import { artwork, cord, Path } from '../artwork'
 import { cut, type Piece } from '../cloth'
-import { random } from '../../../app/stitch/letters'
+import { random } from '../letters'
 import type { Product } from '.'
 
 // A flight tag: 14 x 3.2 cm of twill with a corded edge, hung from a split ring. The name reads along it.
@@ -17,7 +17,7 @@ const arc = (x: number, r: number, from: number, to: number) =>
 
 export const keychain: Product = {
     title: 'Keychain',
-    build(S) {
+    * build(S) {
         const metal = (shape: THREE.Shape, puff: number, tone = 1): Piece => ({ shape, weave: 'metal', puff, tone })
         const twill = cut({
             shape: slab(LONG, WIDE, 0.28), weave: 'twill', puff: 0.3, rumple: 0.025,
@@ -27,11 +27,13 @@ export const keychain: Product = {
         // the ring passes through a metal eyelet: over the tag's end on one side, under it on the other
         const ring = EYE + 1.55, eyelet = arc(EYE, 0.36, 0, Math.PI * 2).band(0.2)
         const hole = new THREE.Shape(new THREE.EllipseCurve(EYE, 0, 0.3, 0.3).getPoints(40))
-        const under = [cut(metal(arc(ring, 1.55, 0, Math.PI * 2).band(0.24), 0.16, 0.8), 1)]
-        const over = [cut(metal(arc(ring, 1.55, Math.PI * 0.35, Math.PI).band(0.24), 0.16), 1), cut(metal(arc(ring, 1.4, Math.PI * 0.2, Math.PI * 0.97).band(0.1), 0.08, 0.7), 1)]
-        return [
-            ...under.flatMap(p => p.meshes), ...twill.meshes, ...cord(edge, 0.05, random(S.seed)), artwork(S, twill.field),
-            ...cut({ shape: hole, weave: 'plastic', puff: 0.1, tone: 0.15 }, 1).meshes, ...cut(metal(eyelet, 0.12), 1).meshes, ...over.flatMap(p => p.meshes),
-        ]
+        yield* cut(metal(arc(ring, 1.55, 0, Math.PI * 2).band(0.24), 0.16, 0.8), 1).meshes
+        yield* twill.meshes
+        yield* cord(edge, 0.05, random(S.seed))
+        yield artwork(S, twill.field)
+        yield* cut({ shape: hole, weave: 'plastic', puff: 0.1, tone: 0.15 }, 1).meshes
+        yield* cut(metal(eyelet, 0.12), 1).meshes
+        yield* cut(metal(arc(ring, 1.55, Math.PI * 0.35, Math.PI).band(0.24), 0.16), 1).meshes
+        yield* cut(metal(arc(ring, 1.4, Math.PI * 0.2, Math.PI * 0.97).band(0.1), 0.08, 0.7), 1).meshes
     },
 }

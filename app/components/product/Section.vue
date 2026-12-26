@@ -29,6 +29,7 @@ async function buy() {
         <ProductGallery
             :pictures="piece.pictures"
             :note="piece.rendered ? 'Rendering' : undefined"
+            :model="piece.model"
             class="piece__pictures"
         />
         <dl class="piece__facts">

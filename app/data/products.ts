@@ -1,3 +1,6 @@
+import type { Model } from '../stitch/products'
+import type { View } from '../stitch/view'
+
 /**
  * The three pieces, as the repo knows them. Shopify is the source of truth on
  * the live site for names, prices and facts; this mirror fills in when it returns
@@ -18,6 +21,10 @@ export interface ProductAccordionSection {
 export interface ProductPicture {
     src: string
     alt: string
+    /** Lit as if the pointer were over it, for small sizes where the resting light is too dim to read. */
+    thumb?: string
+    /** Where the live rendering looks for this picture. Omitted: the framing saved in Studio. */
+    view?: Partial<View>
 }
 
 export interface StaticProduct {
@@ -31,6 +38,8 @@ export interface StaticProduct {
     details: ProductAccordionSection[]
     /** Exported from studio/, and labelled as renderings on the page. They win over Shopify's pictures: delete them once real photographs are uploaded. */
     renders: ProductPicture[]
+    /** The 3D model drawn live over the renders, lit by the pointer. */
+    model: Model
 }
 
 export const PRODUCTS: StaticProduct[] = [
@@ -47,9 +56,10 @@ export const PRODUCTS: StaticProduct[] = [
         ],
         sizes: [{ label: 'S', value: 'S' }, { label: 'M', value: 'M' }, { label: 'L', value: 'L' }, { label: 'XL', value: 'XL' }, { label: 'XXL', value: 'XXL' }],
         renders: [
-            { src: '/renders/hoodie.webp', alt: 'Black hoodie from the back, a circle of grey stitched lettering between the shoulders' },
-            { src: '/renders/hoodie-close.webp', alt: 'The stitched circle up close' },
+            { src: '/renders/hoodie.webp', thumb: '/renders/thumb/hoodie.webp', alt: 'Black hoodie from the back, a wide circle of dark stitched lettering across the back' },
+            { src: '/renders/hoodie-close.webp', thumb: '/renders/thumb/hoodie-close.webp', alt: 'The stitched letters up close', view: { frame: 26, panx: -11.5, pany: 9.5 } },
         ],
+        model: 'hoodie',
     },
     {
         handle: 'sku-002',
@@ -64,9 +74,10 @@ export const PRODUCTS: StaticProduct[] = [
         ],
         sizes: [{ label: 'One size', value: 'one-size' }],
         renders: [
-            { src: '/renders/keychain.webp', alt: 'Black flight-tag keychain, stitch & ash in grey thread, metal split ring' },
-            { src: '/renders/keychain-close.webp', alt: 'The eyelet, ring and lettering up close' },
+            { src: '/renders/keychain.webp', thumb: '/renders/thumb/keychain.webp', alt: 'Black flight-tag keychain, stitch & ash in grey thread, metal split ring' },
+            { src: '/renders/keychain-close.webp', thumb: '/renders/thumb/keychain-close.webp', alt: 'The eyelet, ring and lettering up close', view: { frame: 7, panx: 3.8, pany: 0.3 } },
         ],
+        model: 'keychain',
     },
     {
         handle: 'sku-003',
@@ -82,11 +93,15 @@ export const PRODUCTS: StaticProduct[] = [
         ],
         sizes: [{ label: 'One size', value: 'one-size' }],
         renders: [
-            { src: '/renders/patch.webp', alt: 'Round black patch, stitch & ash in rings of grey thread' },
-            { src: '/renders/patch-close.webp', alt: 'The stitched letters up close' },
+            { src: '/renders/patch.webp', thumb: '/renders/thumb/patch.webp', alt: 'Round black patch, stitch & ash in rings of grey thread' },
+            { src: '/renders/patch-close.webp', thumb: '/renders/thumb/patch-close.webp', alt: 'The stitched letters up close', view: { frame: 4.6, panx: -1.9, pany: 1.9 } },
         ],
+        model: 'patch',
     },
 ]
 
 /** The rendering a listing shows for a handle Shopify has no picture for. */
-export const renderOf = (handle: string) => PRODUCTS.find(p => p.handle === handle)?.renders[0]
+export function renderOf(handle: string) {
+    const first = PRODUCTS.find(p => p.handle === handle)?.renders[0]
+    return first && { src: first.thumb ?? first.src, alt: first.alt }
+}

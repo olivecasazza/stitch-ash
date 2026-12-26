@@ -5,8 +5,9 @@ import GUI from 'lil-gui'
 import * as THREE from 'three'
 import { artwork } from '../../app/stitch/artwork'
 import { aimAtPage } from '../../app/stitch/circle'
-import { table } from './cloth'
+import { table } from '../../app/stitch/cloth'
 import { relight } from '../../app/stitch/material'
+import { aimAtProduct } from '../../app/stitch/view'
 import { products } from './products'
 import { controls, NEUTRAL, RING_ONLY, type NumberKey, type Settings } from '../../app/stitch/settings'
 
@@ -74,17 +75,8 @@ function rebuild() {
 }
 
 function place(w: number, h: number) {
-    if (product.page) {
-        aimAtPage(camera, S, light, w, h, phone.matches)
-    }
-    else {
-        // the framed square always fits, whatever shape the window is
-        camera.aspect = w / h
-        const reach = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), far = S.frame / 2 / reach / Math.min(1, w / h), yaw = THREE.MathUtils.degToRad(S.yaw), tilt = THREE.MathUtils.degToRad(S.pitch3d), roll = THREE.MathUtils.degToRad(S.roll)
-        camera.position.set(S.panx + far * Math.sin(yaw) * Math.cos(tilt), S.pany - far * Math.sin(tilt), far * Math.cos(yaw) * Math.cos(tilt))
-        camera.up.set(Math.sin(roll), Math.cos(roll), 0)
-        camera.lookAt(S.panx, S.pany, 0)
-    }
+    if (!product.page) return aimAtProduct(camera, S, w, h)
+    aimAtPage(camera, S, light, w, h, phone.matches)
     camera.updateProjectionMatrix()
 }
 
@@ -94,7 +86,8 @@ const free = () => innerWidth - (product.page || phone.matches || gui._hidden ||
 function draw(w = free(), h = innerHeight) {
     if (stale) rebuild()
     else if (loose) resew()
-    ground.visible = !product.page && !shot.transparent
+    ground.visible = !product.page
+    ground.material.uniforms.uFade!.value = Number(shot.faded)
     relight(S, light)
     place(w, h)
     renderer.render(scene, camera)
@@ -138,7 +131,7 @@ function outline(w: number, h: number) {
 }
 
 // ---- pictures
-const shot = { pixels: 2048, transparent: false }
+const shot = { pixels: 2048, faded: false }
 /** Render the framed square off to the side and hand back a PNG. */
 function picture(): Promise<Blob> {
     const px = Math.min(shot.pixels, renderer.capabilities.maxTextureSize)
@@ -187,7 +180,7 @@ for (const [name, f] of folders) if (!['Lettering', 'Artwork'].includes(name) ||
 
 const picturing = gui.addFolder('Picture')
 picturing.add(shot, 'pixels', { '2048 square': 2048, '4096 square': 4096 }).name('Size')
-if (!product.page) picturing.add(shot, 'transparent').name('No background').onChange(() => redraw())
+if (!product.page) picturing.add(shot, 'faded').name('As on the site').onChange(() => redraw())
 picturing.add({ async go() { download(await picture(), `stitch-ash-${id}-${shot.pixels}.png`) } }, 'go').name('Download PNG')
 
 const text = () => JSON.stringify(current(), null, 2) + '\n'

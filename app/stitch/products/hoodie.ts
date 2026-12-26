@@ -1,7 +1,7 @@
 import * as THREE from 'three'
-import { artwork, Path, seams } from '../../../app/stitch/artwork'
+import { artwork, Path, seams } from '../artwork'
 import { cut, type Fold, type Piece } from '../cloth'
-import { random } from '../../../app/stitch/letters'
+import { random } from '../letters'
 import type { Product } from '.'
 
 type Point = [number, number]
@@ -96,25 +96,24 @@ const pieces: Record<'sleeveL' | 'sleeveR' | 'cuffL' | 'cuffR' | 'hem' | 'body' 
 
 export const hoodie: Product = {
     title: 'Hoodie, back',
-    build(S) {
-        const r = random(S.seed), out: THREE.Object3D[] = [], T = 0.05
-        const lay = (name: keyof typeof pieces) => {
+    * build(S) {
+        const r = random(S.seed), T = 0.05
+        function* lay(name: keyof typeof pieces) {
             const { meshes, field } = cut(pieces[name], S.foldSeed + name.length)
-            out.push(...meshes)
+            yield* meshes
             return field
         }
-        lay('cuffL')
-        lay('cuffR')
-        const left = lay('sleeveL'), right = lay('sleeveR')
-        lay('hem')
-        const body = lay('body')
-        const sew = (field: typeof body, ...paths: Path[]) => out.push(...seams(paths.flatMap(p => [p.stroke(0.32, 0.02), p.stroke(-0.32, 0.02)]), T, r, field))
-        sew(left, line([-42, -23.6], [-37.7, -25.2], [-33.3, -24.7]))
-        sew(right, line([42.3, -22.9], [38.2, -24.5], [33.6, -24.4]))
-        sew(body, line([-26.5, -29.7], [-14.6, -30.9], [0, -30.5], [13.7, -30.7], [26.1, -29.9]), line([-26.6, 22], [-27.7, 14.1], [-26.5, 3.8]), line([26.4, 22.2], [27.7, 14.1], [26.4, 2.8]))
-        out.push(artwork(S, body))
-        const hood = lay('hood')
-        sew(hood, line([0.4, 53.4], [0.3, 42], [0, 27.8]), line([-12.4, 30], [-6.4, 28.3], [0, 27.8], [6.4, 28.4], [12.1, 30.1]))
-        return out
+        yield* lay('cuffL')
+        yield* lay('cuffR')
+        const left = yield* lay('sleeveL'), right = yield* lay('sleeveR')
+        yield* lay('hem')
+        const body = yield* lay('body')
+        const sew = (field: typeof body, ...paths: Path[]) => seams(paths.flatMap(p => [p.stroke(0.32, 0.02), p.stroke(-0.32, 0.02)]), T, r, field)
+        yield* sew(left, line([-42, -23.6], [-37.7, -25.2], [-33.3, -24.7]))
+        yield* sew(right, line([42.3, -22.9], [38.2, -24.5], [33.6, -24.4]))
+        yield* sew(body, line([-26.5, -29.7], [-14.6, -30.9], [0, -30.5], [13.7, -30.7], [26.1, -29.9]), line([-26.6, 22], [-27.7, 14.1], [-26.5, 3.8]), line([26.4, 22.2], [27.7, 14.1], [26.4, 2.8]))
+        yield artwork(S, body)
+        const hood = yield* lay('hood')
+        yield* sew(hood, line([0.4, 53.4], [0.3, 42], [0, 27.8]), line([-12.4, 30], [-6.4, 28.3], [0, 27.8], [6.4, 28.4], [12.1, 30.1]))
     },
 }
