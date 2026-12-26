@@ -161,10 +161,9 @@ export const table = () => new THREE.Mesh(new THREE.PlaneGeometry(900, 900), loo
 uniform float uFade;
 varying vec3 vP;
 void main() {
-    vec2 lit = mix(normalize(uLight.xy + 1e-4) * .37, uLight.xy / 1.6, uNear) * uView.z;
-    float d = length(vP.xy - lit) / uView.z / 1.43, out_ = length(vP.xy - uView.xy) / uView.z;
+    float out_ = length(vP.xy - uView.xy) / uView.z;
     float grain = (hash2(gl_FragCoord.xy) - .5) / 255.;
-    gl_FragColor = vec4(display(ground * (.25 + 1.1 * exp(-d * d)) * sqrt(glow(vP)) * (.97 + .06 * noise(vP.xy * 14.))) + grain, 1. - uFade * smoothstep(.45, .98, out_ + grain * 4.));
+    gl_FragColor = vec4(display(ground * (amb + key * facing(vec3(0., 0., 1.), normalize(lamp(vP))) * reaching(vP)) * (.97 + .06 * noise(vP.xy * 14.))) + grain, 1. - uFade * smoothstep(.45, .98, out_ + grain * 4.));
 }`, { uFade: { value: 0 } }))
 
 const CLOTH_VERT = /* glsl */`
@@ -200,11 +199,11 @@ void main() {
         tilt = normalize(side + up) * c * 1.5 * s + up * sin(6.2832 * (g.x - g.y) / .06) * .15 * s; tone = 1. - .3 * s * smoothstep(.3, .5, abs(c));
     }
     vec3 N = normalize(vec3(tilt * weave - slope(vP.xy), 1.)), L = normalize(lamp(vP)), V = normalize(cameraPosition - vP), H = normalize(L + V);
-    float lit = max(dot(N, L), 0.) * glow(vP), c;
+    float near_ = reaching(vP), lit = facing(N, L) * near_, c;
     if (uWeave > 2.5) {                     // hardware
         float metal = step(uWeave, 3.5), wear = noise(vP.xy * vec2(7., 60.));
         float sky = smoothstep(-.2, .9, N.y * .8 + N.x * -.4);
-        c = mix(cloth * .8, .1, metal) * (amb + key * lit * .5) + mix(.06, .9, metal) * pow(max(dot(N, H), 0.), mix(24., 60., metal)) + metal * sky * (.2 + .04 * wear);
+        c = mix(cloth * .8, .1, metal) * (amb + key * lit * .5) + mix(.06, .9, metal) * pow(max(dot(N, H), 0.), mix(24., 60., metal)) * key * near_ * .3 + metal * sky * (.2 + .04 * wear);
     } else c = cloth * tone * (amb + key * lit) + fuzz * pow(1. - N.z, 1.3) * (.35 + lit) * (.8 + .4 * noise(vP.xy * 40.));
     gl_FragColor = vec4(display(uTone * c), 1.);
 }`

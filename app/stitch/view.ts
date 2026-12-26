@@ -1,6 +1,6 @@
 import { Group, MathUtils, PerspectiveCamera, Scene, Vector2, WebGLRenderer } from 'three'
 import { table } from './cloth'
-import { relight } from './material'
+import { relight, swung } from './material'
 import { products, type Model } from './products'
 import { NEUTRAL, type Settings } from './settings'
 
@@ -38,10 +38,9 @@ export async function mountProduct(canvas: HTMLCanvasElement, model: Model, pres
     let order = 0
     stage.traverse(o => o.renderOrder = ++order)
 
-    const aim = new Vector2(S.lx, S.ly), light = aim.clone(), roll = MathUtils.degToRad(S.roll), gone = new AbortController()
-    let near = 0, held = 0
+    const aim = new Vector2(S.lx, S.ly), light = aim.clone(), roll = MathUtils.degToRad(S.roll), at = new Vector2(), gone = new AbortController()
     const draw = () => {
-        relight(S, light, near)
+        relight(S, light)
         aimAtProduct(camera, S, canvas.width, canvas.height)
         renderer.render(scene, camera)
     }
@@ -56,19 +55,17 @@ export async function mountProduct(canvas: HTMLCanvasElement, model: Model, pres
     addEventListener('pointermove', (e: PointerEvent) => {
         if (still.matches) return
         const r = canvas.getBoundingClientRect()
-        // held a little off the picture's edge at most, so the piece never goes fully dark
-        aim.set((e.clientX - r.x) / r.width * 2 - 1, 1 - (e.clientY - r.y) / r.height * 2).clampLength(0, 1.5).rotateAround(new Vector2(), -roll)
-        held = 1
+        at.set((e.clientX - r.x) / r.width * 2 - 1, 1 - (e.clientY - r.y) / r.height * 2).rotateAround(new Vector2(), -roll)
+        swung(S, at.x, at.y, aim)
     }, { passive: true, signal: gone.signal })
 
     let last = performance.now()
     renderer.setAnimationLoop((now) => {
         const dt = Math.min(now - last, 100) / 1000, zoom = Math.abs(S.frame - to.frame) + Math.abs(S.panx - to.panx) + Math.abs(S.pany - to.pany)
         last = now
-        if (light.distanceToSquared(aim) < 1e-6 && held - near < 1e-3 && zoom < 1e-3) return // a still picture costs nothing
-        const ease = 1 - Math.exp(-dt * 6), move = still.matches ? 1 : 1 - Math.exp(-dt * 9)
-        light.lerp(aim, ease)
-        near += (held - near) * ease
+        if (light.distanceToSquared(aim) < 1e-6 && zoom < 1e-3) return // a still picture costs nothing
+        const move = still.matches ? 1 : 1 - Math.exp(-dt * 9)
+        light.lerp(aim, 1 - Math.exp(-dt / S.lag))
         for (const k of ['frame', 'panx', 'pany'] as const) S[k] += (to[k] - S[k]) * move
         draw()
     })
