@@ -6,7 +6,7 @@ import * as THREE from 'three'
 import { artwork } from '../../app/stitch/artwork'
 import { aimAtPage } from '../../app/stitch/circle'
 import { table } from '../../app/stitch/cloth'
-import { relight } from '../../app/stitch/material'
+import { relight, swung } from '../../app/stitch/material'
 import { aimAtProduct } from '../../app/stitch/view'
 import { products } from './products'
 import { controls, NEUTRAL, RING_ONLY, type NumberKey, type Settings } from '../../app/stitch/settings'
@@ -37,7 +37,8 @@ const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true,
 const scene = new THREE.Scene(), stage = new THREE.Group(), ground = table(), camera = new THREE.PerspectiveCamera(16, 1, 1, 5000)
 scene.add(ground, stage)
 const phone = matchMedia('(max-width: 720px)'), still = matchMedia('(prefers-reduced-motion: reduce)').matches
-const aim = new THREE.Vector2(S.lx, S.ly), light = aim.clone()
+const aim = new THREE.Vector2(S.lx, S.ly), light = aim.clone(), at = new THREE.Vector2()
+let carried = false // the pointer has the lamp; over the panel it goes back to where it rests
 let stale = true, loose = false // the product, or just its artwork, is out of date
 
 const number = () => {
@@ -115,7 +116,6 @@ function page() {
 
 /** The frame around the design, laid over the canvas. */
 const box = document.querySelector<HTMLElement>('.box')!
-box.hidden = !!product.page
 function outline(w: number, h: number) {
     if (box.hidden) return
     const px = Math.min(w, h) / S.frame, g = stage.getObjectByName('artwork')!, grown = S.size / g.userData.size
@@ -131,12 +131,13 @@ function outline(w: number, h: number) {
 }
 
 // ---- pictures
-const shot = { pixels: 2048, faded: false }
+const shot = { pixels: 2048, faded: true }
 /** Render the framed square off to the side and hand back a PNG. */
 function picture(): Promise<Blob> {
     const px = Math.min(shot.pixels, renderer.capabilities.maxTextureSize)
     renderer.setPixelRatio(1)
     renderer.setSize(px, px, false)
+    light.set(S.lx, S.ly)
     if (product.page) { // just the artwork, whole
         const { wide, cx, cy, mwide, mcx, mcy } = S
         Object.assign(S, { wide: 100, cx: 50, cy: 50, mwide: 100, mcx: 50, mcy: 50 })
@@ -157,10 +158,24 @@ function download(blob: Blob, name: string) {
 
 // ---- panel
 const gui = new GUI({ title: 'Studio  (H hides)', width: 310 })
+const others = Object.keys(products).filter(k => k !== id && !products[k]!.page)
 const keep = () => localStorage.setItem(KEY, JSON.stringify({ from: JSON.stringify(preset), now: current() }))
 gui.add({ id }, 'id', Object.fromEntries(Object.entries(products).map(([k, p]) => [p.title, k]))).name('Product').onChange((k: string) => location.hash = k)
 const folders = new Map<string, GUI>(), dials = new Map<NumberKey, ReturnType<GUI['add']>>()
 const folder = (name: string) => folders.get(name) ?? folders.set(name, gui.addFolder(name)).get(name)!
+if (!product.page) {
+    const looks: Record<string, Partial<Settings>> = {
+        'Desk lamp': { exposure: 2.4, key: 2.6, amb: 0.06, lx: -0.7, ly: 1, lz: 0.8, soft: 0.15, near: 0.7, swing: 0.6, lag: 0.3 },
+        'Soft window': { exposure: 2.4, key: 2.4, amb: 0.15, lx: -1, ly: 0.8, lz: 1.4, soft: 0.45, near: 0.25, swing: 0.35, lag: 0.6 },
+        'Bare bulb': { exposure: 2.2, key: 2.4, amb: 0.02, lx: -0.5, ly: 0.8, lz: 0.75, soft: 0, near: 1, swing: 0.85, lag: 0.2 },
+        'Low and dark': { exposure: 2.2, key: 2.6, amb: 0.02, lx: -1.1, ly: 1, lz: 0.5, soft: 0.1, near: 0.5, swing: 0.45, lag: 0.5 },
+    }
+    folder('Light').add({ look: '' }, 'look', { 'Choose…': '', ...Object.fromEntries(Object.keys(looks).map(k => [k, k])) }).name('Start from').onChange((k: string) => {
+        Object.assign(S, looks[k])
+        dials.forEach(dial => dial.updateDisplay())
+        change()
+    })
+}
 if ('art' in preset) folder('Artwork').add(S, 'art', { 'Nested circle': 'circle', 'One line': 'name', 'Two lines': 'stack' }).name('Design').onChange(() => change(true))
 const fit = () => dials.forEach((dial, key) => dial.show(S.art === 'circle' || !RING_ONLY.includes(key)))
 function change(rebuilds?: boolean | 'artwork') {
@@ -176,7 +191,24 @@ for (const [key, group, label, min, max, step, rebuilds] of controls) {
 }
 if ('follow' in preset) folder('Light').add(S, 'follow').name('Follows pointer').onChange(() => change())
 if ('text' in preset) folder('Page').add(S, 'text').name('Show shop text').onChange(() => change())
-for (const [name, f] of folders) if (!['Lettering', 'Artwork'].includes(name) || phone.matches) f.close()
+if (!product.page) {
+    const all = folder('Light').add({
+        go() {
+            const lit = Object.fromEntries(controls.filter(([, group]) => group === 'Light').map(([key]) => [key, S[key as NumberKey]]))
+            for (const k of others) localStorage.setItem(`studio:${k}`, JSON.stringify({ from: JSON.stringify(presets[k]), now: { ...presets[k], ...edits(k), ...lit } }))
+            keep()
+            all.name('Done')
+        },
+    }, 'go').name('Use this light on every product')
+}
+for (const [name, f] of folders) if (name !== (product.page ? 'Artwork' : 'Light') || phone.matches) f.close()
+/** The frame is only in the way while the light is being judged. */
+const framed = () => box.hidden = !!product.page || gui._hidden || folder('Artwork')._closed
+folder('Artwork').onOpenClose(() => {
+    framed()
+    redraw()
+})
+framed()
 
 const picturing = gui.addFolder('Picture')
 picturing.add(shot, 'pixels', { '2048 square': 2048, '4096 square': 4096 }).name('Size')
@@ -194,19 +226,14 @@ if (import.meta.env.DEV) {
     }, 'go').name(`Save to presets/${id}.json`)
 }
 const copy = gui.add({ go() { navigator.clipboard.writeText(text()).then(() => copy.name('Copied'), () => prompt('Copy these settings', text())) } }, 'go').name('Copy settings')
-const placing = ['size', 'artx', 'arty', 'arta'] as const
 if (!product.page) {
     const all = gui.add({
         go() {
             keep()
-            const placed = Object.fromEntries(Object.entries(products).filter(([, p]) => !p.page).map(([k]) => {
-                const s = { ...NEUTRAL, ...presets[k], ...edits(k) }
-                return [k, Object.fromEntries(placing.map(key => [key, s[key]]))]
-            }))
-            const json = JSON.stringify(placed)
+            const json = JSON.stringify(Object.fromEntries([id, ...others].map(k => [k, { ...presets[k], ...edits(k) }])))
             navigator.clipboard.writeText(json).then(() => all.name('Copied'), () => prompt('Copy these', json))
         },
-    }, 'go').name('Copy size and place, all products')
+    }, 'go').name('Copy settings, all products')
 }
 gui.add({
     go() {
@@ -221,14 +248,14 @@ gui.onOpenClose(g => g === gui && resize())
 addEventListener('keydown', e => {
     if (e.key === 'h' && !(e.target as Element).closest('input')) {
         gui.show(gui._hidden)
-        box.hidden = gui._hidden || !!product.page
+        framed()
         resize()
     }
 })
 
 // ---- the design: drag moves it, a corner or the wheel resizes it, arrows nudge it
 const limits = Object.fromEntries(controls.map(([key, , , min, max]) => [key, [min, max]])) as Record<NumberKey, [number, number]>
-function arrange(to: Partial<Record<(typeof placing)[number], number>>, done = true) {
+function arrange(to: Partial<Record<'size' | 'artx' | 'arty', number>>, done = true) {
     for (const [key, value] of Object.entries(to) as [NumberKey, number][]) {
         S[key] = Math.round(THREE.MathUtils.clamp(value, ...limits[key]) * 10) / 10
         dials.get(key)?.updateDisplay()
@@ -311,7 +338,15 @@ if (!product.page) {
     }, { passive: false })
 }
 addEventListener('pointermove', e => {
-    if (S.follow && !(e.target as Element).closest('.lil-gui')) aim.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2)
+    const over = !(e.target as Element).closest('.lil-gui')
+    if (product.page) {
+        if (S.follow && over) aim.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2)
+        return
+    }
+    if (e.buttons && e.pointerType === 'mouse') return // turning the product, or a slider
+    carried = over
+    const w = free(), h = innerHeight, half = Math.min(w, h) / 2
+    if (over) swung(S, ...at.set((e.clientX - w / 2) / half, (h / 2 - e.clientY) / half).rotateAround(new THREE.Vector2(), -THREE.MathUtils.degToRad(S.roll)).toArray(), aim)
 }, { passive: true })
 
 // ---- run
@@ -323,10 +358,10 @@ let last = performance.now()
 renderer.setAnimationLoop(now => {
     const dt = Math.min(now - last, 100) / 1000
     last = now
-    if (!S.follow) aim.set(S.lx, S.ly)
+    if (product.page ? !S.follow : !carried) aim.set(S.lx, S.ly)
     const moving = light.distanceToSquared(aim) > 1e-7, turning = product.page && S.spin && !still
     if (!moving && !turning) return // a still picture costs nothing
-    light.lerp(aim, still ? 1 : 1 - Math.exp(-dt * 2.5))
+    light.lerp(aim, still ? 1 : 1 - Math.exp(-dt / (product.page ? 0.4 : S.lag)))
     if (turning) stage.rotation.z -= dt * S.spin
     draw()
 })

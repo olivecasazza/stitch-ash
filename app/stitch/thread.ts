@@ -76,10 +76,10 @@ export function threads(sewn: Sewn, T: number, dim = 1, field: Field = NO_FIELD)
 
 const VERT = /* glsl */`
 attribute vec2 aUV, aT, aW, aK;
-uniform vec2 uCast; uniform float uPass;
+uniform float uPass;
 varying vec2 vUV, vT, vW, vK; varying vec3 vP;
 void main() {
-    vec4 p = modelMatrix * vec4(position, 1.); p.xy += uCast * uPass;
+    vec4 p = modelMatrix * vec4(position, 1.); p.xy -= lamp(p.xyz).xy / 1.6 * reach * uPass;
     vP = p.xyz; vUV = aUV; vW = aW; vK = aK; vT = mat2(modelMatrix[0].xy, modelMatrix[1].xy) * aT;
     gl_Position = projectionMatrix * viewMatrix * p;
 }`
@@ -109,8 +109,8 @@ void main() {
     vec3 N = normalize(vec3(tilt - slope(vP.xy), 1.)), F = vec3(mix(p, t, run), 0.);
     F = normalize(F - N * dot(N, F));                                  // the way the fibres run
     vec3 L = normalize(lamp(vP)), V = normalize(cameraPosition - vP), H = normalize(L + V);
-    float lit = max(dot(N, L), 0.) * glow(vP), fh = dot(F, H);
-    float shine = pow(max(1. - fh * fh, 0.), gloss) * smoothstep(-.1, .35, dot(N, L)) * glow(vP);   // thread shines across its fibres
+    float near_ = reaching(vP), lit = facing(N, L) * near_, fh = dot(F, H);
+    float shine = pow(max(1. - fh * fh, 0.), gloss) * smoothstep(-.1 - soft, .35, dot(N, L)) * near_;   // thread shines across its fibres
     float groove = 1. - .55 * fine * (1. - run) * pow(abs(f) * 2., 2.5);
     float tone = uDim * groove * (1. - .3 * pow(au, 6.)) * (1. + vary * (h - .5) * fine);
     gl_FragColor = vec4(display(tone * (shade * (amb + key * lit) + sheen * shine)), a);

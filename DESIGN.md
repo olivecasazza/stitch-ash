@@ -491,8 +491,8 @@ can be shared and the back button works.
 - **Picture** stands beside the column, in front of the circle, which dims to 40%.
   On a phone it sits between the row and the facts.
 - **Pictures** are drawn live from the same models and presets as Studio, and the page
-  says "Rendering" beneath them. The pointer carries the light; until it moves, the light
-  rests where Studio left it, and under `prefers-reduced-motion` it stays there. The files
+  says "Rendering" beneath them. One lamp lights them, dimming with distance. The pointer
+  draws it part of the way over; until then it rests where Studio left it, and under `prefers-reduced-motion` it stays there. The files
   in `public/renders/` show first, and are all there is without WebGL. When a piece has photographs in Shopify, delete its `renders` in
   `app/data/products.ts` and the photographs take over.
 - **Match what ships:** the hoodie is modelled on the blank's own size chart, and
