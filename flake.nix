@@ -47,14 +47,15 @@
                 exit 0
               fi
 
-              if [ ! -f "$SHOPIFY_SECRET_FILE" ]; then
-                echo "ERROR: Shopify SOPS secret not found at $SHOPIFY_SECRET_FILE" >&2
-                echo "Set SHOPIFY_SECRET_FILE=/path/to/shopify.yaml or NIXLAB_DIR=/path/to/nixlab." >&2
-                exit 1
+              if [ -z "''${SHOPIFY_CLIENT_ID:-}" ] || [ -z "''${SHOPIFY_CLIENT_SECRET:-}" ]; then
+                if [ ! -f "$SHOPIFY_SECRET_FILE" ]; then
+                  echo "ERROR: Shopify SOPS secret not found at $SHOPIFY_SECRET_FILE" >&2
+                  echo "Set SHOPIFY_SECRET_FILE=/path/to/shopify.yaml or NIXLAB_DIR=/path/to/nixlab." >&2
+                  exit 1
+                fi
+                SHOPIFY_CLIENT_ID=$(sops -d "$SHOPIFY_SECRET_FILE" | yq -r '.SHOPIFY_CLIENT_ID // ""')
+                SHOPIFY_CLIENT_SECRET=$(sops -d "$SHOPIFY_SECRET_FILE" | yq -r '.SHOPIFY_CLIENT_SECRET // ""')
               fi
-
-              SHOPIFY_CLIENT_ID=$(sops -d "$SHOPIFY_SECRET_FILE" | yq -r '.SHOPIFY_CLIENT_ID // ""')
-              SHOPIFY_CLIENT_SECRET=$(sops -d "$SHOPIFY_SECRET_FILE" | yq -r '.SHOPIFY_CLIENT_SECRET // ""')
               SHOPIFY_STORE_DOMAIN="''${SHOPIFY_STORE_DOMAIN:-stitch-and-ash.myshopify.com}"
 
               if [ -z "$SHOPIFY_CLIENT_ID" ] || [ -z "$SHOPIFY_CLIENT_SECRET" ]; then
