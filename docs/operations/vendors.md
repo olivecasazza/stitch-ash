@@ -1,0 +1,184 @@
+# Vendors
+
+Finding suppliers, comparing quotes, ordering safely, and what to do when one lets you down.
+
+## Read this first
+
+- Nobody has been contacted yet. Olive approves every first message, every sample and every order.
+- Never order stock without holding a sample made by the same people, on the same item, with the same thread.
+- Compare suppliers on cost per piece you can sell, landed in your hands. Not on the price they quote.
+- Goods from China now pay duty from the first dollar, and your blank may pay about half its price again.
+- First order is always money you can afford to lose.
+
+## Which kind of supplier
+
+| Kind | Good for | Watch out for |
+| --- | --- | --- |
+| Print on demand (Printful) | One hoodie at a time, no stock, they replace faults | Their blanks and hoop sizes only |
+| Contract embroiderer | Your blanks, better stitching, any thread | Who pays when they ruin one |
+| Factory that does both | 50 or more of the same thing, cheapest each | Duty, freight, weeks of waiting, hard to return |
+| Patch and keychain makers | 100 pieces at a time | Their minimums and size steps |
+
+| Orders a month | Hoodie route |
+| --- | --- |
+| None yet | One sample from each of two routes |
+| 1 to 10 | Print on demand, or a small batch from an embroiderer |
+| Over 10, for three months | Blanks in bulk, 24 or more stitched at once |
+
+## The shortlist
+
+| Supplier | For | Known | Not known |
+| --- | --- | --- | --- |
+| ParticleDancing | Blank HYKL0008 | $20.30, 65% polyester 35% cotton, 400 gsm, $100 minimum, stitches from 50 pieces | Stitching price and largest size, who is importer, US duty, flammability test |
+| Print Press Co, Illinois | Stitching on your blanks | About $1 per 1,000 stitches, no minimum, $40 digitizing, free from 24 | Largest hoop, who pays for ruined blanks |
+| French Press Custom, California | The same | 24 minimum, hoops to about 12 x 14 in | Whether they take your blanks |
+| US Colorworks, North Carolina | The same, larger runs | 6 minimum, published stitch prices | Largest size |
+| Printful | On demand | No minimum, replaces faults reported in 30 days | Large back stitching on the hoodie you want |
+| [AEF Emblem](https://aefemblem.com/aef-keytags-keychains/aef-embroidered-remove-before-flight-key-tags/) | Keychain | $5.32 at 100, no set-up fee, both sides stitched, 12 to 14 days | Whether our lettering is too fine |
+| [247Patches](https://247patches.com/patch-borders/merrowed/) | Patch | 4 in size $3.63 at 100, plus 15% for adhesive, free proof and freight | The same |
+
+## Check them before you ask for money details
+
+- [ ] A street address and phone number that answer
+- [ ] Reviews on a site they do not control, including the bad ones
+- [ ] Photos of their own work with lettering as fine as ours
+- [ ] A named person who replies in full sentences to a technical question
+- [ ] They will make a paid sample
+- [ ] They take a card or another method you can dispute
+
+**Walk away if** they push for a wire to a personal account, will not sample, quote without asking stitch count or size, or change the price after the proof.
+
+## Ask for a quote
+
+Send the same message to at least three. Fill every gap, or the answers cannot be compared.
+
+> Subject: Quote for back embroidery on 24 black hoodies
+>
+> Hi, I run a small clothing shop and need a quote.
+>
+> - Garment: black pullover hoodie, 400 gsm fleece, 65% polyester 35% cotton. I supply them. / You supply them.
+> - Design: one circle of lettering on the upper back, one thread colour. File attached at real size.
+> - Size: please price it at 30 cm and at the largest size you can stitch in one hooping.
+> - Thread: grey, closest match to the attached swatch. Which brand and number would you use?
+> - Quantity: 12, 24 and 50.
+>
+> Please tell me:
+> 1. Digitizing cost, and whether I own the stitch file and get a copy (DST and the working file)
+> 2. Your stitch count and price per piece at each quantity
+> 3. Price and time for one finished sample
+> 4. Thinnest line and smallest gap you can hold on this fleece
+> 5. How many spoiled garments you allow for, and who pays for them
+> 6. Days from approval to shipping, and what a rush costs
+> 7. How they are packed, and shipping cost to my ZIP
+>
+> Thanks, Olive
+
+**For patches and keychains** replace the garment lines with: finished size and tolerance, how much is stitched and how much shows twill, border type, backing, one side or two, ring type, and how many extra or fewer they may deliver.
+
+**For the China factory** add: which country it is made in, fibre content on the test report, a flammability report to US 16 CFR 1610, where the cotton comes from, and a price "DDP" to your door as well as without duty.
+
+## Compare the answers
+
+| | A | B | C |
+| --- | --- | --- | --- |
+| Price each at the quantity you will buy | | | |
+| + digitizing and set-up, divided by the run | | | |
+| + freight to you | | | |
+| + duty and broker | | | |
+| + blank, and blanks they may ruin | | | |
+| = total / pieces you expect to be good | | | |
+| Most you can pay (`pnpm pricing`) | | | |
+| Weeks to delivery | | | |
+| Answered every question? | | | |
+
+Put the winner in `catalog/pricing.yaml` with `status: quoted`. If nobody is under the most you can pay, go back to [pricing.md](pricing.md), not to the cheapest name on the list.
+
+Then negotiate, politely, once: "I can place 24 now if it lands at $X each. What would have to change to get there?" Fewer stitches, a different thread, or a longer wait are all fair answers.
+
+## Sample before stock
+
+1. **Digital proof.** Checks spelling, size and position. Proves nothing about stitching.
+2. **Sew-out** on scrap of the same fleece. Ask for a photo in low side light, with a ruler in frame.
+3. **Finished sample**, in the post, in your hands. Run the tests in [quality.md](quality.md).
+4. **Approved sample.** Sign and date a tag, keep it for good. Everything they ship is judged against it. If you can, get two and send one back.
+
+One change at a time between samples. Suggested limit: three rounds, then change supplier or design.
+
+## Place the order
+
+Confirm in writing, in one email, and get a "yes" to it before paying:
+
+> Order 001, [date]
+> Item and quantity: / Made like approved sample dated:
+> Price each, set-up, freight, total:
+> Paid: [30%] now, the rest after I approve photos of the finished goods
+> Ships by: [date]. If later than [date + 14 days] I may cancel for a full refund
+> Spoiled or faulty: replaced or refunded if reported within 14 days of delivery
+> Over or under: no more than [3]% and I pay only for what arrives good
+> The artwork and stitch files are mine. Not to be used, shown or sold to anyone else
+> Ship to: / Method: / Who pays duty:
+
+- Small US order: pay by card.
+- Larger or overseas: part first, part after photos. Asking for everything up front on a first order is a reason to order less.
+- Shipping terms in plain words, from [the official list](https://www.trade.gov/know-your-incoterms): **EXW**, you collect it from their door and do everything. **FOB**, they get it onto the ship, sea freight only. **DDP**, they deliver to you with duty paid. For a first order ask for DDP, and ask whose name is on the customs entry.
+
+## Buying from abroad
+
+- **There is no free allowance any more.** Customs has [suspended the $800 duty-free rule](https://www.cbp.gov/trade/basic-import-export/e-commerce/faqs) for all countries and all kinds of shipment.
+- **Duty on the chosen blank: about 52%, to be confirmed.** Polyester-rich knit tops from China fall under heading 6110.30, at 32% plus 20 points of extra tariffs ([secondary source](https://www.dockandduty.com/tariff-on/hoodies-from-china)). A customs broker can confirm the exact code. Cotton-rich ones pay less, 36.5% on the same page.
+- **Under $2,500 is the simple route.** Customs [usually prepares the paperwork itself](https://www.cbp.gov/trade/basic-import-export/internet-purchases) for goods below that value. Above it, hire a broker.
+- **You are responsible**, even if the factory filled in the form. A wrong value or origin is your problem.
+- **Cotton and forced labour.** Goods with any input from Xinjiang are [presumed banned](https://www.cbp.gov/trade/forced-labor/UFLPA) and can be held at the border. Ask where the cotton was grown and keep the answer.
+- **Keep every invoice and customs paper for five years** from entry. [That is the rule](https://www.ecfr.gov/current/title-19/chapter-I/part-163).
+- **Chinese New Year 2027 is [6 February](https://www.timeanddate.com/holidays/china/2027).** Suggested: treat mid-January to early March as closed. Order before 5 January or after 8 March.
+
+## Protect the artwork
+
+- Send a flattened image for a quote. Send the working file only after choosing.
+- The order email above says who owns the stitch files. That is worth more than a confidentiality form a small shop will not read.
+- Register the copyright before sending the final art abroad. See [legal.md](legal.md).
+- Search for the design online every quarter.
+
+## Keep score
+
+One file per supplier, private, not in git:
+
+```yaml
+name: 
+contact: 
+makes: 
+orders: [{ date: , quantity: , cost: , promised: , arrived: , faulty: }]
+owns_our_files: no
+notes: 
+```
+
+| | Good | Talk to them | Start replacing them |
+| --- | --- | --- | --- |
+| Late | under 3 days | 3 to 10 | over 10, or twice running |
+| Faulty | under 2% | 2 to 5% | over 5% |
+| Replies | 1 to 2 working days | 3 to 4 | silence for a week |
+
+Suggested rule: once a product sells steadily, have a second supplier who has already made you one good sample.
+
+**When to reorder** is in [fulfillment.md](fulfillment.md).
+
+## When it goes wrong
+
+1. The same day: photos with a ruler and the approved sample beside it. Count them all.
+2. One email: what was agreed, what arrived, what you want (remake, refund, or money off), by which date.
+3. No answer in three working days: phone.
+4. No fix in ten: dispute the card payment, with the order email and photos.
+5. Do not send the goods back before you have the return terms in writing.
+6. Do not post about it while it is open.
+
+Leaving a supplier: pay what is owed, collect the stitch files and leftover blanks, ask them to delete the artwork, stay polite.
+
+## Open questions for Olive
+
+1. **Send the first three quote requests?** Recommended: the factory behind your blank, Print Press Co, and one embroiderer near you.
+2. **Is a polyester-rich hoodie all right?** Recommended: decide after touching a sample. It pills more and sounds cheaper on the page, and cotton-rich pays less duty.
+3. **Is there a local embroiderer you could visit?** Worth more than any review.
+
+## Sources checked
+
+Read 2026-12-26: CBP on [de minimis](https://www.cbp.gov/trade/basic-import-export/e-commerce/faqs), [purchases under $2,500](https://www.cbp.gov/trade/basic-import-export/internet-purchases) and [forced labour](https://www.cbp.gov/trade/forced-labor/UFLPA), [record keeping](https://www.ecfr.gov/current/title-19/chapter-I/part-163), [Incoterms](https://www.trade.gov/know-your-incoterms), [China holidays 2027](https://www.timeanddate.com/holidays/china/2027), AEF and 247Patches price pages. Embroiderer and Printful details come from research on 2026-12-24 and were not reopened. Payment splits, tolerances and scorecard limits are suggestions, not standards.

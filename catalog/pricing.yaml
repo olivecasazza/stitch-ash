@@ -1,0 +1,109 @@
+# What each product really costs, and what can go wrong. `pnpm pricing` turns this into prices.
+# How to use it: docs/operations/pricing.md. Nothing here is sent to Shopify; prices live in products/*.yaml.
+#
+# status: quoted    a supplier confirmed it in writing for this exact item
+#         published read on the supplier's or carrier's own page
+#         estimate  a guess. Replace it.
+
+target:
+  # Profit on top of real cost, set by Olive 2026-12-24.
+  low: 0.5
+  high: 1.0
+
+order:
+  shippingCharged: 8.00 # catalog/shipping/default.yaml
+  freeShippingFrom: 70.00
+  # Shopify Basic online: 2.9% standard cards, 3.5% premium cards (https://www.shopify.com/pricing).
+  # Half and half until payouts show the real mix.
+  cardRate: 0.032
+  cardFixed: 0.30
+  # Cards also take their cut of the sales tax collected. A mid-range US rate.
+  salesTax: 0.08
+  chargebackFee: 15.00 # https://help.shopify.com/en/manual/payments/chargebacks
+
+# Share of orders. All estimates until there are 50 real orders; then use the logs.
+losses:
+  # Faulty pieces a customer receives, after inspection. Quality is 13.6% of returns
+  # (Recustomer, H1 2026) and apparel returns run 14.5% (Loop, 2024): about 2%. Rounded up.
+  faulty: 0.03
+  # Lost or damaged in the post, nothing recovered. No neutral published figure exists.
+  lost: 0.015
+  # Refunded in full to settle a complaint, goods not recovered.
+  refunded: 0.01
+  chargeback: 0.005
+
+# A bad stretch: this many times the losses, and every cost this much higher.
+badCase:
+  losses: 2.5
+  costs: 1.15
+
+fixed:
+  monthly:
+    - { name: Shopify Basic paid monthly, cost: 39.00, status: published }
+    - { name: Domain, cost: 1.25, status: estimate }
+  once:
+    - { name: Hoodie samples, cost: 200.00, status: estimate }
+    - { name: Keychain sample and tape, cost: 110.00, status: published } # https://aefemblem.com, $75 back on ordering
+    - { name: Patch sample run, cost: 60.00, status: estimate }
+
+products:
+  sku-001:
+    # Embroidered and blackletter hoodies from small brands, read 2026-12-24.
+    market: { low: 46.00, high: 149.00 }
+    current: contract
+    routes:
+      contract:
+        title: Chosen blank, stitched by a US embroiderer
+        postage: { cost: 10.50, status: published } # USPS Ground Advantage, 2 lb, zone 5
+        supplierCoversFaults: false
+        costs:
+          - { name: Blank HYKL0008, cost: 20.30, status: published }
+          - { name: Import duty at 52%, cost: 10.56, status: estimate }
+          - { name: Freight from China, cost: 6.00, status: estimate }
+          - { name: Freight to and from the embroiderer, cost: 3.00, status: estimate }
+          - { name: "Stitching, 45,000 at $1 per 1,000", cost: 45.00, status: estimate }
+          - { name: Inspecting and packing, cost: 1.70, status: estimate } # 5 minutes at $20 an hour
+          - { name: Mailer and card, cost: 1.50, status: estimate }
+      printful:
+        title: Printful, their blank, design up to about 30 cm
+        postage: { cost: 8.79, status: published }
+        supplierCoversFaults: true # https://help.printful.com, reported within 30 days
+        costs:
+          - { name: Bella + Canvas 4719, cost: 37.23, status: published }
+          - { name: Largest embroidery tier, cost: 19.95, status: published }
+          - { name: "Digitizing, $6.50 over 10", cost: 0.65, status: published }
+  sku-002:
+    current: aef
+    routes:
+      aef:
+        title: AEF Emblem, 100 pieces
+        postage: { cost: 8.24, status: published } # USPS Ground Advantage, under 1 lb, zone 5
+        supplierCoversFaults: false
+        costs:
+          - { name: Keychain with ring, cost: 5.32, status: published } # https://aefemblem.com/aef-keytags-keychains/aef-embroidered-remove-before-flight-key-tags/
+          - { name: Freight in, cost: 0.25, status: estimate }
+          - { name: Inspecting and packing, cost: 1.00, status: estimate } # 3 minutes at $20 an hour
+          - { name: Mailer and card, cost: 0.60, status: estimate }
+  sku-003:
+    current: patches247
+    routes:
+      patches247:
+        title: 247Patches, 100 pieces
+        postage: { cost: 8.24, status: published }
+        supplierCoversFaults: false
+        costs:
+          - { name: 9 cm bills as 4 in, cost: 3.63, status: published } # https://247patches.com/patch-borders/merrowed/
+          - { name: Adhesive back at 15%, cost: 0.54, status: published }
+          - { name: Inspecting and packing, cost: 1.00, status: estimate }
+          - { name: Mailer and card, cost: 0.60, status: estimate }
+      envelope:
+        title: Same patch, flat in a large envelope, no tracking
+        shippingCharged: 2.00
+        postage: { cost: 1.69, status: published } # 1 oz: https://www.usps.com/ship/first-class-mail.htm
+        supplierCoversFaults: false
+        costs:
+          - { name: 9 cm bills as 4 in, cost: 3.63, status: published }
+          - { name: Adhesive back at 15%, cost: 0.54, status: published }
+          - { name: Inspecting and packing, cost: 1.00, status: estimate }
+          - { name: Card and envelope, cost: 0.40, status: estimate }
+          - { name: Extra losses without tracking, cost: 0.30, status: estimate }
