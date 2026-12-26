@@ -16,7 +16,7 @@ pnpm build    # dist/index.html, one file that opens straight from disk
 
 **Save** writes the sliders to `presets/<product>.json`, so a look is reviewed and versioned like code. **Download PNG** exports the framed square with the lamp at rest: **As on the site** the background fades to nothing, without it the product lies on a table.
 
-Sizes are in centimetres and thread in millimetres. A real 40-weight embroidery thread is about 0.4 mm.
+Sizes are in centimetres and thread in millimetres. A real 40-weight embroidery thread is about 0.4 mm, too fine to see on a whole hoodie, so *Least thickness on screen* (in screen pixels) draws it thicker wherever it would vanish.
 
 To add a product: write `../app/stitch/products/<name>.ts`, list it in the `index.ts` beside it, and add `presets/<name>.json`. The panel shows whichever settings the preset names (all of them are in `../app/stitch/settings.ts`).
 

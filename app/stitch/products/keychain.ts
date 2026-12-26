@@ -5,7 +5,7 @@ import { random } from '../letters'
 import type { Product } from '.'
 
 // A flight tag: 14 x 3.2 cm of twill with a corded edge, hung from a split ring. The name reads along it.
-const LONG = 14, WIDE = 3.2, BORDER = 0.28, EYE = 6.1
+const LONG = 14, WIDE = 3.2, BORDER = 0.35, EYE = 6.1
 
 const slab = (w: number, h: number, r: number) => {
     const s = new THREE.Shape(), a = w / 2, b = h / 2
@@ -20,7 +20,7 @@ export const keychain: Product = {
     * build(S) {
         const metal = (shape: THREE.Shape, puff: number, tone = 1): Piece => ({ shape, weave: 'metal', puff, tone })
         const twill = cut({
-            shape: slab(LONG, WIDE, 0.28), weave: 'twill', puff: 0.3, rumple: 0.025,
+            shape: slab(LONG, WIDE, 0.28), weave: 'twill', puff: 0.35, rumple: 0.01,
             folds: [{ points: [[-2.6, -1.8], [-2.1, 0], [-2.7, 1.8]], soft: 1.6, high: 0.07 }, { points: [[3.6, -1.8], [3.1, 0], [3.5, 1.8]], soft: 1.8, high: 0.06 }],
         }, S.foldSeed)
         const edge = new Path(slab(LONG - BORDER * 0.6, WIDE - BORDER * 0.6, 0.22), 1000).stroke(0, BORDER, 0.35)

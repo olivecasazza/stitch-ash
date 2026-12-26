@@ -76,9 +76,10 @@ export function threads(sewn: Sewn, T: number, dim = 1, field: Field = NO_FIELD)
 
 const VERT = /* glsl */`
 attribute vec2 aUV, aT, aW, aK;
-uniform float uPass;
-varying vec2 vUV, vT, vW, vK; varying vec3 vP;
+uniform float uPass, uThread;
+varying vec2 vUV, vT, vW, vK; varying vec3 vP; varying float vThread;
 void main() {
+    vThread = max(uThread, bold * uPixel / length(modelMatrix[0].xyz));
     vec4 p = modelMatrix * vec4(position, 1.); p.xy -= lamp(p.xyz).xy / 1.6 * reach * uPass;
     vP = p.xyz; vUV = aUV; vW = aW; vK = aK; vT = mat2(modelMatrix[0].xy, modelMatrix[1].xy) * aT;
     gl_Position = projectionMatrix * viewMatrix * p;
@@ -86,23 +87,25 @@ void main() {
 
 const FRAG = /* glsl */`
 uniform float uThread, uDim, uPass;
-varying vec2 vUV, vT, vW, vK; varying vec3 vP;
+varying vec2 vUV, vT, vW, vK; varying vec3 vP; varying float vThread;
 void main() {
     float u = vUV.x, au = abs(u), fu = fwidth(u), run = step(.5, vK.x);
     vec2 t = normalize(vT), p = vec2(-t.y, t.x);
-    float cols = max(vW.x, 1e-5) / uThread, ph = vUV.y / uThread;
+    float cols = max(vW.x, 1e-5) / vThread, ph = vUV.y / vThread;
     // threads melt into a smooth column before they get finer than two pixels, judged by their true size as
     // well as their spacing: where the pen turns, a few fan wide apart and would stand out as dark specks
     float fine = clamp(2. - max(fwidth(ph), fu * cols) * 4., 0., 1.);
+    // drawn thicker than it is: its frayed ends stay true to size, and it rounds less so the letters keep their light
+    float grown = 1. - uThread / vThread, ridge = relief * (1. - .5 * grown);
     float f = fract(ph) - .5, h = hash(floor(ph) + vK.y * 91.7);
     // silhouette: the pen stroke, each thread ending a hair short of the edge at its own place
-    float edge = max(1. - fray * h * fine * (1. - run) / max(cols, .8), .4);
+    float edge = max(1. - fray * h * fine * (1. - run) / max(cols / (1. - grown * .85), .8), .4);
     float a = 1. - smoothstep(edge - fu * 1.5, edge, au);
     float dash = fract(ph / 3.4), fd = fwidth(ph) / 3.4;
     a *= mix(1., smoothstep(0., fd + .04, dash) * (1. - smoothstep(.8 - fd, .84, dash)), run * fine);
     if (uPass > .5) { gl_FragColor = vec4(0., 0., 0., a * shadow * (1. - .5 * au * au)); return; }
     // satin: round threads side by side along the stroke, the column rounding over where the needle dives at its edges
-    vec2 tilt = t * f * 2. * relief * fine + p * vW.y * u * (exp(-(1. - au) * cols / 1.3) + .3) * relief
+    vec2 tilt = t * f * 2. * ridge * fine + p * vW.y * u * (exp(-(1. - au) * cols / 1.3) + .3) * relief
         + p * sin(6.2832 * (u * cols * 1.1 + h * 9.)) * twist * relief * fine * clamp(1.5 - fwidth(u * cols) * 3., 0., 1.);
     // running stitch: one round thread lying along the line
     tilt = mix(tilt, p * vW.y * u * 1.5 * relief + t * (smoothstep(.6, .84, dash) - (1. - smoothstep(0., .2, dash))) * relief * fine, run);
