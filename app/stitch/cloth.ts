@@ -195,8 +195,9 @@ void main() {
         float k = g.x / .42, c = fract(k) - .5, s = seen(k);
         tilt = side * sin(c * 6.2832) * .95 * s; tone = 1. - .5 * s * smoothstep(.28, .5, abs(c));
     } else if (uWeave < 2.5) {              // twill: fine diagonals
-        float k = (g.x + g.y) / .085, c = fract(k) - .5, s = seen(k);
-        tilt = normalize(side + up) * c * 1.5 * s + up * sin(6.2832 * (g.x - g.y) / .06) * .15 * s; tone = 1. - .3 * s * smoothstep(.3, .5, abs(c));
+        float wale = max(.085, 2.2 * bold * uPixel);   // like the thread, never too fine to see
+        float k = (g.x + g.y) / wale, c = fract(k) - .5, s = seen(k);
+        tilt = normalize(side + up) * c * 1.5 * s + up * sin(6.2832 * (g.x - g.y) / wale * 1.4) * .15 * s; tone = 1. - .3 * s * smoothstep(.3, .5, abs(c));
     }
     vec3 N = normalize(vec3(tilt * weave - slope(vP.xy), 1.)), L = normalize(lamp(vP)), V = normalize(cameraPosition - vP), H = normalize(L + V);
     float near_ = reaching(vP), lit = facing(N, L) * near_, c;

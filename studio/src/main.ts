@@ -89,7 +89,7 @@ function draw(w = free(), h = innerHeight) {
     else if (loose) resew()
     ground.visible = !product.page
     ground.material.uniforms.uFade!.value = Number(shot.faded)
-    relight(S, light)
+    relight(S, light, product.page ? undefined : shooting ? SITE : Math.min(w, h) * renderer.getPixelRatio())
     place(w, h)
     renderer.render(scene, camera)
     outline(w, h)
@@ -131,13 +131,15 @@ function outline(w: number, h: number) {
 }
 
 // ---- pictures
-const shot = { pixels: 2048, faded: true }
+const shot = { pixels: 2048, faded: true }, SITE = 1280 // about how many pixels wide the shop draws a product
+let shooting = false
 /** Render the framed square off to the side and hand back a PNG. */
 function picture(): Promise<Blob> {
     const px = Math.min(shot.pixels, renderer.capabilities.maxTextureSize)
     renderer.setPixelRatio(1)
     renderer.setSize(px, px, false)
     light.set(S.lx, S.ly)
+    shooting = true
     if (product.page) { // just the artwork, whole
         const { wide, cx, cy, mwide, mcx, mcy } = S
         Object.assign(S, { wide: 100, cx: 50, cy: 50, mwide: 100, mcx: 50, mcy: 50 })
@@ -145,6 +147,7 @@ function picture(): Promise<Blob> {
         Object.assign(S, { wide, cx, cy, mwide, mcx, mcy })
     }
     else draw(px, px)
+    shooting = false
     return new Promise((done, fail) => {
         canvas.toBlob(b => b ? done(b) : fail(new Error('The browser could not make the picture')), 'image/png')
         resize()

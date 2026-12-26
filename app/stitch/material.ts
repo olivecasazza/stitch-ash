@@ -2,19 +2,22 @@ import * as THREE from 'three'
 import type { NumberKey, Settings } from './settings'
 
 /** Sliders the shaders read directly: moving one needs no rebuild. */
-const LIVE = ['shade', 'sheen', 'gloss', 'relief', 'fray', 'vary', 'twist', 'shadow', 'reach', 'cloth', 'fuzz', 'weave', 'loft', 'folds', 'ground', 'contact', 'amb', 'key', 'near', 'soft', 'exposure'] as const satisfies readonly NumberKey[]
+const LIVE = ['shade', 'sheen', 'gloss', 'relief', 'fray', 'vary', 'twist', 'shadow', 'reach', 'cloth', 'fuzz', 'weave', 'loft', 'folds', 'ground', 'contact', 'amb', 'key', 'near', 'soft', 'exposure', 'bold'] as const satisfies readonly NumberKey[]
 const shared: Record<string, THREE.IUniform> = {
     ...Object.fromEntries(LIVE.map(k => [k, { value: 0 }])),
     uLight: { value: new THREE.Vector3() },
     uView: { value: new THREE.Vector3() },
     uRest: { value: 1 },
+    uPixel: { value: 0 },
 }
 
 /**
  * Push settings to every material. `aim` is where the light comes from: as far away as the sun when `near` is 0,
- * or at 1 a lamp held over that point of the picture, whose edges are at 1.
+ * or at 1 a lamp held over that point of the picture, whose edges are at 1. `pixels` is how wide the framed square is
+ * on screen: thread is drawn at least `bold` of them thick, since at true size it would vanish on a whole hoodie.
  */
-export function relight(S: Settings, aim: THREE.Vector2) {
+export function relight(S: Settings, aim: THREE.Vector2, pixels = Infinity) {
+    shared.uPixel!.value = S.frame / pixels
     for (const k of LIVE) shared[k]!.value = S[k]
     shared.uLight!.value.set(aim.x * 1.6, aim.y * 1.6, S.lz)
     shared.uView!.value.set(S.panx, S.pany, S.frame / 2)
@@ -33,7 +36,7 @@ export const NO_FIELD: Field = { map: zero, box: new THREE.Vector4(0, 0, 1, 1) }
 
 const LAMP = /* glsl */`
 uniform float ${LIVE.join(', ')};
-uniform vec3 uLight, uView; uniform float uRest;
+uniform vec3 uLight, uView; uniform float uRest, uPixel;
 vec3 lamp(vec3 p) { return uLight - vec3((p.xy - uView.xy) / uView.z * 1.6 * near, 0.); }   // the way to the lamp
 `
 const COMMON = /* glsl */`

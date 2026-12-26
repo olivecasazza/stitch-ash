@@ -40,7 +40,7 @@ export async function mountProduct(canvas: HTMLCanvasElement, model: Model, pres
 
     const aim = new Vector2(S.lx, S.ly), light = aim.clone(), roll = MathUtils.degToRad(S.roll), at = new Vector2(), gone = new AbortController()
     const draw = () => {
-        relight(S, light)
+        relight(S, light, Math.min(canvas.width, canvas.height))
         aimAtProduct(camera, S, canvas.width, canvas.height)
         renderer.render(scene, camera)
     }
