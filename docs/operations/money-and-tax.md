@@ -85,10 +85,10 @@ A spreadsheet is enough under about 30 orders a month. After that, pay for softw
 
 | | Hoodie, free shipping | Keychain + $8 shipping |
 | --- | --- | --- |
-| Sales | $110.00 | $10.00 |
+| Sales | $110.00 | $15.00 |
 | Shipping charged | $0 | $8.00 |
-| Card fee, 2.9% + 30¢ | -$3.49 | -$0.82 |
-| **Arrives in the bank** | **$106.51** | **$17.18** |
+| Card fee, 2.9% + 30¢ | -$3.49 | -$0.97 |
+| **Arrives in the bank** | **$106.51** | **$22.03** |
 | Label, taken separately | -$10.50 | -$8.24 |
 
 New shops can wait [up to 5 business days](https://help.shopify.com/en/manual/payments/shopify-payments/getting-paid-with-shopify-payments/understanding-payout-delays) for the first payouts, and Shopify can [hold some back](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/reserves). Never plan to pay a supplier with this week's sales.
@@ -160,7 +160,7 @@ Fulfil or refund every order. Final sales tax return, close permits. Sell or wri
 
 ## Open questions for Olive
 
-1. **What is your home state?** Everything above depends on it.
+1. **Which US state do you live in and run this from?** That is your "home state". Everything above depends on it.
 2. **How much can you lose?** Recommended: write one number down now.
 3. **Sole owner or LLC?** Recommended: ask the accountant, lean LLC if the yearly fee is under about $150.
 

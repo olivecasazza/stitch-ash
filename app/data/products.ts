@@ -64,7 +64,7 @@ export const PRODUCTS: StaticProduct[] = [
     {
         handle: 'sku-002',
         name: 'Keychain',
-        price: 10,
+        price: 15,
         details: [
             { label: 'Material', lines: ['Black twill.', 'Corded edge.', 'Metal split ring.'] },
             { label: 'Size', lines: ['14 × 3 cm.'] },
@@ -82,7 +82,7 @@ export const PRODUCTS: StaticProduct[] = [
     {
         handle: 'sku-003',
         name: 'Patch',
-        price: 6,
+        price: 12,
         details: [
             { label: 'Material', lines: ['Black twill.', 'Corded edge.'] },
             { label: 'Size', lines: ['Round, 9 cm across.'] },

@@ -29,7 +29,7 @@ From an idea to something on sale, and off sale again.
 | | Stage | Next step | In the way |
 | --- | --- | --- | --- |
 | Hoodie | 3 | One question to an embroiderer: "How wide can you stitch this in one hooping?" | About 52 cm wide on screen. Hoops are about 30 x 35 cm. An S is only 48 cm across |
-| Keychain | 3 to 4 | Ask for a proof of our lettering at 14 cm | Price. $10 does not pay, $15 does |
+| Keychain | 3 to 4 | Ask for a proof of our lettering at 14 cm | Nothing. $15 pays |
 | Patch | 3 to 4 | Ask if six rings survive at 8 cm | The inner letters are only a few mm high. The limit for small letters is about 6 mm |
 
 The patch is the hard one to sew, even though it is the cheap one. Fewer rings, or one word, would be easier and could look stronger.
