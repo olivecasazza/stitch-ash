@@ -14,7 +14,7 @@ Finding suppliers, comparing quotes, ordering safely, and what to do when one le
 
 | Kind | Good for | Watch out for |
 | --- | --- | --- |
-| Print on demand (Printful) | One hoodie at a time, no stock, they replace faults | Their blanks and hoop sizes only |
+| Print on demand (Apliiq, Printful) | One hoodie at a time, no stock, they replace faults | Their blanks, and only the spots they stitch |
 | Contract embroiderer | Your blanks, better stitching, any thread | Who pays when they ruin one |
 | Factory that does both | 50 or more of the same thing, cheapest each | Duty, freight, weeks of waiting, hard to return |
 | Patch and keychain makers | 100 pieces at a time | Their minimums and size steps |
@@ -33,7 +33,8 @@ Finding suppliers, comparing quotes, ordering safely, and what to do when one le
 | Print Press Co, Illinois | Stitching on your blanks | About $1 per 1,000 stitches, no minimum, $40 digitizing, free from 24 | Largest hoop, who pays for ruined blanks |
 | French Press Custom, California | The same | 24 minimum, hoops to about 12 x 14 in | Whether they take your blanks |
 | US Colorworks, North Carolina | The same, larger runs | 6 minimum, published stitch prices | Largest size |
-| Printful | On demand | No minimum, replaces faults reported in 30 days | Large back stitching on the hoodie you want |
+| [Apliiq](https://www.apliiq.com/custom/embroidery), made in the US | On demand, stitched on the back | Up to 34 cm wide. $10 up to 15,000 stitches, then $0.40 per 1,000. Hoodies $19 to $29, $1 a piece, $11 digitizing. Connects to Shopify. Nothing smaller than 2 mm | Whether the design can grow with the size. Postage over 2 lb. [One help page](https://help.apliiq.com/portal/en/kb/articles/i-can-t-expand-my-artwork-to-it-s-full-size) still says 4 x 4 inches |
+| Printful | On demand, chest and front only | No minimum, replaces faults reported in 30 days. Up to 10 x 6 in on the front. It does not stitch hoodie backs | |
 | [AEF Emblem](https://aefemblem.com/aef-keytags-keychains/aef-embroidered-remove-before-flight-key-tags/) | Keychain | $5.32 at 100, no set-up fee, both sides stitched, 12 to 14 days | Whether our lettering is too fine |
 | [247Patches](https://247patches.com/patch-borders/merrowed/) | Patch | 4 in size $3.63 at 100, plus 15% for adhesive, free proof and freight | The same |
 
