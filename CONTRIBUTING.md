@@ -60,11 +60,7 @@ CF Pages sanitises branch names (slashes → hyphens, lowercased). For example:
 Run the following locally to avoid a red CI build:
 
 ```bash
-# Internal-copy gate (must pass before any customer-visible change)
-./scripts/ci/no-internal-copy-in-storefront.sh
-
-# Typecheck and build
-pnpm typecheck && pnpm build
+pnpm typecheck && pnpm catalog:test && pnpm build
 ```
 
 See [docs/DEVELOPING-storefront.md](docs/DEVELOPING-storefront.md) for the full storefront dev lifecycle.
@@ -81,9 +77,19 @@ See [docs/DEVELOPING-storefront.md](docs/DEVELOPING-storefront.md) for the full 
 See [`.github/BRANCH_PROTECTION.md`](.github/BRANCH_PROTECTION.md) for the one-time setup commands (admin only).
 
 Required status checks before merge:
-- `typecheck-and-build` (from `pr-checks.yml`)
-- `wait-and-check` (from `preview-gate.yml`)
+- `typecheck-and-build` (from `pr-checks.yml`): public config holds no private keys, types, tests, build
 - `label` (from `semver-label.yml`)
+- `buildbot/nix-eval` and `buildbot/nix-build` (the flake's `checks`)
+
+### Adding a check
+
+Ask Olive first. In December 2026 this repo had 12 custom gates and 10,000 lines
+of scripts behind them, added one incident at a time, and they blocked real work
+more than they caught mistakes. When something breaks, fix it, and add an
+ordinary test in `src/` if a test would have caught it. Do not add a CI gate, a
+required check or a script that polices wording, docs or deletions.
+
+Do not leave pull requests open. Merge it, or close it and say why.
 
 ### Release flow
 

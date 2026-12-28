@@ -16,8 +16,9 @@ gh api -X PUT /repos/olivecasazza/stitch-ash/branches/main/protection \
     "strict": true,
     "contexts": [
       "typecheck-and-build",
-      "wait-and-check",
-      "label"
+      "label",
+      "buildbot/nix-eval",
+      "buildbot/nix-build"
     ]
   },
   "enforce_admins": false,
@@ -38,8 +39,8 @@ EOF
 
 > **Status check names** must match the job names in the workflows exactly:
 > - `typecheck-and-build` — from `pr-checks.yml`
-> - `wait-and-check` — from `preview-gate.yml`
 > - `label` — from `semver-label.yml`
+> - `buildbot/nix-eval`, `buildbot/nix-build` — from buildbot.casazza.io
 >
 > If you rename the jobs, update the `contexts` array above.
 

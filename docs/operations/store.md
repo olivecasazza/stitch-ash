@@ -66,7 +66,7 @@ curl -s https://preview.stitch-ash.com/__build.json
 
 The two commit numbers must match. A green run is not proof. See [the QA checklist](../qa-checklist.md).
 
-**Known block, 2026-12-26:** the deploy runs `scripts/ci/storefront-checkout-gate.sh`, which fails while Shopify's "Opening soon" password is on, because buyers cannot reach checkout. When Shopify does not answer the check, the deploy goes through. So before launch, deploys work only sometimes.
+A deploy goes through while Shopify's "Opening soon" password is on, so the preview keeps up before launch. Nobody can check out until you turn that password off, which is on the opening-day list below.
 
 ## Opening day
 

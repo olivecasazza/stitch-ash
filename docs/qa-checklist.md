@@ -78,33 +78,9 @@ CI green is necessary, never sufficient. Verify the deploy in this order:
 
 1. `git ls-remote origin main` → record the `main` HEAD SHA.
 2. `gh run list --workflow deploy.yml --branch main --limit 1 --json databaseId,conclusion,headSha,url` → must show a `success` run whose `headSha` matches the `main` HEAD from step 1. Older successful runs are stale and do not count. Record the run's `createdAt`/`updatedAt` window.
-2b. **A `success` run conclusion is NOT proof the deploy ran.** Check the
-   `deploy` job's own conclusion before you call anything deployed:
-
-   ```sh
-   gh api "repos/olivecasazza/stitch-ash/actions/runs/<runId>/jobs" \
-     --jq '.jobs[]|{name,conclusion}'
-   # fresh-check: success
-   # deploy:      skipped      <-- the run published NOTHING, and still reports success
-   ```
-
-   `deploy.yml` has a `fresh-check` gate that returns `needed=false` when main is
-   already live, which **skips** the `deploy` job while the run as a whole still
-   reports `conclusion: success`. `gh run list` calls such a run a success and
-   names it the latest successful deploy. It is a green no-op.
-
-   Measured 2026-10-01T05:26Z on run [36803396902](https://github.com/olivecasazza/stitch-ash/actions/runs/36803396902):
-   run = `success`, `fresh-check` = `success`, `deploy` = **`skipped`**. Runs
-   36785970511, 36755982087 and 36713695403 are the same shape. The last run
-   whose `deploy` job actually concluded `success` was
-   [36675330287](https://github.com/olivecasazza/stitch-ash/actions/runs/36675330287)
-   at `2026-09-30T05:51:31Z`.
-
-   So "the latest successful deploy.yml run" is ambiguous and you must resolve
-   it. Quote the **job** conclusion, not the run conclusion. Filed as
-   [STI-601](/STI/issues/STI-601): the `fresh-check` predicate asks "does a green
-   run exist for main's HEAD" when it should ask "did a run actually deploy
-   main's HEAD", which makes the self-healing backstop a green no-op.
+2b. **A `success` run is NOT proof the deploy ran.** `deploy.yml` skips the build
+   and publish steps when the commit is already live, and the run still reports
+   `success`. Only the marker in step 3 says what is live.
 3. Read the build marker the artifact itself carries:
 
    ```sh
@@ -173,10 +149,7 @@ The reason `__build.json` exists is [STI-542](/issues/STI-542): two builds of
 the site could prove and no observation could be attributed to the commit it was
 reported against. That is also what made [STI-405](/issues/STI-405) possible —
 a deployed-SHA attribution the pipeline could not support. Do not reintroduce a
-build-time network font fetch or a per-build random `buildId`; the
-`build-determinism-gate` job in `pr-checks.yml` builds the same commit twice and
-fails on any digest difference, and it only means anything while the marker and
-the manifest keep agreeing.
+build-time network font fetch or a per-build random `buildId`.
 
 If the deploy run is `failure`, `cancelled`, or missing: do not sign off. File a defect on the deploy workflow issue, paste the run URL, and stop.
 
@@ -212,24 +185,9 @@ live, not a hallucinated deploy.
 
 ### 3. No internal/ops copy on customer-facing pages
 
-The CI gate is `scripts/ci/no-internal-copy-in-storefront.sh` (merged on `main` via
-[PR #18](https://github.com/olivecasazza/stitch-ash/pull/18)). Run it
-locally before opening any QA report, and also re-run it against the
-deployed preview in § 1 because the prohibited-string list may have
-changed since the last smoke cycle.
-
-`CUSTOMER_PATHS` (mirrored from the script — do not diverge without filing
-a Paperclip issue parented on [STI-232](/issues/STI-232); the
-`app/app.config.ts` and `app/error.vue` entries were added by
-[STI-437](/issues/STI-437)):
-
-```
-app/pages app/components app/layouts app/assets nuxt.config.ts app/app.config.ts app/error.vue
-```
-
-If the gate flags something on the live site, it is a regression and is
-filed as a defect regardless of whether the same PR also failed CI —
-defence in depth.
+Read the pages. Internal analysis, ops notes and advisory prose never belong in
+`app/`, `nuxt.config.ts` or product descriptions. If one is live, file it as a
+defect.
 
 ### 4. Visual + contrast gate (multi-viewport)
 
@@ -683,83 +641,6 @@ STI-309 is assigned to another agent. Attach to the issue you own and
 say in the comment which issue and which viewports the fixer needs to
 pull from here.
 
-## Triage Playbook — `no-internal-copy-in-storefront` gate failures
-
-When the gate in § 3 fails on a PR (or the equivalent manual run flags
-a string in `CUSTOMER_PATHS` on the live site), the QA steps are fixed
-and small. Do not improvise on the script or the string list without
-filing a Paperclip issue first — see § New forbidden strings policy
-below.
-
-1. **Read the file and the line.** The script reports the matching
-   files, not the line. Open the file, find the phrase, read the
-   surrounding paragraph for context. Internal-analysis copy sometimes
-   looks like a passing customer sentence once it is in a product
-   description — read it as the customer would, not as the author.
-2. **Confirm the file is in `CUSTOMER_PATHS`.** The allowed paths are
-   `app/pages`, `app/components`, `app/layouts`, `app/assets`,
-   `nuxt.config.ts`, `app/app.config.ts`, `app/error.vue`. If the hit is
-   in `app/server/`, `scripts/`, `src/`, `docs/`,
-   `app/middleware/`, or anywhere else, the gate was wrong:
-   skip the bounce and file a Paperclip issue parented on
-   [STI-232](/issues/STI-232) with the pattern description so the
-   script can be tightened. **Do not patch the script in the same
-   PR.** A script change in a feature PR is a recipe for untracked
-   scope drift.
-3. **If the hit is real** (i.e. the file is in `CUSTOMER_PATHS` and the
-   phrase is actually customer-visible): bounce the PR. Comment with:
-   - a link to `docs/DEVELOPING-storefront.md` step 5 (Internal Copy
-     Prohibition)
-   - a request that the author either delete the prose or move it to
-     `doc/decisions/` as a numbered decision record
-   - a one-line note that the gate is the reason, so the author can
-     reproduce locally with
-     `./scripts/ci/no-internal-copy-in-storefront.sh`
-4. **If the hit is a false positive** (the phrase is allowed in this
-   surface, e.g. an internal route, a comment, or a string constant
-   that is never rendered): file a Paperclip issue parented on
-   [STI-232](/issues/STI-232). The issue describes the pattern (e.g.
-   "a product option value on `app/pages/index.vue` happens to share
-   a token with a prohibited phrase, but the surface is the option
-   picker, not internal prose") and proposes either a path exclusion
-   or a phrase rephrase. **Do not patch the script without review.**
-   A QA-driven script change bypasses the author / reviewer / `ui-ux`
-   sign-off loop documented in `docs/DEVELOPING-storefront.md` § 6.
-
-The whole loop is: read → confirm path → bounce or file. There is no
-"silently fix it" branch. If QA edits the script, the rule that QA
-verifies the script disappears.
-
-## New Forbidden Strings Policy
-
-QA does not add prohibited strings unilaterally. Each new entry to the
-`PROHIBITED` list in `scripts/ci/no-internal-copy-in-storefront.sh` is:
-
-1. Proposed in a Paperclip issue, with a representative example of the
-   copy it should catch and a link to the PR or live page where the
-   pattern appeared.
-2. Reviewed by `ui-ux` (for whether the phrase is actually
-   customer-visible) and `cto` (for whether the phrase generalises or
-   is a one-off).
-3. Shipped as its own PR, with the script change, a matching
-   `docs/DEVELOPING-storefront.md` update, and an entry in the
-   `[Unreleased]` section of `CHANGELOG.md` (or whatever the project's
-   canonical changelog is once it exists).
-
-This is the same rule that already applies to the rest of the
-storefront's contract surface: the file that defines a rule is not the
-file that QA is allowed to silently mutate.
-
-## Weekly Smoke Run
-
-The `no-internal-copy-in-storefront` gate is wired into the weekly QA
-smoke run alongside the other standing checks. Wiring is tracked as a
-follow-up issue against this runbook (see
-[STI-305](/issues/STI-305) and its child follow-up for the wiring PR).
-Until that follow-up lands, the `qa-verifier` runs the gate manually
-on the next available weekly cycle and pastes the script output into
-the cycle's Paperclip issue.
-
 ## `origin/main` can move while you are mid-gate — re-check before you report
 
 Verified 2026-10-02 (`5884ae8` superseding `5da181f`). The heartbeat opened with
@@ -844,9 +725,8 @@ strictly weaker than one graded finding line, and under
 | Item | Where |
 | --- | --- |
 | Live site | `https://preview.stitch-ash.com` |
-| Workflow: PR checks | `.github/workflows/pr-checks.yml` (job `internal-copy-gate`) |
+| Workflow: PR checks | `.github/workflows/pr-checks.yml` |
 | Workflow: deploy | `.github/workflows/deploy.yml` |
-| Script: gate | `scripts/ci/no-internal-copy-in-storefront.sh` (merged on `main` via PR #18) |
 | Author guide | `docs/DEVELOPING-storefront.md` (merged on `main` via PR #18) |
 | Design rubric | `DESIGN.md` (google-labs-code/design.md format) |
 | Visual review skill | `visual-review` (loaded per-skill, three viewports) |
@@ -907,12 +787,3 @@ re-measuring, use a payload the size of the real one. A 1x1 probe passes while a
 real screenshot still fails, and that has already produced one false "recovered"
 on this board. Filed [STI-621](/STI/issues/STI-621); blocker evidence on
 [STI-575](/STI/issues/STI-575).
-
-### Known blind spot in the internal-copy lint
-
-`scripts/ci/no-internal-copy-in-storefront.sh` scans
-`app/pages app/components app/layouts app/assets nuxt.config.ts app/app.config.ts app/error.vue`.
-It does not read the built output, and it did not catch this regression because
-the defect is a *missing* element rather than a prohibited string — a lint for
-"no ops copy" cannot see "no product art at all". Passing this gate is not
-evidence a page is complete; it is evidence no banned word shipped.

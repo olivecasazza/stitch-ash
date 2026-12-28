@@ -18,8 +18,7 @@
  *
  * Do not re-add a remote font URL, and do not re-add the family to
  * nuxt.config's `fonts.families` with provider 'google': both reintroduce
- * build-time non-determinism. See .github/workflows/pr-checks.yml, which
- * builds twice and fails on any artifact-hash difference.
+ * build-time non-determinism.
  */
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";

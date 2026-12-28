@@ -1,6 +1,6 @@
 # Storefront Development Guide
 
-> All changes touching customer-visible paths (`app/pages/`, `app/components/`, `app/layouts/`, `app/assets/`, `nuxt.config.ts`, `app/app.config.ts`, `app/error.vue`) must follow this lifecycle. Internal-analysis and ops prose never belongs in those paths. This list is the authoritative scope; `CUSTOMER_PATHS` in `scripts/ci/no-internal-copy-in-storefront.sh` is the gate's mirror of it and is kept in sync with it.
+> All changes touching customer-visible paths (`app/pages/`, `app/components/`, `app/layouts/`, `app/assets/`, `nuxt.config.ts`, `app/app.config.ts`, `app/error.vue`) must follow this lifecycle. Internal-analysis and ops prose never belongs in those paths.
 
 ## Mandatory Development Lifecycle
 
@@ -30,7 +30,7 @@ Open a GitHub issue (or Paperclip issue) with:
 
 - Create a feature branch from `main`; never commit directly to `main`
 - Follow the commit convention in `CONTRIBUTING.md`
-- All customer-visible paths are subject to the internal-copy gate (see § Internal Copy Prohibition)
+- No internal copy in customer-visible paths (see § Internal Copy Prohibition)
 
 ### 5. Self-Review Checklist
 
@@ -38,7 +38,7 @@ Before requesting review, verify:
 - [ ] Preview URL renders correctly
 - [ ] `pnpm typecheck` passes with zero errors
 - [ ] `pnpm build` succeeds
-- [ ] No leaked internal copy (run `scripts/ci/no-internal-copy-in-storefront.sh`)
+- [ ] No leaked internal copy
 - [ ] No debug strings (`console.log`, `TODO`, `FIXME` in production paths)
 - [ ] Design tokens trace to `DESIGN.md` (run `npx @google/design.md lint DESIGN.md`)
 
@@ -58,7 +58,7 @@ storefront PR; do not sign off from this summary alone.
 ### 7. Deploy
 
 1. Open a PR targeting `main`
-2. CI runs `pr-checks.yml` (typecheck + build + internal-copy gate)
+2. CI runs `pr-checks.yml` (typecheck, tests, build)
 3. `preview-gate.yml` validates the preview URL
 4. Reviewer approves and merges
 5. Promote from preview to production
@@ -78,7 +78,7 @@ Prohibited strings include but are not limited to:
 - "Alternatives"
 - "Buy Buttons or Storefront API can plug into Astro"
 
-A CI gate runs `scripts/ci/no-internal-copy-in-storefront.sh` on every PR. A PR that fails this gate cannot be merged.
+Reviewers check for this by reading. There is no CI gate for it.
 
 ## Quick Reference
 
