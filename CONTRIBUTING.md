@@ -65,6 +65,14 @@ pnpm typecheck && pnpm catalog:test && pnpm build
 
 See [docs/DEVELOPING-storefront.md](docs/DEVELOPING-storefront.md) for the full storefront dev lifecycle.
 
+### Updating packages
+
+Renovate's pull requests cannot merge alone, because the checksum in `flake.nix` changes with the lockfile. Do them together:
+
+1. `pnpm update --no-save <package>@<version>`, then `pnpm dedupe`. Two copies of `vue` build fine and then blank every page (2026-12-28).
+2. Build the Nix check. It fails and prints the new checksum for `flake.nix`.
+3. Build the site, open it in a browser and put something in the cart. Checks passing is not enough.
+
 ### Required secrets
 
 | Secret | Purpose |
