@@ -528,7 +528,7 @@ Example (sku-001), as the lines read:
 ```
 Material — Heavyweight fleece.
 Fit — Dropped shoulder.
-Embroidery — Grey thread on black. / Large circle on the back.
+Embroidery — Black thread on black. / Large circle on the back.
 Care — Cold wash, inside out. / Tumble dry low or hang. / Do not dry-clean.
 Shipping & Returns — Made to order. / Tracked shipping. / [returns lines — see below]
 ```

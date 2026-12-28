@@ -59,7 +59,7 @@ Cost follows area. Two thirds of the width is less than half the price. The othe
 
 **Bigger than one hoop** means two or more placements that must line up. It costs more, fails more, and shows a join. Ask for a sample before believing it works.
 
-**Thread colour:** buy a real thread card. Screens lie, and dark greys lie most. Put strands on the actual fleece, by a window and under a lamp. Black on black shows only when light catches it. That can be the point, but it will not show in a small photo.
+**Thread colour:** buy a real thread card. Screens lie, and dark greys lie most. Put strands on the actual fleece, by a window and under a lamp. **Olive chose black on black on 2026-12-28**, for all three products. It shows only when light catches it, so ask for a shiny thread (rayon or trilobal polyester), not a matt one, and see it sewn before ordering. Real stitching may be harder to see than the pictures on the site, which draw each thread thicker than life.
 
 ## Choose a blank
 

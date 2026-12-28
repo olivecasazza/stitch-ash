@@ -50,7 +50,7 @@ export const PRODUCTS: StaticProduct[] = [
         details: [
             { label: 'Material', lines: ['Heavyweight fleece.'] },
             { label: 'Fit', lines: ['Dropped shoulder.'] },
-            { label: 'Embroidery', lines: ['Grey thread on black.', 'Large circle on the back.'] },
+            { label: 'Embroidery', lines: ['Black thread on black.', 'Large circle on the back.'] },
             { label: 'Care', lines: ['Cold wash, inside out.', 'Tumble dry low or hang.', 'Do not dry-clean.'] },
             { label: 'Shipping & Returns', lines: ['Made to order.', 'Tracked shipping.', 'No returns. Faulty or wrong items replaced.'] },
         ],
@@ -68,13 +68,13 @@ export const PRODUCTS: StaticProduct[] = [
         details: [
             { label: 'Material', lines: ['Black twill.', 'Corded edge.', 'Metal split ring.'] },
             { label: 'Size', lines: ['14 × 3 cm.'] },
-            { label: 'Embroidery', lines: ['Grey thread on black.'] },
+            { label: 'Embroidery', lines: ['Black thread on black.'] },
             { label: 'Care', lines: ['Spot clean only.'] },
             { label: 'Shipping & Returns', lines: ['Tracked shipping.', 'No returns. Faulty or wrong items replaced.'] },
         ],
         sizes: [{ label: 'One size', value: 'one-size' }],
         renders: [
-            { src: '/renders/keychain.webp', thumb: '/renders/thumb/keychain.webp', alt: 'Black flight-tag keychain, stitch & ash in grey thread, metal split ring' },
+            { src: '/renders/keychain.webp', thumb: '/renders/thumb/keychain.webp', alt: 'Black flight-tag keychain, stitch & ash in black thread, metal split ring' },
             { src: '/renders/keychain-close.webp', thumb: '/renders/thumb/keychain-close.webp', alt: 'The eyelet, ring and lettering up close', view: { frame: 7, panx: 3.8, pany: 0.3 } },
         ],
         model: 'keychain',
@@ -86,14 +86,14 @@ export const PRODUCTS: StaticProduct[] = [
         details: [
             { label: 'Material', lines: ['Black twill.', 'Corded edge.'] },
             { label: 'Size', lines: ['Round, 9 cm across.'] },
-            { label: 'Embroidery', lines: ['Grey thread on black.'] },
+            { label: 'Embroidery', lines: ['Black thread on black.'] },
             { label: 'Application', lines: ['Adhesive back, or sew on.'] },
             { label: 'Care', lines: ['Sewn on: cold wash, inside out.'] },
             { label: 'Shipping & Returns', lines: ['Tracked shipping.', 'No returns. Faulty or wrong items replaced.'] },
         ],
         sizes: [{ label: 'One size', value: 'one-size' }],
         renders: [
-            { src: '/renders/patch.webp', thumb: '/renders/thumb/patch.webp', alt: 'Round black patch, stitch & ash in rings of grey thread' },
+            { src: '/renders/patch.webp', thumb: '/renders/thumb/patch.webp', alt: 'Round black patch, stitch & ash in rings of black thread' },
             { src: '/renders/patch-close.webp', thumb: '/renders/thumb/patch-close.webp', alt: 'The stitched letters up close', view: { frame: 4.6, panx: -1.9, pany: 1.9 } },
         ],
         model: 'patch',

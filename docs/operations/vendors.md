@@ -59,7 +59,7 @@ Send the same message to at least three. Fill every gap, or the answers cannot b
 > - Garment: black pullover hoodie, 400 gsm fleece, 65% polyester 35% cotton. I supply them. / You supply them.
 > - Design: one circle of lettering on the upper back, one thread colour. File attached at real size.
 > - Size: please price it at 30 cm and at the largest size you can stitch in one hooping.
-> - Thread: grey, closest match to the attached swatch. Which brand and number would you use?
+> - Thread: black, on the black garment, with a shine so it shows when light hits it. Which brand and number would you use? Rayon or polyester?
 > - Quantity: 12, 24 and 50.
 >
 > Please tell me:
