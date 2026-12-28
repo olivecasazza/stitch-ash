@@ -1,0 +1,171 @@
+import * as THREE from 'three'
+import type { Cloth, Product } from './products'
+
+/**
+ * Can it be sewn? Measures the stitching itself, in millimetres, in every size the product comes in.
+ * How to use it: docs/operations/quality.md. Only Studio and `pnpm sewable` load this; the shop does not.
+ */
+
+/** What thread can hold, in mm. A planning guide: change these when a supplier gives their own numbers. */
+export const LIMITS: Record<Cloth, { letter: number, line: number, gap: number }> = {
+    // 60-weight thread. Letters 4 to 5 mm (AMANN, quoted at https://fastembroidery.com/blog/small-embroidery-lettering-problems),
+    // lines 1 mm (https://customirononpatches.co.uk/artwork-guidelines), gaps 0.5 to 1 mm
+    // (https://www.piworld.com/post/embroidery-digitizing-tips-on-creating-designs-with-letters/all)
+    twill: { letter: 4, line: 1, gap: 0.7 },
+    // 40-weight thread. Fleece swallows small stitches, so letters 2 to 3 mm taller
+    // (https://www.digitizingcraft.com/blogs/digitizing-tips/how-small-can-embroidery-text-be),
+    // lines 1.27 mm (https://help.printful.com/hc/en-us/articles/50263985175953-How-should-I-prepare-my-design-for-embroidery)
+    fleece: { letter: 7, line: 1.27, gap: 1 },
+}
+/** What an ordinary machine stitches without moving the hoop, in cm: https://www.tajima.com/product/tmbr2-sc */
+const FIELD = [36, 50] as const
+/** A stitch file can be resized this far before it has to be made again: https://docs.wilcom.com/embroiderystudio/e4/en/MainHelp/Modifying/transform/Scale_objects_numerically.htm */
+const RESIZE = 0.1
+/** Millimetres from one stitch of a column to the next: https://easydigitizer.com/blog/embroidery-density-and-stitch-count */
+const STITCH = 0.4
+/** Share of the lettering that may break a limit. A pen stroke always ends in a point or two. */
+const SLACK = 0.02
+
+export interface Size { name: string, width: number, height: number, letter: number, stitches: number }
+/** `fix`: change the design. `ask`: only the supplier can say. */
+export interface Finding { verdict: 'ok' | 'fix' | 'ask', say: string }
+export interface Report {
+    /** In cm, the smallest letters in mm. */
+    sizes: Size[]
+    findings: Finding[]
+    /** Over the artwork's box and `pad` dots around it, rows running upwards: 1 too thin, 2 a gap that will close, 3 too many layers. */
+    marks: { data: Uint8Array, w: number, h: number, pad: number }
+}
+
+/** How many strokes cover each dot, `px` cm apart. Sweeps are left out: they are one running line of thread at any size. */
+function print(strokes: THREE.BufferGeometry[], k: number, box: THREE.Box2, px: number, pad: number) {
+    const w = Math.ceil((box.max.x - box.min.x) / px) + 2 * pad, h = Math.ceil((box.max.y - box.min.y) / px) + 2 * pad, data = new Uint8Array(w * h), by = new Float32Array(w * h).fill(-1)
+    let pen = 0
+    for (const g of strokes) {
+        const p = g.getAttribute('position').array, kin = g.getAttribute('aK').array, idx = g.index!.array
+        for (let i = 0; i < idx.length; i += 3) {
+            if (kin[idx[i]! * 2]) continue
+            if (i % 6 === 0 && (!i || kin[idx[i]! * 2 + 1] !== kin[idx[i - 6]! * 2 + 1])) pen++
+            const [ax, ay, bx, by_, cx, cy] = [0, 1, 2].flatMap(j => [(p[idx[i + j]! * 3]! * k - box.min.x) / px + pad - 0.5, (p[idx[i + j]! * 3 + 1]! * k - box.min.y) / px + pad - 0.5]) as [number, number, number, number, number, number]
+            for (let y = Math.max(0, Math.ceil(Math.min(ay, by_, cy))), end = Math.min(h - 1, Math.floor(Math.max(ay, by_, cy))); y <= end; y++) {
+                let lo = Infinity, hi = -Infinity
+                for (const [x0, y0, x1, y1] of [[ax, ay, bx, by_], [bx, by_, cx, cy], [cx, cy, ax, ay]] as const) {
+                    if (y < Math.min(y0, y1) || y > Math.max(y0, y1) || y0 === y1) continue
+                    const x = x0 + (y - y0) / (y1 - y0) * (x1 - x0)
+                    lo = Math.min(lo, x)
+                    hi = Math.max(hi, x)
+                }
+                for (let i = y * w + Math.max(0, Math.ceil(lo)), last = y * w + Math.min(w - 1, Math.floor(hi)); i <= last; i++) {
+                    if (by[i] === pen) continue
+                    by[i] = pen
+                    data[i]!++
+                }
+            }
+        }
+    }
+    return { data, w, h }
+}
+
+/** Squared distance, in dots, from every dot to the nearest one where `on` holds (Felzenszwalb and Huttenlocher). */
+function distance(w: number, h: number, on: (i: number) => boolean): Float32Array {
+    const d = new Float32Array(w * h), n = Math.max(w, h), f = new Float32Array(n), v = new Int32Array(n), z = new Float32Array(n + 1), FAR = 1e9
+    for (let i = 0; i < d.length; i++) d[i] = on(i) ? 0 : FAR
+    const line = (from: number, step: number, len: number) => {
+        for (let q = 0; q < len; q++) f[q] = d[from + q * step]!
+        let k = 0
+        v[0] = 0
+        z[0] = -Infinity
+        z[1] = Infinity
+        for (let q = 1; q < len; q++) {
+            let s: number
+            while ((s = (f[q]! + q * q - f[v[k]!]! - v[k]! * v[k]!) / (2 * (q - v[k]!))) <= z[k]!) k--
+            v[++k] = q
+            z[k] = s
+            z[k + 1] = Infinity
+        }
+        k = 0
+        for (let q = 0; q < len; q++) {
+            while (z[k + 1]! < q) k++
+            d[from + q * step] = (q - v[k]!) ** 2 + f[v[k]!]!
+        }
+    }
+    for (let x = 0; x < w; x++) line(x, w, h)
+    for (let y = 0; y < h; y++) line(y * w, 1, w)
+    return d
+}
+
+/** Marks the parts of a shape a round brush `across` dots wide cannot reach. Square corners are let off. */
+function narrow(w: number, h: number, shape: (i: number) => boolean, across: number): (i: number) => boolean {
+    const r = across / 2, inside = distance(w, h, i => !shape(i)), middle = distance(w, h, i => inside[i]! >= r * r), reach = 2 * r * r
+    return i => shape(i) && middle[i]! > reach
+}
+
+/**
+ * Measure the artwork as the product carries it. It keeps its proportions from size to size, so detail is judged
+ * on the smallest, where it is finest.
+ */
+export function measure(art: THREE.Group, { cloth, sizes, room, clear }: Product['making']): Report {
+    const limit = LIMITS[cloth], scales = Object.entries(sizes).sort(([, a], [, b]) => a - b), least = scales[0]![1], most = scales.at(-1)![1]
+    const strokes = new Set<THREE.BufferGeometry>(), v = new THREE.Vector3(), whole = new THREE.Box3()
+    let k = 1, edge = Infinity, column = 0, line = 0
+    art.updateMatrixWorld(true)
+    art.traverse((o) => {
+        if (!(o instanceof THREE.Mesh) || strokes.has(o.geometry)) return
+        strokes.add(o.geometry)
+        k = v.setFromMatrixColumn(o.matrixWorld, 0).length()
+        const p = o.geometry.getAttribute('position'), kin = o.geometry.getAttribute('aK'), idx = o.geometry.index!.array
+        for (let i = 0; i < p.count; i++) {
+            whole.expandByPoint(v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld))
+            edge = Math.min(edge, room(v.x, v.y))
+        }
+        for (let i = 0; i < idx.length; i += 6) { // from the middle of one pair of edge points to the middle of the next
+            const a = idx[i]!, c = idx[i + 2]!
+            const long = k * Math.hypot(p.getX(c) + p.getX(c + 1) - p.getX(a) - p.getX(a + 1), p.getY(c) + p.getY(c + 1) - p.getY(a) - p.getY(a + 1)) / 2
+            if (kin.getX(a)) line += long
+            else column += long
+        }
+    })
+    // seven dots to the finest limit, at the smallest size
+    const box = art.userData.box as THREE.Box2, px = Math.min(limit.line, limit.gap) / 10 / least / 7, dots = (mm: number) => mm / 10 / least / px
+    const pad = Math.ceil(dots(limit.gap)) * 2 // open cloth all round, or the picture's own edge would look like a gap
+    const { data, w, h } = print([...strokes], k, box, px, pad)
+    const thin = narrow(w, h, i => data[i]! > 0, dots(limit.line)), shut = narrow(w, h, i => !data[i], dots(limit.gap))
+    let sewn = 0, laid = 0
+    const bad = [0, 0, 0, 0]
+    for (let i = 0; i < data.length; i++) {
+        const deep = data[i]!, mark = shut(i) ? 2 : deep > 2 ? 3 : thin(i) ? 1 : 0
+        if (deep) sewn++
+        laid += deep
+        bad[mark]!++
+        data[i] = mark
+    }
+    const letter = Math.min(...art.userData.letters as number[]) * 10, across = whole.getSize(v).toArray().slice(0, 2).sort((a, b) => a - b) as [number, number]
+    const share = (n: number) => n / sewn, pct = (n: number) => `${(share(n) * 100).toFixed(1)}%`
+    const judge = (fine: boolean, say: string, advice: string): Finding => fine ? { verdict: 'ok', say } : { verdict: 'fix', say: `${say}. ${advice}` }
+    const hoops = (s: number) => Math.ceil(across[0] * s / FIELD[0]) * Math.ceil(across[1] * s / FIELD[1])
+    let files = 0, first = 0
+    for (const [, s] of scales) {
+        if (files && s <= first * (1 + RESIZE) / (1 - RESIZE)) continue
+        files++
+        first = s
+    }
+    const spare = edge * least - clear, small = scales.length > 1 ? ` on ${scales[0]![0]}` : ''
+    const findings = [
+        judge(letter * least >= limit.letter, `Smallest letters ${(letter * least).toFixed(1)} mm high${small}, at least ${limit.letter}`, 'Fewer names or rings, or a bigger design'),
+        judge(share(bad[1]!) <= SLACK, `${pct(bad[1]!)} of the lettering is thinner than ${limit.line} mm${small}`, 'Raise the stroke weight'),
+        judge(share(bad[2]!) <= SLACK, `${pct(bad[2]!)} closes up, in gaps under ${limit.gap} mm${small}`, 'More space between letters or rings, or a lighter stroke'),
+        judge(share(bad[3]!) <= SLACK, `${pct(bad[3]!)} is stitched three layers deep or more`, 'More space between rings'),
+        judge(spare >= 0, spare >= 0 ? `Clear of every seam and edge by ${((spare + clear) * 10).toFixed(0)} mm${small}` : `Comes ${(-spare * 10).toFixed(1)} mm too close to a seam or edge${small}`, 'Make it smaller, or move it'),
+    ]
+    if (hoops(most) > 1) findings.push({ verdict: 'ask', say: `Needs the hoop moved: ${scales.map(([name, s]) => `${name} ${hoops(s)}`).join(', ')} placements on a ${FIELD.join(' x ')} cm machine. The joins can show` })
+    if (files > 1) findings.push({ verdict: 'ask', say: `${files} stitch files, because one can only be resized by ${RESIZE * 100}% either way` })
+    return {
+        sizes: scales.map(([name, s]) => ({
+            name, width: (whole.max.x - whole.min.x) * s, height: (whole.max.y - whole.min.y) * s, letter: letter * s,
+            // out and back for every step along a column, a row of small stitches under it, and nothing sewn where another letter covers it
+            stitches: Math.round(s * 10 * (column * sewn / laid * (2 / STITCH + 1 / 2.4) + line / 2.5) / 100) * 100,
+        })),
+        findings,
+        marks: { data, w, h, pad },
+    }
+}

@@ -10,6 +10,7 @@ import { relight, swung } from '../../app/stitch/material'
 import { aimAtProduct } from '../../app/stitch/view'
 import { products } from './products'
 import { controls, NEUTRAL, RING_ONLY, type NumberKey, type Settings } from '../../app/stitch/settings'
+import { measure } from '../../app/stitch/sewable'
 
 const presets = Object.fromEntries(Object.entries(import.meta.glob<Partial<Settings>>('../presets/*.json', { eager: true, import: 'default' }))
     .map(([path, preset]) => [path.match(/(\w+)\.json$/)![1]!, preset]))
@@ -58,6 +59,7 @@ function resew() {
     parent.children.splice(at, 0, parent.children.pop()!)
     number()
     loose = false
+    recheck()
 }
 
 function rebuild() {
@@ -73,6 +75,7 @@ function rebuild() {
     number()
     ground.renderOrder = 0
     stale = loose = false
+    recheck()
 }
 
 function place(w: number, h: number) {
@@ -89,7 +92,7 @@ function draw(w = free(), h = innerHeight) {
     else if (loose) resew()
     ground.visible = !product.page
     ground.material.uniforms.uFade!.value = Number(shot.faded)
-    relight(S, light, product.page ? undefined : shooting ? SITE : Math.min(w, h) * renderer.getPixelRatio())
+    relight(S, light)
     place(w, h)
     renderer.render(scene, camera)
     outline(w, h)
@@ -130,16 +133,42 @@ function outline(w: number, h: number) {
     box.querySelector('output')!.textContent = `${cm.x.toFixed(1)} × ${cm.y.toFixed(1)} cm`
 }
 
+// ---- can it be sewn? the answer in the panel, the trouble spots over the design
+const verdict = document.querySelector<HTMLElement>('.verdict')!, spots = box.querySelector('canvas')!, INK = [0, 0xff4040ff, 0xffff9040, 0xff40d0ff] // as ABGR
+let checking = 0
+function recheck() {
+    clearTimeout(checking)
+    const { making } = product
+    if (!making) return
+    spots.hidden = true
+    sewing.title('Can it be sewn? …')
+    checking = window.setTimeout(() => {
+        const { sizes, findings, marks } = measure(stage.getObjectByName('artwork') as THREE.Group, making)
+        const count = (kind: string) => findings.filter(f => f.verdict === kind).length, wrong = count('fix'), open = count('ask')
+        sewing.title(`Can it be sewn? ${wrong ? `${wrong} to fix` : open ? `Yes, ${open} to ask` : 'Yes'}`)
+        verdict.querySelector('ul')!.replaceChildren(...findings.map(({ verdict, say }) => Object.assign(document.createElement('li'), { className: verdict, textContent: say })))
+        verdict.querySelector('tbody')!.replaceChildren(...sizes.map(({ name, width, height, letter, stitches }) => {
+            const row = document.createElement('tr')
+            for (const cell of [name, `${width.toFixed(0)} × ${height.toFixed(0)}`, letter.toFixed(1), stitches.toLocaleString('en')]) row.insertCell().textContent = cell
+            return row
+        }))
+        const picture = new ImageData(marks.w, marks.h), dots = new Uint32Array(picture.data.buffer)
+        for (let i = 0; i < dots.length; i++) dots[i] = INK[marks.data[i]!]!
+        Object.assign(spots, { width: marks.w, height: marks.h }).getContext('2d')!.putImageData(picture, 0, 0)
+        const past = (n: number) => `${-100 * marks.pad / (n - 2 * marks.pad)}%`
+        Object.assign(spots.style, { left: past(marks.w), top: past(marks.h), width: `${100 * marks.w / (marks.w - 2 * marks.pad)}%`, height: `${100 * marks.h / (marks.h - 2 * marks.pad)}%` })
+        spots.hidden = false
+    }, 800) // a whole hoodie takes a second to measure
+}
+
 // ---- pictures
-const shot = { pixels: 2048, faded: true }, SITE = 1280 // about how many pixels wide the shop draws a product
-let shooting = false
+const shot = { pixels: 2048, faded: true }
 /** Render the framed square off to the side and hand back a PNG. */
 function picture(): Promise<Blob> {
     const px = Math.min(shot.pixels, renderer.capabilities.maxTextureSize)
     renderer.setPixelRatio(1)
     renderer.setSize(px, px, false)
     light.set(S.lx, S.ly)
-    shooting = true
     if (product.page) { // just the artwork, whole
         const { wide, cx, cy, mwide, mcx, mcy } = S
         Object.assign(S, { wide: 100, cx: 50, cy: 50, mwide: 100, mcx: 50, mcy: 50 })
@@ -147,7 +176,6 @@ function picture(): Promise<Blob> {
         Object.assign(S, { wide, cx, cy, mwide, mcx, mcy })
     }
     else draw(px, px)
-    shooting = false
     return new Promise((done, fail) => {
         canvas.toBlob(b => b ? done(b) : fail(new Error('The browser could not make the picture')), 'image/png')
         resize()
@@ -164,6 +192,7 @@ const gui = new GUI({ title: 'Studio  (H hides)', width: 310 })
 const others = Object.keys(products).filter(k => k !== id && !products[k]!.page)
 const keep = () => localStorage.setItem(KEY, JSON.stringify({ from: JSON.stringify(preset), now: current() }))
 gui.add({ id }, 'id', Object.fromEntries(Object.entries(products).map(([k, p]) => [p.title, k]))).name('Product').onChange((k: string) => location.hash = k)
+const sewing = gui.addFolder('Can it be sewn?').close()
 const folders = new Map<string, GUI>(), dials = new Map<NumberKey, ReturnType<GUI['add']>>()
 const folder = (name: string) => folders.get(name) ?? folders.set(name, gui.addFolder(name)).get(name)!
 if (!product.page) {
@@ -205,12 +234,20 @@ if (!product.page) {
     }, 'go').name('Use this light on every product')
 }
 for (const [name, f] of folders) if (name !== (product.page ? 'Artwork' : 'Light') || phone.matches) f.close()
+folder('Artwork').domElement.after(sewing.domElement)
+sewing.$children.append(verdict)
+sewing.show(!!product.making)
 /** The frame is only in the way while the light is being judged. */
-const framed = () => box.hidden = !!product.page || gui._hidden || folder('Artwork')._closed
-folder('Artwork').onOpenClose(() => {
-    framed()
-    redraw()
-})
+function framed() {
+    box.hidden = !!product.page || gui._hidden || folder('Artwork')._closed && sewing._closed
+    box.classList.toggle('checked', !sewing._closed)
+}
+for (const f of [folder('Artwork'), sewing]) {
+    f.onOpenClose(() => {
+        framed()
+        redraw()
+    })
+}
 framed()
 
 const picturing = gui.addFolder('Picture')

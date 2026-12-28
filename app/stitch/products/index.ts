@@ -4,8 +4,21 @@ import { hoodie } from './hoodie'
 import { keychain } from './keychain'
 import { patch } from './patch'
 
+export type Cloth = 'twill' | 'fleece'
+
 export interface Product {
     title: string
+    /** What the workshop is given. `pnpm sewable` checks the artwork against it. */
+    making: {
+        cloth: Cloth
+        thread: string
+        /** How big each size is next to the one drawn here. The artwork keeps its proportions, so it scales with them. */
+        sizes: Record<string, number>
+        /** How far a point is inside the seams and edges, in cm. Negative is outside. */
+        room(x: number, y: number): number
+        /** How far from them the stitching has to stay, in cm. */
+        clear: number
+    }
     /** Build the product flat on the table, in cm, back to front. Piece by piece, so a page can breathe in between. */
     build(S: Settings): Iterable<THREE.Object3D>
 }

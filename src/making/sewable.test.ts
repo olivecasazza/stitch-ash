@@ -1,0 +1,49 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import * as THREE from "three";
+import type { Letter } from "../../app/stitch/letters.ts";
+import { type Cloth } from "../../app/stitch/products/index.ts";
+import { measure } from "../../app/stitch/sewable.ts";
+import { flat, sew, threads } from "../../app/stitch/thread.ts";
+
+/** Upright bars 2 cm long, each `wide` mm across with `apart` mm between them. */
+function bars(count: number, wide: number, apart: number, letter = 10) {
+  const heavy = Array.from({ length: count }, (_, i) => Float32Array.from([0, 1, 2].flatMap(y => [i * (wide + apart) / 10, y, wide / 20, 0])));
+  const letters: Letter[] = [{ x: 0, lift: 0, heavy, hair: [] }];
+  const sewn = sew(letters, flat, 0.04, { u: () => Math.random(), n: () => 0 }), art = new THREE.Group();
+  art.add(...threads(sewn, 0.04));
+  art.userData = { box: sewn.box, letters: [letter / 10] };
+  return art;
+}
+const on = (cloth: Cloth, sizes: Record<string, number> = { one: 1 }, half = 50) =>
+  ({ cloth, thread: "", sizes, clear: 1, room: (x: number, y: number) => half - Math.max(Math.abs(x), Math.abs(y)) });
+const verdicts = (art: THREE.Group, making: ReturnType<typeof on>) => measure(art, making).findings.map(f => f.verdict).join(" ");
+
+test("bars and gaps wide enough for the cloth pass", () => {
+  assert.equal(verdicts(bars(4, 1.4, 1.2), on("fleece")), "ok ok ok ok ok");
+});
+test("a line thinner than the thread can hold is caught", () => {
+  assert.equal(verdicts(bars(4, 0.8, 2), on("twill")), "ok fix ok ok ok");
+});
+test("a gap that will close is caught", () => {
+  assert.equal(verdicts(bars(4, 2, 0.5), on("twill")), "ok ok fix ok ok");
+});
+test("letters too small for fleece are caught, though twill would hold them", () => {
+  assert.equal(verdicts(bars(4, 2, 2, 5), on("fleece")), "fix ok ok ok ok");
+  assert.equal(verdicts(bars(4, 2, 2, 5), on("twill")), "ok ok ok ok ok");
+});
+test("three layers of thread in one place are caught, two are not", () => {
+  assert.equal(verdicts(bars(3, 3, -3), on("twill")), "ok ok ok fix ok");
+  assert.equal(verdicts(bars(2, 3, -3), on("twill")), "ok ok ok ok ok");
+});
+test("detail is judged on the smallest size", () => {
+  assert.equal(verdicts(bars(4, 1.4, 1.4), on("fleece", { S: 0.8, L: 1 })), "ok fix ok ok ok ask");
+});
+test("running off the product is caught", () => {
+  assert.equal(verdicts(bars(4, 2, 2), on("twill", { one: 1 }, 2.5)), "ok ok ok ok fix");
+});
+test("a design bigger than a machine's field, or sizes too far apart for one file, are questions for the supplier", () => {
+  const { findings } = measure(bars(20, 20, 5), on("fleece", { S: 0.8, L: 1 }, 100));
+  assert.deepEqual(findings.filter(f => f.verdict !== "ok").map(f => f.verdict), ["ask"]);
+  assert.match(findings.at(-1)!.say, /2 stitch files/);
+});

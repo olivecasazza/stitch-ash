@@ -50,7 +50,7 @@ Finding suppliers, comparing quotes, ordering safely, and what to do when one le
 
 ## Ask for a quote
 
-Send the same message to at least three. Fill every gap, or the answers cannot be compared.
+Run [`pnpm sewable`](quality.md#can-it-be-sewn) first. If it says FIX, the design is not ready to quote. Then send the same message to at least three. Fill every gap, or the answers cannot be compared.
 
 > Subject: Quote for back embroidery on 24 black hoodies
 >
@@ -58,7 +58,8 @@ Send the same message to at least three. Fill every gap, or the answers cannot b
 >
 > - Garment: black pullover hoodie, 400 gsm fleece, 65% polyester 35% cotton. I supply them. / You supply them.
 > - Design: one circle of lettering on the upper back, one thread colour. File attached at real size.
-> - Size: please price it at 30 cm and at the largest size you can stitch in one hooping.
+> - Size: it grows with the garment. Widths for S to XXL: [paste them from `pnpm sewable`]. Please also price it at the largest size you can stitch in one hooping.
+> - Detail, on the smallest size: letters [x] mm high, lines no thinner than 1.27 mm, gaps no smaller than 1 mm.
 > - Thread: black, on the black garment, with a shine so it shows when light hits it. Which brand and number would you use? Rayon or polyester?
 > - Quantity: 12, 24 and 50.
 >
@@ -66,7 +67,7 @@ Send the same message to at least three. Fill every gap, or the answers cannot b
 > 1. Digitizing cost, and whether I own the stitch file and get a copy (DST and the working file)
 > 2. Your stitch count and price per piece at each quantity
 > 3. Price and time for one finished sample
-> 4. Thinnest line and smallest gap you can hold on this fleece
+> 4. Thinnest line and smallest gap you can hold on this fleece, and how close to a seam you can stitch. If the hoop has to move, how many times, and does the join show?
 > 5. How many spoiled garments you allow for, and who pays for them
 > 6. Days from approval to shipping, and what a rush costs
 > 7. How they are packed, and shipping cost to my ZIP

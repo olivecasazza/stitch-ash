@@ -10,7 +10,7 @@ How to set, check and change a price here. The arithmetic is done by `pnpm prici
 - On a small item the supplier's price is only about a third of the real cost. Postage is the biggest part.
 - Nobody changes a live price without Olive saying yes to the number.
 
-## Where prices stand, 2026-12-27
+## Where prices stand, 2026-12-28
 
 ```sh
 pnpm pricing                          # every product at its catalog price
@@ -19,7 +19,7 @@ pnpm pricing sku-002=18 sku-003=14    # try other prices without changing anythi
 
 | Product | Price | Profit per order | On cost | Price for 50% | Price for 100% |
 | --- | --- | --- | --- | --- | --- |
-| Hoodie, chosen blank, US embroiderer | $110 | $1.18 | 1% | $167 | $230 |
+| Hoodie, chosen blank, US embroiderer | $110 | -$25.99 | -19% | $211 | $290 |
 | Hoodie, Printful blank, 30 cm design | $110 | $37.55 | 52% | $109 | $149 |
 | Keychain | $15 | $5.38 | 56% | $15 | $20 |
 | Patch, tracked parcel | $12 | $3.99 | 50% | $12 | $17 |
@@ -30,7 +30,7 @@ These use published prices and labelled guesses, not quotes. The command prints 
 What it says:
 
 1. **Keychain and patch reach the target, just.** A bad stretch takes nearly all of the profit on a patch.
-2. **The hoodie works at $110 only if it costs $54 or less**, finished, packed and landed. The chosen blank stitched in the US does not get there. See [what to ask a supplier for](#work-backwards-from-the-price).
+2. **The hoodie works at $110 only if it costs $54 or less**, finished, packed and landed. The chosen blank stitched in the US does not get there: at 50 cm across, the design takes about 71,000 stitches, not the 45,000 first guessed. See [what to ask a supplier for](#work-backwards-from-the-price).
 
 ## The five ways to price, and which to use when
 

@@ -37,18 +37,33 @@ Copy, fill in, send with the order. Tolerances are suggestions to agree with the
 | Border | Corded, closed, no gap at the join | None |
 | Backing | Adhesive with a peel sheet, sewable | |
 
-## What thread can and cannot do
+## Can it be sewn?
 
-Our lettering is fine, so check this before any sample.
+Check every design before anyone outside sees it:
 
-| Limit | Number | Source |
-| --- | --- | --- |
-| Thinnest line | 1.27 mm | [Printify](https://printify.com/guide/embroidery-guide/) |
-| Smallest small letters | 6.4 mm high | [Printify](https://printify.com/guide/embroidery-guide/) |
-| Easiest satin stitch width | 2 to 5 mm | [Embrizo](https://www.embrizo.com/guides/satin-stitch-width) |
-| Widest satin before switching to fill | about 7 mm, 5 mm on soft fleece | [Embrizo](https://www.embrizo.com/guides/satin-stitch-width) |
+```sh
+pnpm sewable                          # every product as saved
+pnpm sewable hoodie size=32           # try a change without saving it
+```
 
-The hairlines in the current design are thinner than 1.27 mm at any sensible size. They will be thickened, sewn as a single running line, or lost. Decide which, on the sew-out.
+Studio shows the same answer while you draw, under *Can it be sewn?*, and marks the trouble spots on the design.
+
+It measures the stitching itself, on every size we sell. A design keeps its proportions, so it grows and shrinks with the garment. Detail is judged on the smallest size, where it is finest.
+
+| Check | Patch and keychain | Hoodie | Source |
+| --- | --- | --- | --- |
+| Smallest letters, without their tall strokes | 4 mm, 60-weight thread | 7 mm, 40-weight thread | [AMANN](https://fastembroidery.com/blog/small-embroidery-lettering-problems), [plus 2 to 3 mm on fleece](https://www.digitizingcraft.com/blogs/digitizing-tips/how-small-can-embroidery-text-be) |
+| Thinnest line | 1 mm | 1.27 mm | [Patch maker](https://customirononpatches.co.uk/artwork-guidelines), [Printful](https://help.printful.com/hc/en-us/articles/50263985175953-How-should-I-prepare-my-design-for-embroidery) |
+| Smallest gap | 0.7 mm | 1 mm | [0.5 to 1 mm](https://www.piworld.com/post/embroidery-digitizing-tips-on-creating-designs-with-letters/all) |
+| Layers of thread in one place | 2 | 2 | Our choice. More breaks needles |
+| Room to seams and edges | 1 mm | 15 mm | A guess. Ask |
+
+- **FIX** means change the design. Up to 2% of the lettering may break a limit, because pen strokes end in points. That 2% is our choice too.
+- **ask** means only the supplier can say. Put it in the message.
+- When a supplier gives their own limits, put them in `app/stitch/sewable.ts` and run it again.
+- **It cannot tell you** how black thread looks on black cloth, how much the cloth pulls, or whether a join shows. Only a sewn sample can.
+
+Long thin sweeps are sewn as a single running line, so they are not held to the thinnest line.
 
 On fleece, ask for: cut-away backing, a film on top so stitches do not sink, and a first layer of stitches underneath. Large rings pull the fabric inward, so ask them to stitch from the centre out.
 
