@@ -61,7 +61,7 @@ products:
           - { name: Import duty at 52%, cost: 10.56, status: estimate }
           - { name: Freight from China, cost: 6.00, status: estimate }
           - { name: Freight to and from the embroiderer, cost: 3.00, status: estimate }
-          - { name: "Stitching, 45,000 at $1 per 1,000", cost: 45.00, status: estimate }
+          - { name: "Stitching, 71,000 at $1 per 1,000", cost: 71.00, status: estimate } # size L, counted by `pnpm sewable`
           - { name: Inspecting and packing, cost: 1.70, status: estimate } # 5 minutes at $20 an hour
           - { name: Mailer and card, cost: 1.50, status: estimate }
       printful:

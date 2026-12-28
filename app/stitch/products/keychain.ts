@@ -17,6 +17,10 @@ const arc = (x: number, r: number, from: number, to: number) =>
 
 export const keychain: Product = {
     title: 'Keychain',
+    making: {
+        cloth: 'twill', thread: 'Black, 60 weight, trilobal polyester', sizes: { 'One size': 1 },
+        room: (x, y) => Math.min(x + LONG / 2 - BORDER, EYE - 0.46 - x, WIDE / 2 - BORDER - Math.abs(y)), clear: 0.1,
+    },
     * build(S) {
         const metal = (shape: THREE.Shape, puff: number, tone = 1): Piece => ({ shape, weave: 'metal', puff, tone })
         const twill = cut({

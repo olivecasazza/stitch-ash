@@ -8,7 +8,7 @@ const TAU = Math.PI * 2, rad = THREE.MathUtils.degToRad
 
 /** The name in nested rings. Built at radius 1, scaled so the furthest tip sits at `size` across. */
 function circle(S: Settings, field?: Field): THREE.Group {
-    const r = random(S.seed), group = new THREE.Group(), rings: ReturnType<typeof sew>[] = [], start = r.u() * TAU
+    const r = random(S.seed), group = new THREE.Group(), rings: ReturnType<typeof sew>[] = [], heights: number[] = [], start = r.u() * TAU
     let R = 1, c = [0, 0] as [number, number], unit = 0, repeat = 0, T = 0, reach = 0
     for (let k = 0; k < S.rings && R > S.hole; k++) {
         const n = k ? Math.max(1, Math.round(TAU * R / (repeat * unit * S.shrink ** k))) : S.phrases
@@ -26,6 +26,7 @@ function circle(S: Settings, field?: Field): THREE.Group {
         }
         const ring = sew(letters, place, T, r)
         rings.push(ring)
+        heights.push(5 * u)
         reach = Math.max(reach, ring.reach)
         const a = rad(S.shiftDir + k * S.shiftStep)
         c = [ox + S.shift * Math.cos(a), oy + S.shift * Math.sin(a)]
@@ -40,6 +41,7 @@ function circle(S: Settings, field?: Field): THREE.Group {
     const box = new THREE.Box2(), k = group.scale.x
     for (const ring of rings) box.union(ring.box)
     group.userData.box = new THREE.Box2(box.min.multiplyScalar(k), box.max.multiplyScalar(k))
+    group.userData.letters = heights.map(l => l * k)
     return group
 }
 
@@ -60,6 +62,7 @@ function lines(rows: string[], S: Settings, field?: Field): THREE.Group {
     group.position.set(-mid.x * k, -mid.y * k, 0)
     const placed = new THREE.Group().add(group)
     placed.userData.box = new THREE.Box2(box.min.clone().sub(mid).multiplyScalar(k), box.max.clone().sub(mid).multiplyScalar(k))
+    placed.userData.letters = [5 * k]
     return placed
 }
 
@@ -67,7 +70,8 @@ function lines(rows: string[], S: Settings, field?: Field): THREE.Group {
 export function artwork(S: Settings, field?: Field): THREE.Group {
     const g = S.art === 'circle' ? circle(S, field) : lines(S.art === 'name' ? ['stitch & ash'] : ['stitch', '& ash'], S, field)
     g.name = 'artwork'
-    // what Studio needs to frame, move and re-sew it without rebuilding the product; `box` is the solid stitching, in cm
+    // what Studio needs to frame, move and re-sew it without rebuilding the product; `box` is the solid stitching and
+    // `letters` the height of its small letters on each ring, in cm
     g.userData = { ...g.userData, field, size: S.size, scale: g.scale.x }
     g.position.set(S.artx, S.arty, 0)
     g.rotation.z = rad(S.arta)

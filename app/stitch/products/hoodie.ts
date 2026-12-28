@@ -19,6 +19,9 @@ function outline(...runs: Point[][]) {
 const line = (...p: Point[]) => new Path(new THREE.SplineCurve(p.map(q => new THREE.Vector2(...q))), 120)
 const fold = (soft: number, high: number, ...points: Point[]): Fold => ({ points, soft, high })
 
+/** Across the chest, laid flat, in cm, from the maker's size chart: the picture of a table among the product's photos. */
+const CHEST = { S: 48, M: 51, L: 54, XL: 57, XXL: 60 }
+
 // The back of the blank, size L, laid flat, in cm: 54 across the chest, 51 at the shoulder seams, 68 from
 // shoulder to hem, sleeves 57.5. From the maker's size chart (ParticleDancing HYKL0008); they publish no photo
 // of the back. The two sides are deliberately not mirror images.
@@ -96,6 +99,12 @@ const pieces: Record<'sleeveL' | 'sleeveR' | 'cuffL' | 'cuffR' | 'hem' | 'body' 
 
 export const hoodie: Product = {
     title: 'Hoodie, back',
+    making: {
+        cloth: 'fleece', thread: 'Black, 40 weight, trilobal polyester',
+        sizes: Object.fromEntries(Object.entries(CHEST).map(([size, across]) => [size, across / CHEST.L])),
+        // the side seams, the neck and the ribbed hem. How close a hoop gets to them is a guess until an embroiderer says
+        room: (x, y) => Math.min(CHEST.L / 2 - Math.abs(x), 29 - y, y + 30.5), clear: 1.5,
+    },
     * build(S) {
         const r = random(S.seed), T = 0.05
         function* lay(name: keyof typeof pieces) {

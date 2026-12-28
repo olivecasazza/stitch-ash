@@ -6,7 +6,8 @@ From an idea to something on sale, and off sale again.
 
 - Making things up is terminal work: Olive and omp, with Studio. Not Paperclip. See [automation.md](automation.md).
 - Each stage has a reason to stop. Stopping at stage 3 costs an evening. Stopping at stage 7 costs a box of hoodies.
-- A picture on screen is not a product. Thread is thicker, duller and less obedient.
+- A picture on screen is not a product. Studio draws thread at its real thickness, but only a sample shows how it shines and pulls.
+- No design goes to a supplier while `pnpm sewable` says FIX.
 - Olive decides at every stage. Nobody else can say a design is right.
 - One new product at a time.
 
@@ -16,7 +17,7 @@ From an idea to something on sale, and off sale again.
 | --- | --- | --- | --- | --- |
 | 1. Idea | One sentence and who would wear it | You still like it a week later | You cannot say who | Free |
 | 2. Studio | Draw it at real size in [Studio](../../studio/README.md), save the preset | Olive says "make this" | It only works on screen | 1 week |
-| 3. Can it be sewn? | Check against [the limits](quality.md), ask an embroiderer | They say yes to size and detail | It needs redrawing three times | 1 week |
+| 3. Can it be sewn? | [`pnpm sewable`](quality.md#can-it-be-sewn), then ask an embroiderer what it could not answer | Nothing to FIX, and they say yes | It needs redrawing three times | 1 week |
 | 4. Can it pay? | `pnpm pricing` with real quotes | 50% at a believable price | It needs a price nobody pays | 1 week |
 | 5. Sample | Sew-out, then a finished one | It beats the picture | Three rounds and still wrong | $250, 6 weeks |
 | 6. Wear and wash | [Test in quality.md](quality.md) | Passes | Shrinks, bleeds, scratches | 2 weeks |
@@ -24,15 +25,13 @@ From an idea to something on sale, and off sale again.
 | 8. Small run | The smallest quantity that pays | Sold half in 60 days | Sold under 10% in 60 days with 300 visitors | See pricing |
 | 9. Keep, change or end | Review at day 30 and 90 | | | |
 
-## Where our three are, 2026-12-26
+## Where our three are, 2026-12-28
 
 | | Stage | Next step | In the way |
 | --- | --- | --- | --- |
-| Hoodie | 3 | One question to an embroiderer: "How wide can you stitch this in one hooping?" | About 52 cm wide on screen. Hoops are about 30 x 35 cm. An S is only 48 cm across |
+| Hoodie | 3 | Olive picks the size, see below | Sewable, but the hoop has to be moved, and stitching it costs more than the price allows |
 | Keychain | 3 to 4 | Ask for a proof of our lettering at 14 cm | Nothing. $15 pays |
-| Patch | 3 to 4 | Ask if six rings survive at 8 cm | The inner letters are only a few mm high. The limit for small letters is about 6 mm |
-
-The patch is the hard one to sew, even though it is the cheap one. Fewer rings, or one word, would be easier and could look stronger.
+| Patch | 3 to 4 | Ask for a proof | Nothing. Letters are 6 mm now, they were 3.5 |
 
 ## From drawing to thread
 
@@ -40,26 +39,17 @@ The patch is the hard one to sew, even though it is the cheap one. Fewer rings, 
 
 **Ask for:** the stitch count, a picture of the stitch plan, the DST file and the working file, and a photo of the sew-out.
 
-**Guess the stitches first:**
+**The stitch count** comes from `pnpm sewable`. It is an estimate: the digitizer's number wins. Price follows it, at about $1 per 1,000:
 
-```
-stitches = area covered in square inches x 1,400, plus 12% underneath
-```
-
-The 1,400 is a [common estimate](https://sassydigitizing.com/tools/stitch-calculator) (read 2026-12-24). Say the letters cover 30% of a ring-shaped design:
-
-| Circle across | Area of thread | Stitches | At $1 per 1,000 |
+| Hoodie design on an L | Stitches | Cost | Hoop placements, S to XXL |
 | --- | --- | --- | --- |
-| 30 cm | about 33 sq in | about 52,000 | $52 |
-| 25 cm | about 23 sq in | about 36,000 | $36 |
-| 20 cm | about 15 sq in | about 23,000 | $23 |
-| 52 cm | about 99 sq in | about 155,000 | $155, and more than one hooping |
+| 50 cm, as drawn | 71,000 | $71 | 2 to 4 |
+| 45 cm | 64,000 | $64 | 2 |
+| 32 cm | 48,000 | $48 | 1 |
 
-Cost follows area. Two thirds of the width is less than half the price. The other lever is thinner letters.
+**Bigger than one hoop** means two or more placements that must line up. It costs more, fails more, and can show a join. Two ways round it: a shop with a larger machine, or a factory that stitches the back before sewing the hoodie together. Ask for a sample before believing any of them.
 
-**Bigger than one hoop** means two or more placements that must line up. It costs more, fails more, and shows a join. Ask for a sample before believing it works.
-
-**Thread colour:** buy a real thread card. Screens lie, and dark greys lie most. Put strands on the actual fleece, by a window and under a lamp. **Olive chose black on black on 2026-12-28**, for all three products. It shows only when light catches it, so ask for a shiny thread (rayon or trilobal polyester), not a matt one, and see it sewn before ordering. Real stitching may be harder to see than the pictures on the site, which draw each thread thicker than life.
+**Thread colour:** buy a real thread card. Screens lie, and dark greys lie most. Put strands on the actual fleece, by a window and under a lamp. **Olive chose black on black on 2026-12-28**, for all three products. It shows only when light catches it, so ask for a shiny thread (rayon or trilobal polyester), not a matt one, and see it sewn before ordering. The pictures draw the thread at its real thickness, but how much it shines is a guess until a sample.
 
 ## Choose a blank
 
@@ -76,7 +66,7 @@ Buy two or three, one size, and score them blind:
 
 Also: is the black the same black in every size? Buy an S and an XXL and look.
 
-**One design size for S to XXL** keeps the cost down. Size it for the smallest: at most 65% of the chest width of an S, which is about 31 cm on the current blank.
+**The design scales with the hoodie** (Olive, 2026-12-28), so it looks the same on an S as on an XXL. A stitch file can only be resized by about 10%, so S to XXL needs two files. Ask the digitizer for both from one drawing, and whether they charge for the second.
 
 ## Real photographs
 
@@ -125,9 +115,8 @@ Up to five in the first year. Each new one costs a sample, a set-up, photos, sto
 
 ## Open questions for Olive
 
-1. **How big, really, on the hoodie?** Recommended: 30 cm for the first sample. Then decide holding it.
-2. **Simplify the patch?** Recommended: two or three rings at 8.8 cm.
-3. **Which product first?** Recommended: the keychain. Lowest cost, no sizes, easiest to post, and it teaches you every step.
+1. **How big on the hoodie?** As drawn it is 50 cm on an L and loses money at $110. At 32 cm every size fits one hoop.
+2. **Which product first?** Recommended: the keychain. Lowest cost, no sizes, easiest to post, and it teaches you every step.
 
 ## Sources checked
 

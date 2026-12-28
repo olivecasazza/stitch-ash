@@ -16,9 +16,11 @@ pnpm build    # dist/index.html, one file that opens straight from disk
 
 **Save** writes the sliders to `presets/<product>.json`, so a look is reviewed and versioned like code. **Download PNG** exports the framed square with the lamp at rest: **As on the site** the background fades to nothing, without it the product lies on a table.
 
-Sizes are in centimetres and thread in millimetres. A real 40-weight embroidery thread is about 0.4 mm, too fine to see on a whole hoodie, so *Least thickness on screen* (in screen pixels) draws it thicker wherever it would vanish.
+**Can it be sewn?** measures the design a moment after every change: letters, lines, gaps, layers and room to the seams, on the smallest size. Open it to see the trouble spots on the design. `pnpm sewable` in the repository root says the same. The limits and what to do about them are in [quality.md](../docs/operations/quality.md#can-it-be-sewn).
 
-To add a product: write `../app/stitch/products/<name>.ts`, list it in the `index.ts` beside it, and add `presets/<name>.json`. The panel shows whichever settings the preset names (all of them are in `../app/stitch/settings.ts`).
+Sizes are in centimetres and thread in millimetres, and thread is always drawn at its real thickness: about 0.4 mm for 40 weight, 0.35 mm for 60. The hoodie is drawn in size L. The design grows and shrinks with the garment.
+
+To add a product: write `../app/stitch/products/<name>.ts`, saying in `making` what cloth it is, which sizes it comes in and where it can be stitched, list it in the `index.ts` beside it, and add `presets/<name>.json`. The panel shows whichever settings the preset names (all of them are in `../app/stitch/settings.ts`).
 
 These are renderings, not photographs. Wherever the shop shows one it says so.
 

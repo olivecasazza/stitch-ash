@@ -26,11 +26,14 @@ nav { position: relative; z-index: 2; display: flex; justify-content: flex-end; 
 nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--quiet); }
 nav a:hover { color: #fff; }
 
-canvas { position: fixed; inset: 0; touch-action: none; }
+body > canvas { position: fixed; inset: 0; touch-action: none; }
 
 .box { position: fixed; translate: -50% -50%; z-index: 2; border: 1px dashed #fff8; cursor: move; touch-action: none; }
 .box[hidden] { display: none; }
 .box.centred { border-style: solid; } /* exactly on the centre line */
+/* what the sewing check marked, measured with rows running upwards */
+.box canvas { position: absolute; scale: 1 -1; pointer-events: none; }
+.box:not(.checked) canvas { display: none; }
 .box i { position: absolute; width: 44px; height: 44px; translate: -50% -50%; }
 .box i::after { content: ""; position: absolute; inset: 15px; background: #fff; }
 .box i:nth-of-type(1) { left: 0; top: 0; cursor: nwse-resize; }
@@ -57,3 +60,17 @@ ol a:hover b, ol a:focus-visible b { color: #fff; }
 
 .lil-gui { --font-family: "JetBrains Mono", ui-monospace, monospace; --font-size: 11px; --width: 300px; --name-width: 46%; --background-color: #0b0b0b; --widget-color: #262626; --hover-color: #333; --focus-color: #3d3d3d; --number-color: #e8e8e8; --string-color: #e8e8e8; --title-background-color: #000; --widget-border-radius: 0; }
 .lil-gui.lil-root { max-height: 100svh; z-index: 5; }
+
+.verdict { padding: 8px; line-height: 1.5; color: #e8e8e8; }
+.verdict ul { list-style: none; padding: 0; }
+.verdict li { padding: 3px 0 3px 40px; text-indent: -40px; }
+.verdict li::before { display: inline-block; width: 40px; text-indent: 0; }
+.verdict .ok { color: #9a9a9a; }
+.verdict .ok::before { content: "ok"; }
+.verdict .fix::before { content: "FIX"; color: #ff6b6b; }
+.verdict .ask::before { content: "ask"; color: #ffd24a; }
+.verdict table { width: 100%; margin: 8px 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.verdict th { color: #9a9a9a; font-weight: 400; }
+.verdict th, .verdict td { padding: 2px 0; text-align: right; }
+.verdict th:first-child, .verdict td:first-child { text-align: left; }
+.verdict p { color: #9a9a9a; }

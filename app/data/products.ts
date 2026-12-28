@@ -57,7 +57,7 @@ export const PRODUCTS: StaticProduct[] = [
         sizes: [{ label: 'S', value: 'S' }, { label: 'M', value: 'M' }, { label: 'L', value: 'L' }, { label: 'XL', value: 'XL' }, { label: 'XXL', value: 'XXL' }],
         renders: [
             { src: '/renders/hoodie.webp', thumb: '/renders/thumb/hoodie.webp', alt: 'Black hoodie from the back, a wide circle of dark stitched lettering across the back' },
-            { src: '/renders/hoodie-close.webp', thumb: '/renders/thumb/hoodie-close.webp', alt: 'The stitched letters up close', view: { frame: 26, panx: -11.5, pany: 9.5 } },
+            { src: '/renders/hoodie-close.webp', thumb: '/renders/thumb/hoodie-close.webp', alt: 'The stitched letters up close', view: { frame: 7, panx: 4, pany: 20.5 } },
         ],
         model: 'hoodie',
     },
