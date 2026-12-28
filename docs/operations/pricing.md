@@ -19,8 +19,9 @@ pnpm pricing sku-002=18 sku-003=14    # try other prices without changing anythi
 
 | Product | Price | Profit per order | On cost | Price for 50% | Price for 100% |
 | --- | --- | --- | --- | --- | --- |
-| Hoodie, chosen blank, US embroiderer | $110 | -$25.99 | -19% | $211 | $290 |
-| Hoodie, Printful blank, 30 cm design | $110 | $37.55 | 52% | $109 | $149 |
+| Hoodie as drawn, 50 cm, chosen blank, US embroiderer, 24 at a time | $110 | $15.33 | 16% | $145 | $198 |
+| Hoodie, 30 cm, three rings, 10 oz blank, Apliiq, one at a time | $110 | $46.42 | 73% | $94 | $129 |
+| The same on an 8.5 oz blank | $110 | $56.47 | 106% | $66 | $107 |
 | Keychain | $15 | $5.38 | 56% | $15 | $20 |
 | Patch, tracked parcel | $12 | $3.99 | 50% | $12 | $17 |
 | Patch, plain envelope | $12 | $5.03 | 72% | $11 | $15 |
@@ -30,7 +31,8 @@ These use published prices and labelled guesses, not quotes. The command prints 
 What it says:
 
 1. **Keychain and patch reach the target, just.** A bad stretch takes nearly all of the profit on a patch.
-2. **The hoodie works at $110 only if it costs $54 or less**, finished, packed and landed. The chosen blank stitched in the US does not get there: at 50 cm across, the design takes about 71,000 stitches, not the 45,000 first guessed. See [what to ask a supplier for](#work-backwards-from-the-price).
+2. **The hoodie works at $110 only if it costs $54 or less**, finished, packed and landed. The design as drawn, on the chosen blank, does not get there. Olive finds $110 too expensive anyway (2026-12-28). A 30 cm design made on demand costs far less.
+3. **Printful cannot make our back design.** It embroiders the chest, a large front and the wrists of its hoodies, not the back. An earlier version of this page said otherwise. See [what to ask a supplier for](#work-backwards-from-the-price).
 
 ## The five ways to price, and which to use when
 
@@ -143,7 +145,7 @@ At $110 and 50% profit, the finished hoodie may cost **$54.10** landed and packe
 =  9.24  most to pay for the embroidery, each
 ```
 
-So the question for that factory is: "Can you stitch this back design for $9 or less each at 50 pieces, and at what size?" If not, the choices are a smaller or lighter design, a higher price, or another blank. Fewer stitches is the strongest lever: US embroiderers charge about [$1 per 1,000 stitches](https://printpressco.com/pages/embroidery-quote), and a ring that is mostly gaps costs far less than a filled one.
+So the question for that factory is: "Can you stitch this back design for $9 or less each at 50 pieces, and at what size?" If not, the choices are a smaller or lighter design, a higher price, or another blank. Fewer stitches is the strongest lever: US embroiderers charge from about [$0.40](https://uscolorworks.com/embroidery-pricing) to [$1 per 1,000 stitches](https://printpressco.com/pages/embroidery-quote), and a ring that is mostly gaps costs far less than a filled one.
 
 ## Quantity: cheaper each, more to lose
 

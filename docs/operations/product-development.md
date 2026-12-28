@@ -29,7 +29,7 @@ From an idea to something on sale, and off sale again.
 
 | | Stage | Next step | In the way |
 | --- | --- | --- | --- |
-| Hoodie | 3 | Olive picks the size, see below | Sewable, but the hoop has to be moved, and stitching it costs more than the price allows |
+| Hoodie | 3 | Olive picks the size, see below | Sewable, but the hoop has to be moved, and $110 is too expensive |
 | Keychain | 3 to 4 | Ask for a proof of our lettering at 14 cm | Nothing. $15 pays |
 | Patch | 3 to 4 | Ask for a proof | Nothing. Letters are 6 mm now, they were 3.5 |
 
@@ -39,13 +39,13 @@ From an idea to something on sale, and off sale again.
 
 **Ask for:** the stitch count, a picture of the stitch plan, the DST file and the working file, and a photo of the sew-out.
 
-**The stitch count** comes from `pnpm sewable`. It is an estimate: the digitizer's number wins. Price follows it, at about $1 per 1,000:
+**The stitch count** comes from `pnpm sewable`. It is an estimate: the digitizer's number wins. Price follows it. This is [US Colorworks at 24 pieces](https://uscolorworks.com/embroidery-pricing); others charge up to $1 per 1,000:
 
 | Hoodie design on an L | Stitches | Cost | Hoop placements, S to XXL |
 | --- | --- | --- | --- |
-| 50 cm, as drawn | 71,000 | $71 | 2 to 4 |
-| 45 cm | 64,000 | $64 | 2 |
-| 32 cm | 48,000 | $48 | 1 |
+| 50 cm, as drawn | 71,000 | $31 | 2 to 4 |
+| 45 cm | 64,000 | $29 | 2 |
+| 32 cm | 48,000 | $22 | 1 |
 
 **Bigger than one hoop** means two or more placements that must line up. It costs more, fails more, and can show a join. Two ways round it: a shop with a larger machine, or a factory that stitches the back before sewing the hoodie together. Ask for a sample before believing any of them.
 
@@ -115,7 +115,7 @@ Up to five in the first year. Each new one costs a sample, a set-up, photos, sto
 
 ## Open questions for Olive
 
-1. **How big on the hoodie?** As drawn it is 50 cm on an L and loses money at $110. At 32 cm every size fits one hoop.
+1. **Which hoodie design?** Olive finds $110 too expensive. At 30 cm every size fits one hoop, and it can be made one at a time.
 2. **Which product first?** Recommended: the keychain. Lowest cost, no sizes, easiest to post, and it teaches you every step.
 
 ## Sources checked

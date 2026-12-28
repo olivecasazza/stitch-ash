@@ -61,17 +61,29 @@ products:
           - { name: Import duty at 52%, cost: 10.56, status: estimate }
           - { name: Freight from China, cost: 6.00, status: estimate }
           - { name: Freight to and from the embroiderer, cost: 3.00, status: estimate }
-          - { name: "Stitching, 71,000 at $1 per 1,000", cost: 71.00, status: estimate } # size L, counted by `pnpm sewable`
+          - { name: "Stitching, 71,000 at the 24-piece rate", cost: 31.46, status: estimate } # https://uscolorworks.com/embroidery-pricing: $5.84 for 10,000, then $0.42 per 1,000. Moving the hoop may cost more
           - { name: Inspecting and packing, cost: 1.70, status: estimate } # 5 minutes at $20 an hour
           - { name: Mailer and card, cost: 1.50, status: estimate }
-      printful:
-        title: Printful, their blank, design up to about 30 cm
-        postage: { cost: 8.79, status: published }
-        supplierCoversFaults: true # https://help.printful.com, reported within 30 days
+      # One at a time, no stock, stitched on the back up to 34 cm wide: https://www.apliiq.com/custom/embroidery
+      # Prices: https://help.apliiq.com/portal/en/kb/articles/understanding-apliiq-dropship-product-pricing
+      apliiq:
+        title: Apliiq on demand, 10 oz Independent IND4000, three rings at 30 cm
+        postage: { cost: 11.80, status: estimate } # their 16 to 31.9 oz band. Over 32 oz it is 15.65: weigh the sample
+        supplierCoversFaults: true # their mistakes, reported within 30 days. Not sizing, and not fine detail that sews badly
         costs:
-          - { name: Bella + Canvas 4719, cost: 37.23, status: published }
-          - { name: Largest embroidery tier, cost: 19.95, status: published }
-          - { name: "Digitizing, $6.50 over 10", cost: 0.65, status: published }
+          - { name: Hoodie IND4000, cost: 29.45, status: published }
+          - { name: "Stitching, 26,000", cost: 14.40, status: estimate } # $10 for 15,000, then $0.40 per 1,000
+          - { name: Fulfilment fee, cost: 1.00, status: published }
+          - { name: "Digitizing, $11 over 10", cost: 1.10, status: published }
+      apliiqmid:
+        title: The same on the 8.5 oz Independent SS4500
+        postage: { cost: 11.80, status: estimate }
+        supplierCoversFaults: true
+        costs:
+          - { name: Hoodie SS4500, cost: 19.40, status: published }
+          - { name: "Stitching, 26,000", cost: 14.40, status: estimate }
+          - { name: Fulfilment fee, cost: 1.00, status: published }
+          - { name: "Digitizing, $11 over 10", cost: 1.10, status: published }
   sku-002:
     current: aef
     routes:
