@@ -22,7 +22,7 @@ None of this is legal or tax advice. The pages link to the official rule so you 
 
 1. **Decide the open questions** at the end of each page. Pricing and the hoodie blank come first, because everything else waits on them.
 2. **Set up the business**: [money-and-tax.md](money-and-tax.md), then the must-do list in [legal.md](legal.md).
-3. **Quotes and samples**: [vendors.md](vendors.md), [product-development.md](product-development.md).
+3. **Quotes and samples**, on hold until Olive says she is ready (2026-12-27): [vendors.md](vendors.md), [product-development.md](product-development.md).
 4. **Hold a real one** and check it: [quality.md](quality.md). Photograph it.
 5. **Set final prices** from real quotes: [pricing.md](pricing.md).
 6. **Policies, email, test order**: [returns-and-support.md](returns-and-support.md), [store.md](store.md).

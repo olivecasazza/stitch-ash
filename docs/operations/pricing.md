@@ -10,26 +10,26 @@ How to set, check and change a price here. The arithmetic is done by `pnpm prici
 - On a small item the supplier's price is only about a third of the real cost. Postage is the biggest part.
 - Nobody changes a live price without Olive saying yes to the number.
 
-## Where prices stand, 2026-12-26
+## Where prices stand, 2026-12-27
 
 ```sh
 pnpm pricing                          # every product at its catalog price
-pnpm pricing sku-002=15 sku-003=12    # try other prices without changing anything
+pnpm pricing sku-002=18 sku-003=14    # try other prices without changing anything
 ```
 
 | Product | Price | Profit per order | On cost | Price for 50% | Price for 100% |
 | --- | --- | --- | --- | --- | --- |
 | Hoodie, chosen blank, US embroiderer | $110 | $1.18 | 1% | $167 | $230 |
 | Hoodie, Printful blank, 30 cm design | $110 | $37.55 | 52% | $109 | $149 |
-| Keychain | $10 | $0.63 | 7% | $15 | $20 |
-| Patch, tracked parcel | $6 | -$1.71 | a loss | $12 | $17 |
-| Patch, plain envelope | $6 | -$0.67 | a loss | $11 | $15 |
+| Keychain | $15 | $5.38 | 56% | $15 | $20 |
+| Patch, tracked parcel | $12 | $3.99 | 50% | $12 | $17 |
+| Patch, plain envelope | $12 | $5.03 | 72% | $11 | $15 |
 
 These use published prices and labelled guesses, not quotes. The command prints which lines are still guesses. Rerun it rather than trusting this table.
 
 What it says:
 
-1. **Keychain and patch prices are too low** for the target. $15 and $12 reach it.
+1. **Keychain and patch reach the target, just.** A bad stretch takes nearly all of the profit on a patch.
 2. **The hoodie works at $110 only if it costs $54 or less**, finished, packed and landed. The chosen blank stitched in the US does not get there. See [what to ask a supplier for](#work-backwards-from-the-price).
 
 ## The five ways to price, and which to use when
@@ -97,7 +97,7 @@ Most pricing mistakes are a missing line, not bad arithmetic. The first version 
 ## Shipping is part of the price
 
 - We charge $8 under $70 and nothing from $70. A small parcel costs about $8.24 to post, so the $8 covers the stamp and nothing else.
-- To the buyer, a $6 patch is a $14 patch. Judge small items by that total.
+- To the buyer, a $12 patch is a $20 patch. Judge small items by that total.
 - An item added to an order that ships anyway is worth much more. The calculator prints both. That is why sets beat single patches.
 - **A patch can go in an envelope.** Flat, untracked, $1.69 of postage. At $11 plus $2 for mail the buyer pays $13 instead of $20, and it still reaches 50%. The rules for the envelope are in [fulfillment.md](fulfillment.md). It needs its own shipping option in Shopify.
 - At $70 the postage becomes ours. An order of $69 earns more than one of $70, so no price or bundle should sit between $70 and about $80.
@@ -210,13 +210,15 @@ Judging whether a price is wrong takes numbers. With under 100 product-page visi
 | Date | Item | From | To | Why | Look again when |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-26 | Hoodie | $185 | $110 | $185 was about 170% on cost and above every similar shop | A real quote for the current design |
-| 2026-12-26 | Keychain | $35 | $10 | New product, first estimate. Left out packing and losses | Now. The calculator says $15 |
-| 2026-12-26 | Patch | $15 | $6 | Same mistake | Now. The calculator says $12 |
+| 2026-12-26 | Keychain | $35 | $10 | New product, first estimate. Left out packing and losses | Replaced the next day |
+| 2026-12-26 | Patch | $15 | $6 | Same mistake | Replaced the next day |
+| 2026-12-27 | Keychain | $10 | $15 | $10 made $0.63 an order. $15 makes 56% on cost | A real quote |
+| 2026-12-27 | Patch | $6 | $12 | $6 lost $1.71 an order. $12 makes 50% on cost | A real quote, or patches going by envelope |
 
 ## Open questions for Olive
 
-1. **Keychain to $15 and patch to $12?** Recommended. If patches go by envelope, $11 plus $2. Making the patch 8.8 cm instead of 9 also drops it to the supplier's next size down and saves about 50¢ each.
-2. **Which hoodie?** The blank you like at $110 needs factory embroidery at about $9. Recommended: ask that factory for one quote before changing anything.
+1. **Send patches by envelope?** Then $11 plus $2 postage reaches 50%. Making the patch 8.8 cm instead of 9 also drops it to the supplier's next size down and saves about 50¢ each.
+2. **Which hoodie?** The blank you like at $110 needs factory embroidery at about $9. Settled by a quote, when Olive is ready to ask for one.
 3. **How big is the back design?** Recommended: 30 cm for the first quote, with a second price for the size you want.
 4. **What is an hour of your time worth?** $20 is assumed.
 

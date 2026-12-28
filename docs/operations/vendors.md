@@ -175,7 +175,7 @@ Leaving a supplier: pay what is owed, collect the stitch files and leftover blan
 
 ## Open questions for Olive
 
-1. **Send the first three quote requests?** Recommended: the factory behind your blank, Print Press Co, and one embroiderer near you.
+1. **When do we start asking for quotes?** Not yet (Olive, 2026-12-27). Nobody writes to a supplier until she says so. Then: the factory behind your blank, Print Press Co, and one embroiderer near you.
 2. **Is a polyester-rich hoodie all right?** Recommended: decide after touching a sample. It pills more and sounds cheaper on the page, and cotton-rich pays less duty.
 3. **Is there a local embroiderer you could visit?** Worth more than any review.
 
