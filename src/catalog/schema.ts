@@ -215,9 +215,7 @@ export const ReturnsPolicySchema = z.object({
   id: z.string(),
   policyName: z.string(),
   /**
-   * Which direction the policy takes. The gate
-   * (scripts/ci/returns-claim-gate.sh) recognises exactly two, and every
-   * product must agree on one.
+   * Which direction the policy takes. Every product must agree on one.
    */
   direction: z.enum(["final_sale", "returnable"]),
   /** The exact customer-facing copy, rendered verbatim on every product. */

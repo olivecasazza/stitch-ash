@@ -35,10 +35,3 @@ hooks/
 # the next build ran, which is worse than not having it at all.
 public/__build.json
 
-# STI-542: build 1 kept aside by the determinism gate so the failing
-# comparison can name the differing file. A build output, never a source.
-.dist-build-1
-.artifact-compare
-
-# Local scratch builds from the STI-589 determinism investigation.
-.det/

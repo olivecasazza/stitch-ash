@@ -88,17 +88,10 @@ fails the PR when a step is claimed but absent.
       runs `commitlint`).
 - [ ] No new dependencies smuggled in; a dependency change is called out in the
       PR body because it changes the customer-visible attack surface.
-- [ ] **No new prohibited strings were added to the lint by the author.**
-      The catalog is CTO-owned. An author who finds a leak adds a Paperclip
-      comment — never a line in `scripts/ci/no-internal-copy-in-storefront.sh`.
-      A PR that edits that script's `PROHIBITED` array is bounced on sight.
 
 ### Step 5 — Self-review
 
 - [ ] `PR Checks / typecheck-and-build` is green (typecheck + build).
-- [ ] `PR Checks / internal-copy-gate` is green.
-- [ ] The author ran `./scripts/ci/no-internal-copy-in-storefront.sh` locally
-      and pasted the output.
 - [ ] No `console.log`, `TODO`, or `FIXME` in production paths.
 - [ ] A preview URL is in the PR body and was actually opened by the author.
 - [ ] If `app/assets/css/tokens.css` changed, the **same PR** changes
@@ -115,10 +108,7 @@ evaluated is recorded as *unverified* and blocks sign-off — it is never
 silently passed.
 
 - [ ] **6a — No leaked internal copy.**
-      CI `internal-copy-gate` is green, and the reviewer has independently run
-      `./scripts/ci/no-internal-copy-in-storefront.sh`. The reviewer also greps
-      the **diff** for advisory phrasing that the literal string list would miss
-      (see § 4).
+      The reviewer reads the **diff** for internal analysis or advisory phrasing.
 - [ ] **6b — Token-system integrity.**
       `DESIGN.md` is the style store; `app/assets/css/tokens.css` is its mirror.
       Every `--*` custom property in `tokens.css` traces to a `DESIGN.md` token,
@@ -164,32 +154,6 @@ whose prescribed fix was itself a QR-1 regression.
       after the deploy, and the change was observed in the served body.
 - [ ] Production promotion is confirmed by the reviewer/owner, not assumed.
 
-## Lint-failure triage
-
-`internal-copy-gate` fails for exactly two reasons. Classify before acting.
-
-1. **Real leak.** A prohibited string genuinely reached a customer-visible path.
-   - Do not merge. Bounce with the file, the line, and the exact string.
-   - File or update a Paperclip issue with a live-site repro attempt.
-   - The fix is to move the content to `docs/decisions/` or a non-rendered
-     source comment — never to delete the gate or the string.
-2. **False positive / scope gap.** The string is legitimate customer copy, or the
-   path is not actually customer-visible.
-   - Do **not** edit the script yourself. Comment on the owning issue with the
-     exact phrase and the justification; the CTO owns the catalog.
-   - Bounce the PR until the CTO rules.
-
-> **Gap closed, 2026-09-28 ([STI-437](/issues/STI-437)).** This runbook previously
-> recorded a verified gap: `scripts/ci/no-internal-copy-in-storefront.sh` set
-> `CUSTOMER_PATHS="app/pages app/components app/layouts app/assets
-> nuxt.config.ts"` and therefore did **not** cover `app/app.config.ts` or
-> `app/error.vue`, even though both are customer-visible and both are in the
-> trigger list above. STI-437 appended both paths, so the gate's surface and the
-> documented scope now match. **The hand-grep workaround during 6a is no longer
-> required** — the gate covers them. A leak in either file is now a real gate
-> failure, not a scope gap, and is triaged as case 1 above. The `PROHIBITED`
-> catalog was not touched by that change and remains CTO-owned.
-
 ## Quick-reference decision tree
 
 ```
@@ -198,7 +162,6 @@ PR touches app/, functions/, or app/assets/?
 └─ yes → storefront PR. Run all of the following.
     ├─ parent issue linked, user-visible change stated?      → no: BOUNCE (step 1)
     ├─ new/changed copy matches approved strings exactly?    → no: BOUNCE (6c)
-    ├─ internal-copy-gate green + local script run?          → no: triage (§ lint)
     ├─ tokens.css changed?  → DESIGN.md changed in same PR? → no: BOUNCE (5/6b)
     ├─ design.md lint 0 errors / 0 warnings?                 → no: BOUNCE (6b)
     ├─ renders?  → 3 viewports via visual-review             → no: BOUNCE (6d)

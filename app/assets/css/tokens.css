@@ -7,9 +7,7 @@
    one typeface (JetBrains Mono) carrying everything, square edges everywhere,
    hairline dividers in place of shadow.
 
-   STI-446: each property below now names its DESIGN.md token in its own comment,
-   and scripts/ci/token-drift-gate.sh fails the build if any property here loses
-   that trace. The chain is strictly top-down: DESIGN.md -> tokens.css -> components.
+   Each property below names its DESIGN.md token in its own comment. The chain is strictly top-down: DESIGN.md -> tokens.css -> components.
    Do not add a value here that DESIGN.md does not declare first. */
 
 :root {
@@ -195,14 +193,11 @@
 
    The value resolves through `--radius-none`, the system's own zero-radius
    token, rather than a prose-specific variable: every rounded.* key in
-   DESIGN.md is "0px", so a second zero would be a second name for one value,
-   and `var(--radius-none)` is already on built-css-radius-gate.sh's allowlist
-   whereas any new variable would have to widen it.
+   DESIGN.md is "0px", so a second zero would be a second name for one value.
 
    Scope limit, stated so nobody reads this as "the literals are gone": this
    changes the RESOLVED radius. The plugin still writes .375rem and .3125rem
-   into the stylesheet, which is why both stay pinned in
-   scripts/ci/border-radius-ratchet.txt. Deleting the bytes means dropping the
+   into the stylesheet. Deleting the bytes means dropping the
    plugin, which is a dependency change and deliberately out of scope. */
 .prose :where(pre):not(:where([class~=not-prose],[class~=not-prose] *)),
 .prose :where(kbd):not(:where([class~=not-prose],[class~=not-prose] *)) {
