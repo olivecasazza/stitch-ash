@@ -8,7 +8,7 @@ export interface Letter extends Take { x: number, lift: number }
 export type Random = ReturnType<typeof random>
 
 // stored as the ribbon's two edges, in hundredths
-const decode = (s: number[]): Stroke => {
+export const decode = (s: number[]): Stroke => {
     const o = new Float32Array(s.length)
     for (let i = 0; i < s.length; i += 4) {
         const [ax, ay, bx, by] = [s[i]!, s[i + 1]!, s[i + 2]!, s[i + 3]!]

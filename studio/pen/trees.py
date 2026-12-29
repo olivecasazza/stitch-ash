@@ -1,0 +1,174 @@
+"""Trace flat artwork into the strokes a needle would sew: satin columns along every trunk, limb and twig.
+
+Usage, from studio/: python3 pen/trees.py BLACK.png GREY.png ../app/stitch/trees.json   (needs numpy, scipy, pillow)
+
+The pictures are black on white at true size, with their dpi set. Strokes are stored as letters.json stores them, a
+ribbon's two edges (ax, ay, bx, by per point), here in hundredths of a millimetre around the middle of the design."""
+import json
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy import ndimage as ndi
+
+PULL = 0.08  # mm added to each side of a column: thread draws in as it is pulled tight, so a line is sewn a little wide
+AROUND = [(-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1)]
+FULL = np.ones((3, 3))
+
+
+def skeleton(a):
+    """Zhang and Suen: peel a shape down to its centre lines."""
+    a = np.pad(a, 1).astype(np.uint8)
+    while True:
+        before = a.sum()
+        for turn in (0, 1):
+            p = [np.roll(a, (-dy, -dx), (0, 1)) for dy, dx in AROUND]
+            count = sum(p)
+            rises = sum((p[i] == 0) & (p[(i + 1) % 8] == 1) for i in range(8))
+            n, e, s, w = p[0], p[2], p[4], p[6]
+            free = (n * e * s == 0) & (e * s * w == 0) if not turn else (n * e * w == 0) & (n * s * w == 0)
+            a[(a == 1) & (count >= 2) & (count <= 6) & (rises == 1) & free] = 0
+        if a.sum() == before:
+            return a[1:-1, 1:-1].astype(bool)
+
+
+def walk(pixels):
+    """Order the pixels of one unbranched line from end to end."""
+    left = set(map(tuple, pixels))
+    near = lambda p: [(p[0] + dy, p[1] + dx) for dy, dx in AROUND if (p[0] + dy, p[1] + dx) in left]
+    at = min(left, key=lambda p: (len(near(p)), p))
+    line = [at]
+    left.discard(at)
+    while (following := near(at)):
+        at = min(following, key=lambda q: abs(q[0] - at[0]) + abs(q[1] - at[1]))
+        line.append(at)
+        left.discard(at)
+    return np.array(line, float)
+
+
+def lines(ink, thick):
+    """Centre lines, each carried straight on through its forks so a limb is one long stroke."""
+    bone = skeleton(ink)
+    crowd = ndi.convolve(bone.astype(int), FULL.astype(int), mode="constant") - 1
+    forks, count = ndi.label(bone & (crowd >= 3), FULL)
+    nodes = np.array(ndi.center_of_mass(forks > 0, forks, range(1, count + 1))).reshape(-1, 2)
+    parts, n = ndi.label(bone & (forks == 0), FULL)
+    touching = ndi.maximum_filter(forks, 3)
+    segments = []
+    for i, box in enumerate(ndi.find_objects(parts), 1):
+        line = walk(np.argwhere(parts[box] == i) + [box[0].start, box[1].start])
+        ends = [int(touching[tuple(line[k].astype(int))]) for k in (0, -1)]
+        if len(line) == 1 and ends[0]:  # one pixel can sit between two forks
+            y, x = line[0].astype(int)
+            met = np.unique(forks[max(0, y - 1):y + 2, max(0, x - 1):x + 2])
+            ends = [int(met[-1]), int(met[1]) if len(met) > 2 else 0]
+        long = np.hypot(*np.diff(line, axis=0).T).sum()
+        free = [e for e in ends if e]
+        # a bump on a trunk's edge grows a whisker no longer than the trunk is thick: not a twig
+        if len(free) == 1 and long < 1.15 * thick[tuple(nodes[free[0] - 1].astype(int))]:
+            continue
+        whole = [nodes[ends[0] - 1][None]] * bool(ends[0]) + [line] + [nodes[ends[1] - 1][None]] * bool(ends[1])
+        segments.append((np.concatenate(whole), ends))
+    joined = {}
+    for f in range(1, count + 1):
+        arms = []
+        for i, (line, ends) in enumerate(segments):
+            for k in (0, 1):
+                if ends[k] == f:
+                    arm = line if k == 0 else line[::-1]
+                    d = arm[min(len(arm) - 1, 14)] - arm[0]
+                    arms.append((i, k, d / (np.hypot(*d) or 1)))
+        pairs = sorted((a[2] @ b[2], a[:2], b[:2]) for x, a in enumerate(arms) for b in arms[x + 1:] if a[0] != b[0])
+        for dot, a, b in pairs:
+            if dot < -0.5 and a not in joined and b not in joined:
+                joined[a], joined[b] = b, a
+    used, out = set(), []
+    starts = [(i, k) for i in range(len(segments)) for k in (0, 1) if (i, k) not in joined]
+    for i, k in starts + [(i, 0) for i in range(len(segments))]:
+        whole = []
+        while i not in used:
+            used.add(i)
+            line = segments[i][0] if k == 0 else segments[i][0][::-1]
+            whole.append(line if not whole else line[1:])
+            onward = joined.get((i, 1 - k))
+            if not onward:
+                break
+            i, k = onward
+        if whole:
+            out.append(np.concatenate(whole))
+    return out
+
+
+def ribbon(line, thick, px):
+    """A centre line as a satin column: smoothed, as wide as the shape is there, run out to its tips."""
+    radius = ndi.map_coordinates(thick, line.T, order=1)
+    if len(line) > 4:
+        ends = line[[0, -1]].copy()
+        line = ndi.gaussian_filter1d(line, 0.1 * px, axis=0, mode="nearest")
+        line[[0, -1]] = ends
+        radius = ndi.gaussian_filter1d(radius, 0.06 * px, mode="nearest")
+    if len(line) < 2:
+        return None
+    for back in (False, True):  # thinning stops short of a tip by the tip's own thickness
+        if back:
+            line, radius = line[::-1], radius[::-1]
+        d = line[0] - line[min(len(line) - 1, 8)]
+        tip = line[0] + d / (np.hypot(*d) or 1) * radius[0] * 0.8
+        line, radius = np.vstack([tip, line]), np.r_[radius[0] * 0.55, radius]
+    run = np.gradient(ndi.gaussian_filter1d(line, 0.12 * px, axis=0, mode="nearest"), axis=0)
+    run /= np.maximum(np.hypot(*run.T), 1e-9)[:, None]
+    side = np.c_[run[:, 1], -run[:, 0]] * (radius + PULL * px)[:, None]
+    return np.c_[(line + side)[:, ::-1], (line - side)[:, ::-1]]
+
+
+def thin(p, tol):
+    """Drop points a straight line already covers."""
+    keep = np.zeros(len(p), bool)
+    keep[[0, -1]] = True
+    todo = [(0, len(p) - 1)]
+    while todo:
+        a, b = todo.pop()
+        if b <= a + 1:
+            continue
+        d, q = p[b] - p[a], p[a + 1:b] - p[a]
+        t = np.clip(q @ d / max(d @ d, 1e-9), 0, 1)
+        off = np.linalg.norm(q - t[:, None] * d, axis=1)
+        i = int(off.argmax())
+        if off[i] > tol:
+            keep[a + 1 + i] = True
+            todo += [(a, a + 1 + i), (a + 1 + i, b)]
+    return p[keep]
+
+
+def main():
+    pictures = [Image.open(f) for f in sys.argv[1:3]]
+    px = pictures[0].info["dpi"][0] / 25.4  # dots per mm
+    inks = [np.asarray(im.convert("L")) < 128 for im in pictures]
+    ys, xs = np.where(inks[0] | inks[1])
+    mid = np.array([xs.min() + xs.max(), ys.min() + ys.max()]) / 2
+    out = {"width": round((np.ptp(xs) + 1) / px, 2), "height": round((np.ptp(ys) + 1) / px, 2)}
+    for name, ink in zip(("black", "grey"), inks):
+        thick = ndi.distance_transform_edt(ink)
+        ribbons = [r for r in (ribbon(line, thick, px) for line in lines(ink, thick)) if r is not None]
+        ribbons = [thin(r, 0.035 * px) for r in ribbons]
+        ribbons.sort(key=lambda r: -np.hypot(*(r[:, :2] - r[:, 2:]).T).max())  # trunks first, twigs over them
+        redrawn = Image.new("1", ink.shape[::-1])
+        draw = ImageDraw.Draw(redrawn)
+        for r in ribbons:
+            for a, b in zip(r, r[1:]):
+                draw.polygon([tuple(a[:2]), tuple(b[:2]), tuple(b[2:]), tuple(a[2:])], fill=1)
+        got = np.asarray(redrawn)
+        slack = round(0.15 * px)
+        stray = got & ~ndi.binary_dilation(ink, iterations=slack)
+        lost = ink & ~ndi.binary_dilation(got, iterations=slack)
+        print(f"{name}: {len(ribbons)} strokes, {sum(map(len, ribbons))} points, "
+              f"overlap {(got & ink).sum() / (got | ink).sum():.1%}, "
+              f"more than 0.15 mm out: {stray.sum() / ink.sum():.2%} added, {lost.sum() / ink.sum():.2%} lost")
+        flip = np.array([1, -1, 1, -1]) * 100 / px
+        out[name] = [np.round((r - np.tile(mid, 2)) * flip).astype(int).ravel().tolist() for r in ribbons]
+    with open(sys.argv[3], "w") as f:
+        json.dump(out, f, separators=(",", ":"))
+
+
+if __name__ == "__main__":
+    main()

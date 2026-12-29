@@ -235,9 +235,10 @@ if (!product.page) {
         change()
     })
 }
-if ('art' in preset) folder('Artwork').add(S, 'art', { 'Nested circle': 'circle', 'One line': 'name', 'Two lines': 'stack' }).name('Design').onChange(() => change(true))
+if ('art' in preset) folder('Artwork').add(S, 'art', { 'Nested circle': 'circle', 'One line': 'name', 'Two lines': 'stack', ...product.making?.drawing && { Drawing: 'drawing' } }).name('Design').onChange(() => change(true))
 const fit = () => {
     dials.forEach((dial, key) => dial.show(S.art === 'circle' || !RING_ONLY.includes(key)))
+    folders.get('Lettering')?.show(S.art !== 'drawing') // a drawing has no letters to space or slant
     rules.hidden = S.art !== 'circle'
 }
 function change(rebuilds?: boolean | 'artwork') {

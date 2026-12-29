@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { random, write, type Letter, type Random, type Stroke } from './letters'
+import { decode, random, write, type Letter, type Random, type Stroke } from './letters'
 import type { Field } from './material'
 import type { Product } from './products'
 import type { Settings } from './settings'
@@ -98,6 +98,22 @@ function lines(rows: string[], S: Settings, field?: Field): THREE.Group {
     return centred(group, box, mid, S.size / (box.max.x - box.min.x), [5])
 }
 
+/** Artwork traced by studio/pen/trees.py: strokes in hundredths of a millimetre, its width and the letters it spells in mm. */
+export interface Drawing { width: number, letter: number, black: number[][], grey: number[][] }
+/** How much more light grey thread gives back than black. */
+const GREY = 3
+
+/** A picture sewn stroke by stroke, grey behind black. `size` is its full width. */
+function drawn({ width, letter, black, grey }: Drawing, S: Settings, field?: Field): THREE.Group {
+    const r = random(S.seed), group = new THREE.Group(), box = new THREE.Box2(), T = S.thread / (S.size * 10 / width)
+    for (const [strokes, dim] of [[grey, GREY], [black, 1]] as const) {
+        const s = sew(loose(strokes.map(decode), false), flat, T, r)
+        box.union(s.box)
+        group.add(...threads(s, T, dim, field))
+    }
+    return centred(group, box, box.getCenter(new THREE.Vector2()), S.size / (box.max.x - box.min.x), [letter])
+}
+
 /** Leave out the sweeps that would run off the product. The letters stay: Studio says when those do not fit. */
 function trim(art: THREE.Group, { room, clear }: Product['making']) {
     const v = new THREE.Vector3(), seen = new Set<THREE.BufferGeometry>()
@@ -117,7 +133,7 @@ function trim(art: THREE.Group, { room, clear }: Product['making']) {
 
 /** The artwork a product carries, placed where its settings say. */
 export function artwork(S: Settings, field?: Field, making?: Product['making']): THREE.Group {
-    const g = S.art === 'circle' ? circle(S, field) : lines(S.art === 'name' ? ['stitch & ash'] : ['stitch', '& ash'], S, field)
+    const g = S.art === 'drawing' && making?.drawing ? drawn(making.drawing, S, field) : S.art === 'circle' ? circle(S, field) : lines(S.art === 'name' ? ['stitch & ash'] : ['stitch', '& ash'], S, field)
     g.name = 'artwork'
     // what Studio needs to frame, move and re-sew it without rebuilding the product; `box` is the solid stitching and
     // `letters` the height of its small letters on each ring, in cm
