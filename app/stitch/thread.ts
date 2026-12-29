@@ -113,10 +113,11 @@ void main() {
     float cols = max(vW.x, 1e-5) / vThread, ph = (vUV.y + u * vUV.z) / vThread;
     // drawn thicker than it is: its frayed ends stay true to size, and it rounds less so the letters keep their light
     float grown = 1. - uThread / vThread, ridge = relief * (1. - .5 * grown);
-    // threads crossed from one pixel to the next. Finer than one to a pixel they melt into a smooth column, and so they do
-    // where a turn fans them wide apart, which would stand out as dark specks
+    // threads crossed from one pixel to the next. Below five pixels each they start to melt into a smooth column, and at two
+    // and a half they are gone: any sharper and their grooves cut the letters up. So they do where a turn fans them wide
+    // apart, which would stand out as dark specks
     float per = max(vPack.y * sqrt(.5 * (dot(dFdx(vP.xy), dFdx(vP.xy)) + dot(dFdy(vP.xy), dFdy(vP.xy)))), length(vec2(dFdx(ph), dFdy(ph))));
-    float fine = (1. - smoothstep(.7, 1.1, per)) * smoothstep(.35, .75, vPack.x);
+    float fine = clamp(2. - per * 5.1, 0., 1.) * smoothstep(.35, .75, vPack.x);
     vec2 dome = p * vW.y * u * relief, bend = slope(vP.xy);
     // the twist of the strand itself, only where there are pixels enough to draw it
     float ply = u * cols * 1.1, plied = twist * relief * (1. - smoothstep(.1, .2, fwidth(ply)));
@@ -125,7 +126,8 @@ void main() {
     // the pixel grid and shows as moire
     float ink = 0., cover = 0., near_ = reaching(vP);
     for (int i = -2; i <= 2; i++) {
-        float x = float(i) / 3., w = 1. - abs(x), q = ph + x * per, f = fract(q) - .5, h = hash(floor(q) + vK.y * 91.7);
+        float x = float(i) / 3., w = 1. - abs(x), q = ph + x * per, f = fract(q) - .5;
+        float h = .25 + .5 * hash(floor(q) + vK.y * 91.7); // threads differ a little: much more and they gather into bands
         // silhouette: the pen stroke, each thread ending a hair short of the edge at its own place
         float edge = max(1. - fray * h * fine * (1. - run) / max(cols / (1. - grown * .85), .8), .4), dash = fract(q / 3.4);
         float a = w * (1. - smoothstep(edge - fu * 1.5, edge, au));
