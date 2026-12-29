@@ -16,7 +16,7 @@ test("the rings she kept pass", () => {
   assert.deepEqual(wrong({ ...hoodie, seed: 84 }), []);
 });
 test("the hoodie she called off centre fails for that alone", () => {
-  assert.match(wrong({ ...hoodie, seed: 193 }).join(), /^4\.5% off centre, at most 3\.0%$/);
+  assert.match(wrong({ ...hoodie, seed: 193 }).join(), /^Reaches 4\.\d% further one way, at most 2\.5%$/);
 });
 test("the patch she called awkwardly spaced fails for being uneven", () => {
   assert.match(wrong(crooked).join(), /uneven around the ring/);

@@ -26,6 +26,7 @@ const FIELD = [36, 50] as const
 const RESIZE = 0.1
 /** Millimetres from one stitch of a column to the next: https://easydigitizer.com/blog/embroidery-density-and-stitch-count */
 const STITCH = 0.4
+const ORIGIN = new THREE.Vector2()
 /** Share of the lettering that may break a limit. A pen stroke always ends in a point or two. */
 const SLACK = 0.02
 
@@ -40,16 +41,31 @@ export interface Report {
     marks: { data: Uint8Array, w: number, h: number, pad: number }
 }
 
+/** The stitching of a design in cm, before it is moved or turned onto the product. */
+export interface Stitching { at: Float32Array, idx: ArrayLike<number>, kin: ArrayLike<number> }
+export function stitching(art: THREE.Group): Stitching[] {
+    const seen = new Set<THREE.BufferGeometry>(), all: Stitching[] = [], v = new THREE.Vector3(), home = new THREE.Matrix4()
+    art.updateMatrixWorld(true)
+    home.copy(art.matrixWorld).invert()
+    art.traverse((o) => {
+        if (!(o instanceof THREE.Mesh) || seen.has(o.geometry)) return
+        seen.add(o.geometry)
+        const p = o.geometry.getAttribute('position'), at = new Float32Array(p.count * 2), m = home.clone().multiply(o.matrixWorld)
+        for (let i = 0; i < p.count; i++) at.set([v.fromBufferAttribute(p, i).applyMatrix4(m).x * art.scale.x, v.y * art.scale.x], i * 2)
+        all.push({ at, idx: o.geometry.index!.array, kin: o.geometry.getAttribute('aK').array })
+    })
+    return all
+}
+
 /** How many strokes cover each dot, `px` cm apart. Sweeps are left out: they are one running line of thread at any size. */
-function print(strokes: THREE.BufferGeometry[], k: number, box: THREE.Box2, px: number, pad: number) {
+function print(strokes: Stitching[], box: THREE.Box2, px: number, pad: number) {
     const w = Math.ceil((box.max.x - box.min.x) / px) + 2 * pad, h = Math.ceil((box.max.y - box.min.y) / px) + 2 * pad, data = new Uint8Array(w * h), by = new Float32Array(w * h).fill(-1)
     let pen = 0
-    for (const g of strokes) {
-        const p = g.getAttribute('position').array, kin = g.getAttribute('aK').array, idx = g.index!.array
+    for (const { at: p, kin, idx } of strokes) {
         for (let i = 0; i < idx.length; i += 3) {
             if (kin[idx[i]! * 2]) continue
             if (i % 6 === 0 && (!i || kin[idx[i]! * 2 + 1] !== kin[idx[i - 6]! * 2 + 1])) pen++
-            const [ax, ay, bx, by_, cx, cy] = [0, 1, 2].flatMap(j => [(p[idx[i + j]! * 3]! * k - box.min.x) / px + pad - 0.5, (p[idx[i + j]! * 3 + 1]! * k - box.min.y) / px + pad - 0.5]) as [number, number, number, number, number, number]
+            const [ax, ay, bx, by_, cx, cy] = [0, 1, 2].flatMap(j => [(p[idx[i + j]! * 2]! - box.min.x) / px + pad - 0.5, (p[idx[i + j]! * 2 + 1]! - box.min.y) / px + pad - 0.5]) as [number, number, number, number, number, number]
             for (let y = Math.max(0, Math.ceil(Math.min(ay, by_, cy))), end = Math.min(h - 1, Math.floor(Math.max(ay, by_, cy))); y <= end; y++) {
                 let lo = Infinity, hi = -Infinity
                 for (const [x0, y0, x1, y1] of [[ax, ay, bx, by_], [bx, by_, cx, cy], [cx, cy, ax, ay]] as const) {
@@ -109,29 +125,25 @@ function narrow(w: number, h: number, shape: (i: number) => boolean, across: num
  */
 export function measure(art: THREE.Group, making: Product['making'], limit = LIMITS[making.cloth]): Report {
     const { cloth, sizes, room, clear } = making, scales = Object.entries(sizes).sort(([, a], [, b]) => a - b), least = scales[0]![1], most = scales.at(-1)![1]
-    const strokes = new Set<THREE.BufferGeometry>(), v = new THREE.Vector3(), whole = new THREE.Box3()
-    let k = 1, edge = Infinity, column = 0, line = 0
-    art.updateMatrixWorld(true)
-    art.traverse((o) => {
-        if (!(o instanceof THREE.Mesh) || strokes.has(o.geometry)) return
-        strokes.add(o.geometry)
-        k = v.setFromMatrixColumn(o.matrixWorld, 0).length()
-        const p = o.geometry.getAttribute('position'), kin = o.geometry.getAttribute('aK'), idx = o.geometry.index!.array
-        for (const i of idx) {
-            whole.expandByPoint(v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld))
+    const strokes = stitching(art), whole = new THREE.Box2(), v = new THREE.Vector2(), turn = art.rotation.z
+    let edge = Infinity, column = 0, line = 0
+    for (const { at, idx, kin } of strokes) {
+        for (let i = 0; i < idx.length; i++) {
+            v.set(at[idx[i]! * 2]!, at[idx[i]! * 2 + 1]!).rotateAround(ORIGIN, turn).add(art.position as unknown as THREE.Vector2)
+            whole.expandByPoint(v)
             edge = Math.min(edge, room(v.x, v.y))
         }
         for (let i = 0; i < idx.length; i += 6) { // from the middle of one pair of edge points to the middle of the next
-            const a = idx[i]!, c = idx[i + 2]!
-            const long = k * Math.hypot(p.getX(c) + p.getX(c + 1) - p.getX(a) - p.getX(a + 1), p.getY(c) + p.getY(c + 1) - p.getY(a) - p.getY(a + 1)) / 2
-            if (kin.getX(a)) line += long
+            const a = idx[i]! * 2, c = idx[i + 2]! * 2
+            const long = Math.hypot(at[c]! + at[c + 2]! - at[a]! - at[a + 2]!, at[c + 1]! + at[c + 3]! - at[a + 1]! - at[a + 3]!) / 2
+            if (kin[a]) line += long
             else column += long
         }
-    })
+    }
     // seven dots to the finest limit, at the smallest size
     const box = art.userData.box as THREE.Box2, px = Math.min(limit.line, limit.gap) / 10 / least / 7, dots = (mm: number) => mm / 10 / least / px
     const pad = Math.ceil(dots(limit.gap)) * 2 // open cloth all round, or the picture's own edge would look like a gap
-    const { data, w, h } = print([...strokes], k, box, px, pad)
+    const { data, w, h } = print(strokes, box, px, pad)
     const thin = narrow(w, h, i => data[i]! > 0, dots(limit.line)), shut = narrow(w, h, i => !data[i], dots(limit.gap))
     let sewn = 0, laid = 0
     const bad = [0, 0, 0, 0]
@@ -142,7 +154,7 @@ export function measure(art: THREE.Group, making: Product['making'], limit = LIM
         bad[mark]!++
         data[i] = mark
     }
-    const letter = Math.min(...art.userData.letters as number[]) * 10, across = whole.getSize(v).toArray().slice(0, 2).sort((a, b) => a - b) as [number, number]
+    const letter = Math.min(...art.userData.letters as number[]) * 10, across = whole.getSize(v).toArray().sort((a, b) => a - b) as [number, number]
     const share = (n: number) => n / sewn, pct = (n: number) => `${(share(n) * 100).toFixed(1)}%`
     const judge = (fine: boolean, say: string, advice: string): Finding => fine ? { verdict: 'ok', say } : { verdict: 'fix', say: `${say}. ${advice}` }
     const hoops = (s: number) => Math.ceil(across[0] * s / FIELD[0]) * Math.ceil(across[1] * s / FIELD[1])

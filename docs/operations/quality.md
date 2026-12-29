@@ -50,9 +50,11 @@ The settings Olive chose are the design. Nothing below is changed to make someth
 | Letter spacing | -0.91 to -0.5, packed tight |
 | Stroke weight | 1.39 to 1.6 |
 | Tall stems | 1.35 to 1.6 |
-| Off centre | At most 3%. The two she sent back were 4.5% and 5.6% |
+| Hole and rim off the middle | At most 0.5% of its width. Every writing is centred on them, not on where the pen started |
+| Longer strokes on one side | At most 2.5%. The two she sent back were 4.5% and 5.6% |
 | Uneven around the ring | At most 8.5%. The one she sent back was 12% |
 
+- **A line of lettering** is centred by its small letters as much as by its tall ones.
 - **Free to change:** size, place, angle, and *Writing*, which draws the same design by hand again.
 - ***Write it again*** in Studio tries new writings and shows only one that keeps every rule, and can be sewn if any can.
 - **If it cannot be sewn,** the answer is a bigger size, another way of making it, or another writing. If none works, say so and ask. Do not loosen the ring.
