@@ -20,7 +20,7 @@ pnpm build    # dist/index.html, one file that opens straight from disk
 
 **Can it be sewn?** measures the design a moment after every change: letters, lines, gaps, layers and room to the seams, on the smallest size. Open it to see the trouble spots on the design. `pnpm sewable` in the repository root says the same. The limits and what to do about them are in [quality.md](../docs/operations/quality.md#can-it-be-sewn).
 
-Sizes are in centimetres and thread in millimetres, and thread is always drawn at its real thickness: about 0.4 mm for 40 weight, 0.35 mm for 60. The hoodie is drawn in size L. The design grows and shrinks with the garment.
+Sizes are in centimetres and thread in millimetres, and a real thread is about 0.4 mm. On a whole hoodie that is too fine to see and the letters turn into smooth shiny shapes, so *Least thickness on screen* (in screen pixels) draws it thicker wherever it would vanish. Keep it: it is what makes the lettering look stitched. The hoodie is drawn in size L. The design grows and shrinks with the garment.
 
 To add a product: write `../app/stitch/products/<name>.ts`, saying in `making` what cloth it is, which sizes it comes in and where it can be stitched, list it in the `index.ts` beside it, and add `presets/<name>.json`. The panel shows whichever settings the preset names (all of them are in `../app/stitch/settings.ts`).
 
