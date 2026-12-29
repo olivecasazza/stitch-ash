@@ -50,11 +50,11 @@ From an idea to something on sale, and off sale again.
 | 37 cm, six rings | 67,000 | $30 | 1, and 2 on XL and XXL |
 | **34 cm wide, six rings, at Apliiq** | 64,000 | $30 | 1 |
 
-**Six rings** (Olive asked for five to seven, 2026-12-29). The fade towards the middle stays, every ring on the hoodie is filled with stitches, and the smallest printed letters on the patch are 2.1 mm, which can still be read. A seventh would be 1.7 mm.
+**Six rings** (Olive asked for five to seven, 2026-12-29). Every ring on the hoodie is filled with stitches, and the smallest printed letters on the patch are 2.1 mm, which can still be read. A seventh would be 1.7 mm.
 
 **Bigger than one hoop** means two or more placements that must line up. It costs more, fails more, and can show a join. Two ways round it: a shop with a larger machine, or a factory that stitches the back before sewing the hoodie together. Ask for a sample before believing any of them.
 
-**Thread colour:** buy a real thread card. Screens lie, and dark greys lie most. Put strands on the actual fleece, by a window and under a lamp. **Olive chose black on black on 2026-12-28**, for all three products. It shows only when light catches it, so ask for a shiny thread (rayon or trilobal polyester), not a matt one, and see it sewn before ordering. The pictures draw thread thicker than life, so it can be seen at all, and how much it shines is a guess until a sample.
+**Thread colour:** buy a real thread card. Screens lie, and dark greys lie most. Put strands on the actual fleece, by a window and under a lamp. **Olive chose one dark grey thread on 2026-12-29**, the same on every ring, for the hoodie and the patch. The keychain is still black on black. Both show mostly when light catches them, so ask for a shiny thread (rayon or trilobal polyester), not a matt one, and see it sewn before ordering. The pictures draw thread thicker than life, so it can be seen at all, and how much it shines is a guess until a sample.
 
 ## Choose a blank
 

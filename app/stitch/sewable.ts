@@ -186,7 +186,7 @@ export function measure(art: THREE.Group, making: Product['making'], limit = LIM
     }
     if (shades) {
         const spools = art.userData.spools as string[], used = new Set(spools).size
-        findings.push(judge(used <= shades.most, `Thread, from the outside in: ${spools.join(', ')}`, `That is ${used}, and the maker takes ${shades.most}`))
+        findings.push(judge(used <= shades.most, used > 1 ? `Thread, from the outside in: ${spools.join(', ')}` : `Thread: ${spools[0]}, every ring`, `That is ${used}, and the maker takes ${shades.most}`))
     }
     // too fine for a needle is not always too fine for a loom
     if (cloth === 'twill' && !printed && limit !== LIMITS.woven && findings.slice(0, 3).some(f => f.verdict === 'fix')

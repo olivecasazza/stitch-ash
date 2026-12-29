@@ -58,10 +58,10 @@ Run [`pnpm sewable`](quality.md#can-it-be-sewn) first. If it says FIX, the desig
 > Hi, I run a small clothing shop and need a quote.
 >
 > - Garment: black pullover hoodie, 400 gsm fleece, 65% polyester 35% cotton. I supply them. / You supply them.
-> - Design: one circle of lettering on the upper back, six rings, each ring a darker grey than the one outside it. File attached at real size.
+> - Design: one circle of lettering on the upper back, six rings, one thread colour. File attached at real size.
 > - Size: 34 cm wide, the same on every size.
 > - Detail: letters [x] mm high, lines no thinner than 1.27 mm, gaps no smaller than 1 mm.
-> - Thread: from the outer ring inwards: [paste the threads from `pnpm sewable`], on the black garment, with a shine so it shows when light hits it. Which brand and number would you use? Rayon or polyester?
+> - Thread: dark grey, on the black garment, with a shine so it shows when light hits it. Which brand and number would you use? Rayon or polyester?
 > - Quantity: 12, 24 and 50.
 >
 > Please tell me:

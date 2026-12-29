@@ -97,7 +97,7 @@ const pieces: Record<'sleeveL' | 'sleeveR' | 'cuffL' | 'cuffR' | 'hem' | 'body' 
 export const hoodie: Product = {
     title: 'Hoodie, back',
     making: {
-        cloth: 'fleece', thread: 'Up to 5 of the greys Apliiq keeps, on a black Independent IND420XD',
+        cloth: 'fleece', thread: 'Dark Grey, on a black Independent IND420XD',
         // the same on every hoodie, and the most Apliiq stitches on this back: https://www.apliiq.com/customize/mens/hoodies/Mainstreet-Hooded-Sweatshirt
         sizes: { 'Every size': 1 }, largest: [34.2, 34.9],
         // measured off their photo of the spools, white being 0.8: https://help.apliiq.com/portal/en/kb/articles/custom-embroidery-thread-colors
