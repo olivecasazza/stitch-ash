@@ -8,7 +8,7 @@ From an idea to something on sale, and off sale again.
 - Each stage has a reason to stop. Stopping at stage 3 costs an evening. Stopping at stage 7 costs a box of hoodies.
 - A picture on screen is not a product. Studio draws thread at its real thickness, but only a sample shows how it shines and pulls.
 - No design goes to a supplier while `pnpm sewable` says FIX.
-- Olive decides at every stage. Nobody else can say a design is right.
+- Olive decides at every stage. Nobody else can say a design is right, or change [what makes the ring ours](quality.md#is-it-still-our-ring).
 - One new product at a time.
 
 ## Stages
@@ -31,7 +31,7 @@ From an idea to something on sale, and off sale again.
 | --- | --- | --- | --- |
 | Hoodie | 3 | Olive picks the size, see below | Sewable, but the hoop has to be moved, and $110 is too expensive |
 | Keychain | 3 to 4 | Ask for a proof of our lettering at 14 cm | Nothing. $15 pays |
-| Patch | 3 to 4 | Ask for a proof | Nothing. Letters are 6 mm now, they were 3.5 |
+| Patch | 3 | Olive picks: woven, or larger | Our ring is too fine to embroider at 9 cm. A woven patch holds it, flat |
 
 ## From drawing to thread
 

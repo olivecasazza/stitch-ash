@@ -5,12 +5,13 @@ import GUI from 'lil-gui'
 import * as THREE from 'three'
 import { artwork } from '../../app/stitch/artwork'
 import { aimAtPage } from '../../app/stitch/circle'
+import { look } from '../../app/stitch/look'
 import { table } from '../../app/stitch/cloth'
 import { relight, swung } from '../../app/stitch/material'
 import { aimAtProduct } from '../../app/stitch/view'
 import { products } from './products'
 import { controls, NEUTRAL, RING_ONLY, type NumberKey, type Settings } from '../../app/stitch/settings'
-import { measure } from '../../app/stitch/sewable'
+import { measure, type Finding } from '../../app/stitch/sewable'
 
 const presets = Object.fromEntries(Object.entries(import.meta.glob<Partial<Settings>>('../presets/*.json', { eager: true, import: 'default' }))
     .map(([path, preset]) => [path.match(/(\w+)\.json$/)![1]!, preset]))
@@ -55,7 +56,7 @@ function resew() {
         ;(o.material as THREE.Material).dispose()
     })
     old.removeFromParent()
-    parent.add(artwork(S, old.userData.field))
+    parent.add(artwork(S, old.userData.field, product.making))
     parent.children.splice(at, 0, parent.children.pop()!)
     number()
     loose = false
@@ -136,9 +137,30 @@ function outline(w: number, h: number) {
 // ---- can it be sewn? the answer in the panel, the trouble spots over the design
 const verdict = document.querySelector<HTMLElement>('.verdict')!, spots = box.querySelector('canvas')!, INK = [0, 0xff4040ff, 0xffff9040, 0xff40d0ff] // as ABGR
 let checking = 0
+const rules = Object.assign(document.createElement('ul'), { className: 'verdict' })
+const list = (ul: Element, findings: Finding[]) => ul.replaceChildren(...findings.map(({ verdict, say }) => Object.assign(document.createElement('li'), { className: verdict, textContent: say })))
+/** Another writing of the same design. Nothing but `seed` changes, and only one that keeps every rule is shown. */
+function rewrite() {
+    const fine = (f: Finding) => f.verdict !== 'fix', { making } = product, now = S.seed, late = performance.now() + 3000
+    let kept = 0
+    for (let i = 0; i < 998 && !kept && performance.now() < late; i++) {
+        const seed = 1 + (now + i) % 999, T = { ...S, seed }, art = artwork(T, undefined, making)
+        if (!look(art, T, !product.page).every(fine)) continue
+        const sewn = making ? measure(art, making).findings : []
+        // letters too small at this size are too small in any writing, so that is not held against it
+        if (sewn.every(fine) || !fine(sewn[0]!)) kept = seed
+    }
+    if (!kept) return again.name('None found: see what is marked FIX')
+    S.seed = kept
+    dials.get('seed')?.updateDisplay()
+    change('artwork')
+}
 function recheck() {
     clearTimeout(checking)
-    const { making } = product
+    const { making } = product, shape = look(stage.getObjectByName('artwork') as THREE.Group, S, !product.page), broken = shape.filter(f => f.verdict === 'fix').length
+    looking.title(shape.length ? `Is it still our ring? ${broken ? `${broken} broken` : 'Yes'}` : 'Writing')
+    again.name('Write it again')
+    list(rules, shape)
     if (!making) return
     spots.hidden = true
     sewing.title('Can it be sewn? …')
@@ -146,7 +168,7 @@ function recheck() {
         const { sizes, findings, marks } = measure(stage.getObjectByName('artwork') as THREE.Group, making)
         const count = (kind: string) => findings.filter(f => f.verdict === kind).length, wrong = count('fix'), open = count('ask')
         sewing.title(`Can it be sewn? ${wrong ? `${wrong} to fix` : open ? `Yes, ${open} to ask` : 'Yes'}`)
-        verdict.querySelector('ul')!.replaceChildren(...findings.map(({ verdict, say }) => Object.assign(document.createElement('li'), { className: verdict, textContent: say })))
+        list(verdict.querySelector('ul')!, findings)
         verdict.querySelector('tbody')!.replaceChildren(...sizes.map(({ name, width, height, letter, stitches }) => {
             const row = document.createElement('tr')
             for (const cell of [name, `${width.toFixed(0)} × ${height.toFixed(0)}`, letter.toFixed(1), stitches.toLocaleString('en')]) row.insertCell().textContent = cell
@@ -192,6 +214,7 @@ const gui = new GUI({ title: 'Studio  (H hides)', width: 310 })
 const others = Object.keys(products).filter(k => k !== id && !products[k]!.page)
 const keep = () => localStorage.setItem(KEY, JSON.stringify({ from: JSON.stringify(preset), now: current() }))
 gui.add({ id }, 'id', Object.fromEntries(Object.entries(products).map(([k, p]) => [p.title, k]))).name('Product').onChange((k: string) => location.hash = k)
+const looking = gui.addFolder('Is it still our ring?'), again = looking.add({ go: rewrite }, 'go').name('Write it again')
 const sewing = gui.addFolder('Can it be sewn?').close()
 const folders = new Map<string, GUI>(), dials = new Map<NumberKey, ReturnType<GUI['add']>>()
 const folder = (name: string) => folders.get(name) ?? folders.set(name, gui.addFolder(name)).get(name)!
@@ -209,7 +232,10 @@ if (!product.page) {
     })
 }
 if ('art' in preset) folder('Artwork').add(S, 'art', { 'Nested circle': 'circle', 'One line': 'name', 'Two lines': 'stack' }).name('Design').onChange(() => change(true))
-const fit = () => dials.forEach((dial, key) => dial.show(S.art === 'circle' || !RING_ONLY.includes(key)))
+const fit = () => {
+    dials.forEach((dial, key) => dial.show(S.art === 'circle' || !RING_ONLY.includes(key)))
+    rules.hidden = S.art !== 'circle'
+}
 function change(rebuilds?: boolean | 'artwork') {
     if (rebuilds === 'artwork') loose = true
     else stale ||= !!rebuilds
@@ -234,7 +260,8 @@ if (!product.page) {
     }, 'go').name('Use this light on every product')
 }
 for (const [name, f] of folders) if (name !== (product.page ? 'Artwork' : 'Light') || phone.matches) f.close()
-folder('Artwork').domElement.after(sewing.domElement)
+folder('Artwork').domElement.after(looking.domElement, sewing.domElement)
+looking.$children.append(rules)
 sewing.$children.append(verdict)
 sewing.show(!!product.making)
 /** The frame is only in the way while the light is being judged. */

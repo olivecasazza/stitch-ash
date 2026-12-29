@@ -7,7 +7,7 @@ import type { Cloth, Product } from './products'
  */
 
 /** What thread can hold, in mm. A planning guide: change these when a supplier gives their own numbers. */
-export const LIMITS: Record<Cloth, { letter: number, line: number, gap: number }> = {
+export const LIMITS: Record<Cloth | 'woven', { letter: number, line: number, gap: number }> = {
     // 60-weight thread. Letters 4 to 5 mm (AMANN, quoted at https://fastembroidery.com/blog/small-embroidery-lettering-problems),
     // lines 1 mm (https://customirononpatches.co.uk/artwork-guidelines), gaps 0.5 to 1 mm
     // (https://www.piworld.com/post/embroidery-digitizing-tips-on-creating-designs-with-letters/all)
@@ -16,6 +16,9 @@ export const LIMITS: Record<Cloth, { letter: number, line: number, gap: number }
     // (https://www.digitizingcraft.com/blogs/digitizing-tips/how-small-can-embroidery-text-be),
     // lines 1.27 mm (https://help.printful.com/hc/en-us/articles/50263985175953-How-should-I-prepare-my-design-for-embroidery)
     fleece: { letter: 7, line: 1.27, gap: 1 },
+    // Made on a loom, flat, 2 to 4 times finer than embroidery, which is where the gap comes from
+    // (https://www.pandapatches.com/patch-manufacturability-specs)
+    woven: { letter: 2, line: 0.5, gap: 0.25 },
 }
 /** What an ordinary machine stitches without moving the hoop, in cm: https://www.tajima.com/product/tmbr2-sc */
 const FIELD = [36, 50] as const
@@ -104,8 +107,8 @@ function narrow(w: number, h: number, shape: (i: number) => boolean, across: num
  * Measure the artwork as the product carries it. It keeps its proportions from size to size, so detail is judged
  * on the smallest, where it is finest.
  */
-export function measure(art: THREE.Group, { cloth, sizes, room, clear }: Product['making']): Report {
-    const limit = LIMITS[cloth], scales = Object.entries(sizes).sort(([, a], [, b]) => a - b), least = scales[0]![1], most = scales.at(-1)![1]
+export function measure(art: THREE.Group, making: Product['making'], limit = LIMITS[making.cloth]): Report {
+    const { cloth, sizes, room, clear } = making, scales = Object.entries(sizes).sort(([, a], [, b]) => a - b), least = scales[0]![1], most = scales.at(-1)![1]
     const strokes = new Set<THREE.BufferGeometry>(), v = new THREE.Vector3(), whole = new THREE.Box3()
     let k = 1, edge = Infinity, column = 0, line = 0
     art.updateMatrixWorld(true)
@@ -114,7 +117,7 @@ export function measure(art: THREE.Group, { cloth, sizes, room, clear }: Product
         strokes.add(o.geometry)
         k = v.setFromMatrixColumn(o.matrixWorld, 0).length()
         const p = o.geometry.getAttribute('position'), kin = o.geometry.getAttribute('aK'), idx = o.geometry.index!.array
-        for (let i = 0; i < p.count; i++) {
+        for (const i of idx) {
             whole.expandByPoint(v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld))
             edge = Math.min(edge, room(v.x, v.y))
         }
@@ -151,12 +154,15 @@ export function measure(art: THREE.Group, { cloth, sizes, room, clear }: Product
     }
     const spare = edge * least - clear, small = scales.length > 1 ? ` on ${scales[0]![0]}` : ''
     const findings = [
-        judge(letter * least >= limit.letter, `Smallest letters ${(letter * least).toFixed(1)} mm high${small}, at least ${limit.letter}`, 'Fewer names or rings, or a bigger design'),
-        judge(share(bad[1]!) <= SLACK, `${pct(bad[1]!)} of the lettering is thinner than ${limit.line} mm${small}`, 'Raise the stroke weight'),
-        judge(share(bad[2]!) <= SLACK, `${pct(bad[2]!)} closes up, in gaps under ${limit.gap} mm${small}`, 'More space between letters or rings, or a lighter stroke'),
-        judge(share(bad[3]!) <= SLACK, `${pct(bad[3]!)} is stitched three layers deep or more`, 'More space between rings'),
+        judge(letter * least >= limit.letter, `Smallest letters ${(letter * least).toFixed(1)} mm high${small}, at least ${limit.letter}`, `Needs a design at least ${((whole.max.x - whole.min.x) * limit.letter / letter).toFixed(0)} cm across`),
+        judge(share(bad[1]!) <= SLACK, `${pct(bad[1]!)} of the lettering is thinner than ${limit.line} mm${small}`, 'Make it bigger, or write it again'),
+        judge(share(bad[2]!) <= SLACK, `${pct(bad[2]!)} closes up, in gaps under ${limit.gap} mm${small}`, 'Make it bigger, or write it again'),
+        judge(share(bad[3]!) <= SLACK, `${pct(bad[3]!)} is stitched three layers deep or more`, 'Write it again'),
         judge(spare >= 0, spare >= 0 ? `Clear of every seam and edge by ${((spare + clear) * 10).toFixed(0)} mm${small}` : `Comes ${(-spare * 10).toFixed(1)} mm too close to a seam or edge${small}`, 'Make it smaller, or move it'),
     ]
+    // too fine for a needle is not always too fine for a loom
+    if (cloth === 'twill' && limit !== LIMITS.woven && findings.slice(0, 3).some(f => f.verdict === 'fix')
+        && measure(art, making, LIMITS.woven).findings.slice(0, 3).every(f => f.verdict === 'ok')) findings.push({ verdict: 'ask', say: 'Woven instead of embroidered would hold this detail. It is flat, without raised thread' })
     if (hoops(most) > 1) findings.push({ verdict: 'ask', say: `Needs the hoop moved: ${scales.map(([name, s]) => `${name} ${hoops(s)}`).join(', ')} placements on a ${FIELD.join(' x ')} cm machine. The joins can show` })
     if (files > 1) findings.push({ verdict: 'ask', say: `${files} stitch files, because one can only be resized by ${RESIZE * 100}% either way` })
     return {

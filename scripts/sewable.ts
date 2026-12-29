@@ -1,9 +1,10 @@
 #!/usr/bin/env tsx
-// Checks that every design can really be stitched, in every size, before anyone is asked to make it.
+// Checks that every design is still ours and can really be stitched, in every size, before anyone is asked to make it.
 // `pnpm sewable` checks the saved presets; `pnpm sewable hoodie size=32` tries a change without saving it.
 import { readFile } from "node:fs/promises";
 import { artwork } from "../app/stitch/artwork.ts";
 import { products, type Model } from "../app/stitch/products/index.ts";
+import { look } from "../app/stitch/look.ts";
 import { measure } from "../app/stitch/sewable.ts";
 import { controls, NEUTRAL } from "../app/stitch/settings.ts";
 
@@ -17,10 +18,11 @@ const tries = Object.fromEntries(changes.map(change => {
 
 for (const id of (only ? [only] : Object.keys(products)) as Model[]) {
   const { title, making } = products[id], preset = JSON.parse(await readFile(`studio/presets/${id}.json`, "utf8"));
-  const { sizes, findings } = measure(artwork({ ...NEUTRAL, ...preset, ...tries }), making);
+  const settings = { ...NEUTRAL, ...preset, ...tries }, art = artwork(settings, undefined, making);
+  const { sizes, findings } = measure(art, making), shape = look(art, settings);
   console.log(`\n${title}, on ${making.cloth}. ${making.thread}`);
-  for (const { verdict, say } of findings) console.log(`  ${verdict === "fix" ? "FIX" : verdict.padEnd(3)}  ${say}`);
+  for (const { verdict, say } of [...shape, ...findings]) console.log(`  ${verdict === "fix" ? "FIX" : verdict.padEnd(3)}  ${say}`);
   for (const s of sizes) console.log(`  ${s.name.padEnd(9)} ${s.width.toFixed(1)} x ${s.height.toFixed(1)} cm, letters ${s.letter.toFixed(1)} mm, about ${s.stitches.toLocaleString("en")} stitches`);
-  if (findings.some(f => f.verdict === "fix")) process.exitCode = 1;
+  if ([...shape, ...findings].some(f => f.verdict === "fix")) process.exitCode = 1;
 }
 if (process.exitCode) console.log("\nNot ready for a supplier. See docs/operations/quality.md.");
