@@ -11,8 +11,8 @@ const round = (d: number) => new THREE.Shape().absarc(0, 0, d / 2, 0, Math.PI * 
 export const patch: Product = {
     title: 'Patch',
     making: {
-        cloth: 'twill', thread: 'Black, 60 weight, trilobal polyester', sizes: { 'One size': 1 },
-        room: (x, y) => W / 2 - BORDER - Math.hypot(x, y), clear: 0.1,
+        cloth: 'twill', thread: 'Dark grey, 60 weight, trilobal polyester', sizes: { 'One size': 1 },
+        room: (x, y) => W / 2 - BORDER - Math.hypot(x, y), clear: 0.1, small: 'print',
     },
     * build(S) {
         const twill = cut({ shape: round(W), weave: 'twill', puff: 0.35, rumple: 0.01 }, S.foldSeed)

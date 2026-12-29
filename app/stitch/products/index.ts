@@ -18,6 +18,10 @@ export interface Product {
         room(x: number, y: number): number
         /** How far from them the stitching has to stay, in cm. */
         clear: number
+        /** The most the maker takes, across and up, in cm. */
+        largest?: [number, number]
+        /** What becomes of a ring whose letters are too small to fill with stitches: printed under the rest, or sewn as a single line. */
+        small: 'print' | 'line'
     }
     /** Build the product flat on the table, in cm, back to front. Piece by piece, so a page can breathe in between. */
     build(S: Settings): Iterable<THREE.Object3D>
