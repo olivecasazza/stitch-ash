@@ -10,7 +10,7 @@ export interface Sewn { geometry: THREE.BufferGeometry, box: THREE.Box2, reach: 
 
 /** Sew strokes into ribbons of geometry. T is the thread's width in the units `place` returns. */
 export function sew(letters: Letter[], place: Place, T: number, r: Random): Sewn {
-    const pos: number[] = [], uv: number[] = [], tan: number[] = [], wid: number[] = [], kin: number[] = [], idx: number[] = []
+    const pos: number[] = [], uv: number[] = [], tan: number[] = [], wid: number[] = [], kin: number[] = [], pack: number[] = [], idx: number[] = []
     const box = new THREE.Box2(), v = new THREE.Vector2()
     let reach = 0
     const stroke = (x: number, lift: number, s: Stroke, hair: 0 | 1) => {
@@ -32,31 +32,48 @@ export function sew(letters: Letter[], place: Place, T: number, r: Random): Sewn
             N[2 * i + 1] = ny
             if (i) along[i] = along[i - 1]! + Math.hypot(M[2 * i]! - M[2 * i - 2]!, M[2 * i + 1]! - M[2 * i - 1]!)
         }
-        const base = pos.length / 3, id = r.u(), off = r.u() * T
-        let tx = 1, ty = 0
+        const base = pos.length / 3, id = r.u(), off = r.u() * T, dir = new Float64Array(2 * n), lean = new Float64Array(n)
+        let tx = 1, ty = 0, rows = 0
         for (let i = 0; i < n; i++) {
             const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), ex = M[2 * b]! - M[2 * a]!, ey = M[2 * b + 1]! - M[2 * a + 1]!, l = Math.hypot(ex, ey)
             if (l > 1e-9) {
                 tx = ex / l
                 ty = ey / l
             }
-            const nx = N[2 * i]!, ny = N[2 * i + 1]!, lean = nx * tx + ny * ty, across = tx * ny - ty * nx
+            dir[2 * i] = tx
+            dir[2 * i + 1] = ty
+            lean[i] = N[2 * i]! * tx + N[2 * i + 1]! * ty
+        }
+        const row = (i: number, k: number) => {
+            const j = Math.min(n - 1, i + 1), mix = (v: Float64Array, a: number, b: number) => v[a]! + (v[b]! - v[a]!) * k
+            const nx = mix(N, 2 * i, 2 * j), ny = mix(N, 2 * i + 1, 2 * j + 1), dx = mix(dir, 2 * i, 2 * j), dy = mix(dir, 2 * i + 1, 2 * j + 1), d = Math.hypot(dx, dy) || 1, across = (dx * ny - dy * nx) / d
             for (const e of [1, -1]) {
-                v.set(M[2 * i]! + e * nx, M[2 * i + 1]! + e * ny)
+                v.set(mix(M, 2 * i, 2 * j) + e * nx, mix(M, 2 * i + 1, 2 * j + 1) + e * ny)
                 if (!hair) { // sizes are measured on the letters; faint sweeps may overhang
                     box.expandByPoint(v)
                     reach = Math.max(reach, v.length())
                 }
                 pos.push(v.x, v.y, 0)
-                uv.push(e, along[i]! + e * lean + off)
-                tan.push(tx, ty)
+                uv.push(e, mix(along, i, j) + off, mix(lean, i, j)) // across, along, and how far along each edge runs ahead
+                tan.push(dx / d, dy / d)
                 wid.push(Math.abs(across), across < 0 ? -1 : 1)
                 kin.push(hair, id)
             }
-            if (i) {
-                const q = base + 2 * i
+            if (rows++) {
+                const q = base + 2 * rows - 2
                 idx.push(q - 2, q - 1, q, q - 1, q + 1, q)
             }
+        }
+        for (let i = 0; i < n; i++) {
+            row(i, 0)
+            // where the pen turns, one flat piece would kink the threads instead of fanning them round: cut it finer
+            const cuts = i < n - 1 ? Math.min(12, Math.ceil(Math.abs(lean[i + 1]! - lean[i]!) * 2 / T)) : 0
+            for (let k = 1; k < cuts; k++) row(i, k / cuts)
+        }
+        // how tightly threads lie at each edge point: 1 side by side, less where a turn fans them out, more where it crowds them
+        for (let i = 0; i < rows; i++) for (const e of [0, 1]) {
+            const a = base + 2 * Math.max(0, i - 1) + e, b = base + 2 * Math.min(rows - 1, i + 1) + e
+            pack.push(Math.min(8, Math.abs(uv[3 * b + 1]! + uv[3 * b]! * uv[3 * b + 2]! - uv[3 * a + 1]! - uv[3 * a]! * uv[3 * a + 2]!) / Math.max(1e-9, Math.hypot(pos[3 * b]! - pos[3 * a]!, pos[3 * b + 1]! - pos[3 * a + 1]!))))
         }
     }
     for (const it of letters) {
@@ -64,7 +81,7 @@ export function sew(letters: Letter[], place: Place, T: number, r: Random): Sewn
         for (const s of it.heavy) stroke(it.x, it.lift, s, 0)
     }
     const geometry = new THREE.BufferGeometry()
-    for (const [name, a, n] of [['position', pos, 3], ['aUV', uv, 2], ['aT', tan, 2], ['aW', wid, 2], ['aK', kin, 2]] as const) geometry.setAttribute(name, new THREE.Float32BufferAttribute(a, n))
+    for (const [name, a, n] of [['position', pos, 3], ['aUV', uv, 3], ['aT', tan, 2], ['aW', wid, 2], ['aK', kin, 2], ['aPack', pack, 1]] as const) geometry.setAttribute(name, new THREE.Float32BufferAttribute(a, n))
     geometry.setIndex(idx)
     return { geometry, box, reach }
 }
@@ -75,10 +92,13 @@ export function threads(sewn: Sewn, T: number, dim = 1, field: Field = NO_FIELD)
 }
 
 const VERT = /* glsl */`
-attribute vec2 aUV, aT, aW, aK;
-uniform float uPass;
-varying vec2 vUV, vT, vW, vK; varying vec3 vP;
+attribute vec3 aUV; attribute vec2 aT, aW, aK; attribute float aPack;
+uniform float uPass, uThread;
+varying vec2 vT, vW, vPack; varying vec3 vP, vUV; varying float vThread; flat varying vec2 vK;
 void main() {
+    float grow = length(modelMatrix[0].xyz);
+    vThread = max(uThread, bold * uPixel / grow);
+    vPack = vec2(aPack, aPack / (vThread * grow)); // as sewn, and in threads per cm
     vec4 p = modelMatrix * vec4(position, 1.); p.xy -= lamp(p.xyz).xy / 1.6 * reach * uPass;
     vP = p.xyz; vUV = aUV; vW = aW; vK = aK; vT = mat2(modelMatrix[0].xy, modelMatrix[1].xy) * aT;
     gl_Position = projectionMatrix * viewMatrix * p;
@@ -86,32 +106,43 @@ void main() {
 
 const FRAG = /* glsl */`
 uniform float uThread, uDim, uPass;
-varying vec2 vUV, vT, vW, vK; varying vec3 vP;
+varying vec2 vT, vW, vPack; varying vec3 vP, vUV; varying float vThread; flat varying vec2 vK;
 void main() {
     float u = vUV.x, au = abs(u), fu = fwidth(u), run = step(.5, vK.x);
     vec2 t = normalize(vT), p = vec2(-t.y, t.x);
-    float cols = max(vW.x, 1e-5) / uThread, ph = vUV.y / uThread;
-    // threads melt into a smooth column before they get finer than two pixels, judged by their true size as
-    // well as their spacing: where the pen turns, a few fan wide apart and would stand out as dark specks
-    float fine = clamp(2. - max(fwidth(ph), fu * cols) * 4., 0., 1.);
-    float f = fract(ph) - .5, h = hash(floor(ph) + vK.y * 91.7);
-    // silhouette: the pen stroke, each thread ending a hair short of the edge at its own place
-    float edge = max(1. - fray * h * fine * (1. - run) / max(cols, .8), .4);
-    float a = 1. - smoothstep(edge - fu * 1.5, edge, au);
-    float dash = fract(ph / 3.4), fd = fwidth(ph) / 3.4;
-    a *= mix(1., smoothstep(0., fd + .04, dash) * (1. - smoothstep(.8 - fd, .84, dash)), run * fine);
-    if (uPass > .5) { gl_FragColor = vec4(0., 0., 0., a * shadow * (1. - .5 * au * au)); return; }
-    // satin: round threads side by side along the stroke, the column rounding over where the needle dives at its edges
-    vec2 tilt = t * f * 2. * relief * fine + p * vW.y * u * (exp(-(1. - au) * cols / 1.3) + .3) * relief
-        + p * sin(6.2832 * (u * cols * 1.1 + h * 9.)) * twist * relief * fine * clamp(1.5 - fwidth(u * cols) * 3., 0., 1.);
-    // running stitch: one round thread lying along the line
-    tilt = mix(tilt, p * vW.y * u * 1.5 * relief + t * (smoothstep(.6, .84, dash) - (1. - smoothstep(0., .2, dash))) * relief * fine, run);
-    vec3 N = normalize(vec3(tilt - slope(vP.xy), 1.)), F = vec3(mix(p, t, run), 0.);
-    F = normalize(F - N * dot(N, F));                                  // the way the fibres run
+    float cols = max(vW.x, 1e-5) / vThread, ph = (vUV.y + u * vUV.z) / vThread;
+    // drawn thicker than it is: its frayed ends stay true to size, and it rounds less so the letters keep their light
+    float grown = 1. - uThread / vThread, ridge = relief * (1. - .5 * grown);
+    // threads crossed from one pixel to the next. Finer than one to a pixel they melt into a smooth column, and so they do
+    // where a turn fans them wide apart, which would stand out as dark specks
+    float per = max(vPack.y * sqrt(.5 * (dot(dFdx(vP.xy), dFdx(vP.xy)) + dot(dFdy(vP.xy), dFdy(vP.xy)))), length(vec2(dFdx(ph), dFdy(ph))));
+    float fine = (1. - smoothstep(.7, 1.1, per)) * smoothstep(.35, .75, vPack.x);
+    vec2 dome = p * vW.y * u * relief, bend = slope(vP.xy);
+    // the twist of the strand itself, only where there are pixels enough to draw it
+    float ply = u * cols * 1.1, plied = twist * relief * (1. - smoothstep(.1, .2, fwidth(ply)));
     vec3 L = normalize(lamp(vP)), V = normalize(cameraPosition - vP), H = normalize(L + V);
-    float near_ = reaching(vP), lit = facing(N, L) * near_, fh = dot(F, H);
-    float shine = pow(max(1. - fh * fh, 0.), gloss) * smoothstep(-.1 - soft, .35, dot(N, L)) * near_;   // thread shines across its fibres
-    float groove = 1. - .55 * fine * (1. - run) * pow(abs(f) * 2., 2.5);
-    float tone = uDim * groove * (1. - .3 * pow(au, 6.)) * (1. + vary * (h - .5) * fine);
-    gl_FragColor = vec4(display(tone * (shade * (amb + key * lit) + sheen * shine)), a);
+    // each pixel is an average over its own width and a little beyond, as through a lens. One sample apiece beats against
+    // the pixel grid and shows as moire
+    float ink = 0., cover = 0., near_ = reaching(vP);
+    for (int i = -2; i <= 2; i++) {
+        float x = float(i) / 3., w = 1. - abs(x), q = ph + x * per, f = fract(q) - .5, h = hash(floor(q) + vK.y * 91.7);
+        // silhouette: the pen stroke, each thread ending a hair short of the edge at its own place
+        float edge = max(1. - fray * h * fine * (1. - run) / max(cols / (1. - grown * .85), .8), .4), dash = fract(q / 3.4);
+        float a = w * (1. - smoothstep(edge - fu * 1.5, edge, au));
+        a *= mix(1., smoothstep(0., .04, dash) * (1. - smoothstep(.8, .84, dash)), run * fine);
+        cover += a;
+        if (uPass > .5) continue;
+        // satin: round threads side by side along the stroke, the column rounding over where the needle dives at its edges
+        vec2 tilt = t * f * 2. * ridge * fine + dome * (exp(-(1. - au) * cols / 1.3) + .3) + p * sin(6.2832 * (ply + h * 9.)) * plied * fine;
+        // running stitch: one round thread lying along the line
+        tilt = mix(tilt, dome * 1.5 + t * (smoothstep(.6, .84, dash) - (1. - smoothstep(0., .2, dash))) * relief * fine, run);
+        vec3 N = normalize(vec3(tilt - bend, 1.)), F = vec3(mix(p, t, run), 0.);
+        F = normalize(F - N * dot(N, F));                                  // the way the fibres run
+        float fh = dot(F, H), groove = 1. - .55 * fine * (1. - run) * pow(abs(f) * 2., 2.5);
+        float shine = pow(max(1. - fh * fh, 0.), gloss) * smoothstep(-.1 - soft, .35, dot(N, L));   // thread shines across its fibres
+        ink += a * groove * (1. + vary * (h - .5) * fine) * (shade * (amb + key * facing(N, L) * near_) + sheen * shine * near_);
+    }
+    float a = cover / 3.;
+    if (uPass > .5) { gl_FragColor = vec4(0., 0., 0., a * shadow * (1. - .5 * au * au)); return; }
+    gl_FragColor = vec4(display(ink / max(cover, 1e-4) * uDim * (1. - .3 * pow(au, 6.))), a);
 }`

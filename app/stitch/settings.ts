@@ -33,6 +33,7 @@ const CONTROLS = [
     ['gloss', 'Thread', 'Sheen tightness', 2, 120, 1],
     ['relief', 'Thread', 'Relief', 0, 3, 0.01],
     ['thread', 'Thread', 'Thickness (mm)', 0.1, 1.5, 0.01, 1],
+    ['bold', 'Thread', 'Least thickness on screen', 0, 10, 0.1],
     ['fray', 'Thread', 'Uneven edges', 0, 1.5, 0.01],
     ['vary', 'Thread', 'Variation', 0, 1.5, 0.01],
     ['twist', 'Thread', 'Twist', 0, 0.6, 0.01],
@@ -91,7 +92,7 @@ export type Settings = Record<NumberKey, number> & {
 export const NEUTRAL: Settings = {
     width: 1, gap: 0, space: 0.7, weight: 1, slant: 0, tall: 1, loose: 0, flourish: 0, seed: 1,
     size: 28, artx: 0, arty: 0, arta: 0, phrases: 4, rings: 1, pitch: 4, shrink: 0.88, hole: 0, turn: 0, shift: 0, shiftDir: 0, shiftStep: 0, bend: 0.55, depth: 0, dim: 1,
-    shade: 0.02, sheen: 0.1, gloss: 24, relief: 1.2, thread: 0.4, fray: 0.4, vary: 0.5, twist: 0.06, shadow: 0.6, reach: 0,
+    shade: 0.02, sheen: 0.1, gloss: 24, relief: 1.2, thread: 0.4, bold: 0, fray: 0.4, vary: 0.5, twist: 0.06, shadow: 0.6, reach: 0,
     cloth: 0.01, fuzz: 0.01, weave: 1, loft: 1, folds: 1, foldSeed: 1, ground: 0, contact: 0.6,
     lx: -0.5, ly: 0.7, lz: 0.8, amb: 0.3, key: 2, soft: 0, near: 0, exposure: 1, swing: 0, lag: 0.3,
     frame: 40, panx: 0, pany: 0, yaw: 0, pitch3d: 0, roll: 0,

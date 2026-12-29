@@ -6,7 +6,7 @@ From an idea to something on sale, and off sale again.
 
 - Making things up is terminal work: Olive and omp, with Studio. Not Paperclip. See [automation.md](automation.md).
 - Each stage has a reason to stop. Stopping at stage 3 costs an evening. Stopping at stage 7 costs a box of hoodies.
-- A picture on screen is not a product. Studio draws thread at its real thickness, but only a sample shows how it shines and pulls.
+- A picture on screen is not a product. Studio draws thread thicker than life, and only a sample shows how it shines and pulls.
 - No design goes to a supplier while `pnpm sewable` says FIX.
 - Olive decides at every stage. Nobody else can say a design is right, or change [what makes the ring ours](quality.md#is-it-still-our-ring).
 - One new product at a time.
@@ -49,7 +49,7 @@ From an idea to something on sale, and off sale again.
 
 **Bigger than one hoop** means two or more placements that must line up. It costs more, fails more, and can show a join. Two ways round it: a shop with a larger machine, or a factory that stitches the back before sewing the hoodie together. Ask for a sample before believing any of them.
 
-**Thread colour:** buy a real thread card. Screens lie, and dark greys lie most. Put strands on the actual fleece, by a window and under a lamp. **Olive chose black on black on 2026-12-28**, for all three products. It shows only when light catches it, so ask for a shiny thread (rayon or trilobal polyester), not a matt one, and see it sewn before ordering. The pictures draw the thread at its real thickness, but how much it shines is a guess until a sample.
+**Thread colour:** buy a real thread card. Screens lie, and dark greys lie most. Put strands on the actual fleece, by a window and under a lamp. **Olive chose black on black on 2026-12-28**, for all three products. It shows only when light catches it, so ask for a shiny thread (rayon or trilobal polyester), not a matt one, and see it sewn before ordering. The pictures draw thread thicker than life, so it can be seen at all, and how much it shines is a guess until a sample.
 
 ## Choose a blank
 

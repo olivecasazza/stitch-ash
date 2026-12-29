@@ -18,11 +18,12 @@ const presets = Object.fromEntries(Object.entries(import.meta.glob<Partial<Setti
 
 const id = location.hash.slice(1) in products ? location.hash.slice(1) : Object.keys(products)[0]!
 const product = products[id]!, preset = presets[id]!, KEY = `studio:${id}`
-/** Unsaved changes to a product. They are dropped once its preset has moved on. */
+/** Unsaved changes to a product: only what was changed by hand, so they outlive a preset that moves on underneath. */
 function edits(product: string): Partial<Settings> {
     try {
         const kept = JSON.parse(localStorage.getItem(`studio:${product}`) ?? '{}')
-        return kept.from === JSON.stringify(presets[product]) ? kept.now : {}
+        const from = JSON.parse(kept.from ?? '{}')
+        return Object.fromEntries(Object.entries(kept.now ?? {}).filter(([key, value]) => value !== from[key]))
     }
     catch { return {} }
 }
@@ -93,7 +94,7 @@ function draw(w = free(), h = innerHeight) {
     else if (loose) resew()
     ground.visible = !product.page
     ground.material.uniforms.uFade!.value = Number(shot.faded)
-    relight(S, light)
+    relight(S, light, product.page ? undefined : shooting ? SITE : Math.min(w, h) * renderer.getPixelRatio())
     place(w, h)
     renderer.render(scene, camera)
     outline(w, h)
@@ -184,13 +185,15 @@ function recheck() {
 }
 
 // ---- pictures
-const shot = { pixels: 2048, faded: true }
+const shot = { pixels: 2048, faded: true }, SITE = 1280 // about how many pixels wide the shop draws a product
+let shooting = false
 /** Render the framed square off to the side and hand back a PNG. */
 function picture(): Promise<Blob> {
     const px = Math.min(shot.pixels, renderer.capabilities.maxTextureSize)
     renderer.setPixelRatio(1)
     renderer.setSize(px, px, false)
     light.set(S.lx, S.ly)
+    shooting = true
     if (product.page) { // just the artwork, whole
         const { wide, cx, cy, mwide, mcx, mcy } = S
         Object.assign(S, { wide: 100, cx: 50, cy: 50, mwide: 100, mcx: 50, mcy: 50 })
@@ -198,6 +201,7 @@ function picture(): Promise<Blob> {
         Object.assign(S, { wide, cx, cy, mwide, mcx, mcy })
     }
     else draw(px, px)
+    shooting = false
     return new Promise((done, fail) => {
         canvas.toBlob(b => b ? done(b) : fail(new Error('The browser could not make the picture')), 'image/png')
         resize()
@@ -283,22 +287,25 @@ if (!product.page) picturing.add(shot, 'faded').name('As on the site').onChange(
 picturing.add({ async go() { download(await picture(), `stitch-ash-${id}-${shot.pixels}.png`) } }, 'go').name('Download PNG')
 
 const text = () => JSON.stringify(current(), null, 2) + '\n'
+/** Opened from another computer the browser keeps the clipboard shut, so hand the text over to be copied by hand. */
+const clip = (settings: string, button: { name(text: string): unknown }) => navigator.clipboard
+    ? navigator.clipboard.writeText(settings).then(() => button.name('Copied'), () => prompt('Copy these settings', settings))
+    : prompt('Copy these settings', settings)
 if (import.meta.env.DEV) {
     const save = gui.add({
         async go() {
             const res = await fetch(`/presets/${id}`, { method: 'PUT', body: text() })
             if (res.ok) localStorage.removeItem(KEY)
-            else save.name(`Not saved: ${res.status}`)
+            save.name(res.ok ? 'Saved' : `Not saved: ${res.status}`)
         },
     }, 'go').name(`Save to presets/${id}.json`)
 }
-const copy = gui.add({ go() { navigator.clipboard.writeText(text()).then(() => copy.name('Copied'), () => prompt('Copy these settings', text())) } }, 'go').name('Copy settings')
+const copy = gui.add({ go() { clip(text(), copy) } }, 'go').name('Copy settings')
 if (!product.page) {
     const all = gui.add({
         go() {
             keep()
-            const json = JSON.stringify(Object.fromEntries([id, ...others].map(k => [k, { ...presets[k], ...edits(k) }])))
-            navigator.clipboard.writeText(json).then(() => all.name('Copied'), () => prompt('Copy these', json))
+            clip(JSON.stringify(Object.fromEntries([id, ...others].map(k => [k, { ...presets[k], ...edits(k) }]))), all)
         },
     }, 'go').name('Copy settings, all products')
 }
