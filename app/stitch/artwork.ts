@@ -7,6 +7,31 @@ import { flat, sew, threads, type Place } from './thread'
 
 const TAU = Math.PI * 2, rad = THREE.MathUtils.degToRad
 
+/** How far the middle of a round edge is from the origin, given how far out it is at even steps all the way round. */
+export const middle = (edge: Float64Array): [number, number] => {
+    const at = (f: (a: number) => number) => edge.reduce((sum, r, i) => sum + r * f((i + 0.5) / edge.length * TAU), 0) * 2 / edge.length
+    return [at(Math.cos), at(Math.sin)]
+}
+
+/** The hole and the outer edge of a ring, as the eye follows them. */
+export function edges(points: Iterable<[x: number, y: number]>, steps = 48) {
+    const hole = new Float64Array(steps).fill(Infinity), rim = new Float64Array(steps)
+    for (const [x, y] of points) {
+        const i = Math.floor((Math.atan2(y, x) / TAU + 1) % 1 * steps), r = Math.hypot(x, y)
+        hole[i] = Math.min(hole[i]!, r)
+        rim[i] = Math.max(rim[i]!, r)
+    }
+    return { hole, rim }
+}
+
+/** Every corner of the solid stitching. */
+function* corners(sewn: { geometry: THREE.BufferGeometry }[]): Generator<[number, number]> {
+    for (const { geometry } of sewn) {
+        const p = geometry.getAttribute('position'), kin = geometry.getAttribute('aK')
+        for (let i = 0; i < p.count; i++) if (!kin.getX(i)) yield [p.getX(i), p.getY(i)]
+    }
+}
+
 /** The name in nested rings. Built at radius 1, scaled so the furthest tip sits at `size` across. */
 function circle(S: Settings, field?: Field): THREE.Group {
     const r = random(S.seed), group = new THREE.Group(), rings: ReturnType<typeof sew>[] = [], heights: number[] = [], start = r.u() * TAU
@@ -38,12 +63,21 @@ function circle(S: Settings, field?: Field): THREE.Group {
         m.position.z = -k * S.depth * reach
         group.add(m)
     }
-    group.scale.setScalar(S.size / 2 / reach)
-    const box = new THREE.Box2(), k = group.scale.x
+    // handwriting wanders, so the ring is centred on its hole and its rim, not on where the pen set out
+    const box = new THREE.Box2(), k = S.size / 2 / reach, { hole, rim } = edges(corners(rings)), [a, b] = [middle(hole), middle(rim)]
+    const mid = new THREE.Vector2(a[0] + b[0], a[1] + b[1]).multiplyScalar(Number.isFinite(a[0]) ? 0.5 : 0)
     for (const ring of rings) box.union(ring.box)
-    group.userData.box = new THREE.Box2(box.min.multiplyScalar(k), box.max.multiplyScalar(k))
-    group.userData.letters = heights.map(l => l * k)
-    return group
+    return centred(group, box, mid, k, heights)
+}
+
+/** Scale a design to size with its visual middle at the origin. */
+function centred(group: THREE.Group, box: THREE.Box2, mid: THREE.Vector2, k: number, heights: number[]): THREE.Group {
+    group.scale.setScalar(k)
+    group.position.set(-mid.x * k, -mid.y * k, 0)
+    const placed = new THREE.Group().add(group)
+    placed.userData.box = new THREE.Box2(box.min.clone().sub(mid).multiplyScalar(k), box.max.clone().sub(mid).multiplyScalar(k))
+    placed.userData.letters = heights.map(h => h * k)
+    return placed
 }
 
 /** The name on one line, or stacked over two. `size` is its full width. */
@@ -58,13 +92,10 @@ function lines(rows: string[], S: Settings, field?: Field): THREE.Group {
         box.union(s.box)
         group.add(...threads(s, T, 1, field))
     }
-    const k = S.size / (box.max.x - box.min.x), mid = box.getCenter(new THREE.Vector2())
-    group.scale.setScalar(k)
-    group.position.set(-mid.x * k, -mid.y * k, 0)
-    const placed = new THREE.Group().add(group)
-    placed.userData.box = new THREE.Box2(box.min.clone().sub(mid).multiplyScalar(k), box.max.clone().sub(mid).multiplyScalar(k))
-    placed.userData.letters = [5 * k]
-    return placed
+    // up and down, the eye goes by the small letters as much as by the few tall stems above them
+    const small = (5 - (written.length - 1) * S.pitch * 2) / 2, mid = box.getCenter(new THREE.Vector2())
+    mid.y = (mid.y + small) / 2
+    return centred(group, box, mid, S.size / (box.max.x - box.min.x), [5])
 }
 
 /** Leave out the sweeps that would run off the product. The letters stay: Studio says when those do not fit. */
