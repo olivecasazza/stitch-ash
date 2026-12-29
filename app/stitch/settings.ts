@@ -11,7 +11,8 @@ const CONTROLS = [
     ['flourish', 'Lettering', 'Hairline sweeps', 0, 1, 0.01, 1],
     ['seed', 'Lettering', 'Writing', 1, 999, 1, 1],
 
-    ['size', 'Artwork', 'Size (cm)', 1, 70, 0.1, 1],
+    ['size', 'Artwork', 'Width (cm)', 1, 70, 0.1, 1],
+    ['high', 'Artwork', 'Height (cm)', 0.5, 70, 0.1, 1],
     ['artx', 'Artwork', 'Across (cm)', -20, 20, 0.1, 1],
     ['arty', 'Artwork', 'Up (cm)', -30, 30, 0.1, 1],
     ['arta', 'Artwork', 'Angle', -180, 180, 1, 1],
@@ -81,6 +82,10 @@ const CONTROLS = [
 export const controls: readonly Control[] = CONTROLS
 /** Sliders that only mean something when the design is a circle. */
 export const RING_ONLY: readonly string[] = ['phrases', 'rings', 'shrink', 'hole', 'turn', 'shift', 'shiftDir', 'shiftStep', 'bend', 'depth', 'dim'] satisfies NumberKey[]
+/** Sliders that only mean something when it is written in lines. */
+export const LINES_ONLY: readonly string[] = ['high'] satisfies NumberKey[]
+/** Sliders a line has no use for: how wide its letters are follows from its width and height. */
+export const NOT_LINES: readonly string[] = [...RING_ONLY, 'width'] satisfies string[]
 export type NumberKey = (typeof CONTROLS)[number][0]
 export type Settings = Record<NumberKey, number> & {
     /** A layout for the pen's letters, or the name of one of the product's own `drawings`. */
@@ -92,7 +97,7 @@ export type Settings = Record<NumberKey, number> & {
 /** What a key means where a preset leaves it out. */
 export const NEUTRAL: Settings = {
     width: 1, gap: 0, space: 0.7, weight: 1, slant: 0, tall: 1, loose: 0, flourish: 0, seed: 1,
-    size: 28, artx: 0, arty: 0, arta: 0, phrases: 4, rings: 1, pitch: 4, shrink: 0.88, hole: 0, turn: 0, shift: 0, shiftDir: 0, shiftStep: 0, bend: 0.55, depth: 0, dim: 1,
+    size: 28, high: 7, artx: 0, arty: 0, arta: 0, phrases: 4, rings: 1, pitch: 4, shrink: 0.88, hole: 0, turn: 0, shift: 0, shiftDir: 0, shiftStep: 0, bend: 0.55, depth: 0, dim: 1,
     shade: 0.02, sheen: 0.1, gloss: 24, relief: 1.2, thread: 0.4, bold: 0, fray: 0.4, vary: 0.5, twist: 0.06, shadow: 0.6, reach: 0,
     cloth: 0.01, fuzz: 0.01, weave: 1, loft: 1, folds: 1, foldSeed: 1, ground: 0, contact: 0.6,
     lx: -0.5, ly: 0.7, lz: 0.8, amb: 0.3, key: 2, soft: 0, near: 0, exposure: 1, swing: 0, lag: 0.3,

@@ -10,7 +10,7 @@ import { table } from '../../app/stitch/cloth'
 import { relight, swung } from '../../app/stitch/material'
 import { aimAtProduct } from '../../app/stitch/view'
 import { products } from './products'
-import { controls, NEUTRAL, RING_ONLY, type NumberKey, type Settings } from '../../app/stitch/settings'
+import { controls, LINES_ONLY, NEUTRAL, NOT_LINES, RING_ONLY, type NumberKey, type Settings } from '../../app/stitch/settings'
 import { measure, type Finding } from '../../app/stitch/sewable'
 
 const presets = Object.fromEntries(Object.entries(import.meta.glob<Partial<Settings>>('../presets/*.json', { eager: true, import: 'default' }))
@@ -238,7 +238,8 @@ if (!product.page) {
 const drawings = product.making?.drawings ?? {}
 if ('art' in preset) folder('Artwork').add(S, 'art', { 'Nested circle': 'circle', 'One line': 'name', 'Two lines': 'stack', ...drawings.trees && { 'Trees, as drawn': 'trees', 'Trees, to be sewn': 'trees, sewn', 'Trees, larger': 'trees, large' } }).name('Design').onChange(() => change(true))
 const fit = () => {
-    dials.forEach((dial, key) => dial.show(S.art === 'circle' || !RING_ONLY.includes(key)))
+    const hidden = S.art === 'circle' ? LINES_ONLY : S.art in drawings ? [...LINES_ONLY, ...RING_ONLY] : NOT_LINES
+    dials.forEach((dial, key) => dial.show(!hidden.includes(key)))
     folders.get('Lettering')?.show(!(S.art in drawings)) // a drawing has no letters to space or slant
     rules.hidden = S.art !== 'circle'
 }
@@ -331,7 +332,9 @@ addEventListener('keydown', e => {
 
 // ---- the design: drag moves it, a corner or the wheel resizes it, arrows nudge it
 const limits = Object.fromEntries(controls.map(([key, , , min, max]) => [key, [min, max]])) as Record<NumberKey, [number, number]>
-function arrange(to: Partial<Record<'size' | 'artx' | 'arty', number>>, done = true) {
+function arrange(to: Partial<Record<'size' | 'high' | 'artx' | 'arty', number>>, done = true) {
+    const { size, high } = stage.getObjectByName('artwork')!.userData
+    if (to.size && (S.art === 'name' || S.art === 'stack')) to.high = high * to.size / size // a corner keeps the shape
     for (const [key, value] of Object.entries(to) as [NumberKey, number][]) {
         S[key] = Math.round(THREE.MathUtils.clamp(value, ...limits[key]) * 10) / 10
         dials.get(key)?.updateDisplay()
