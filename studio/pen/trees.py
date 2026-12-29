@@ -4,7 +4,8 @@ Usage, from studio/ (needs numpy, scipy, pillow):
   python3 pen/trees.py pen/trees/keychain-embroidery-black.png pen/trees/keychain-embroidery-grey.png ../app/stitch/trees.json
   python3 pen/trees.py ... ../app/stitch/trees-sewn.json --sew     the same trees within docs/operations/quality.md: wood as
       satin at least LINE wide, twigs as a running line, joints trimmed, all in one colour
-  python3 pen/trees.py ... ../app/stitch/trees-large.json --sew --solid --across 120     the same at 120 mm, twigs in triple stitch
+  python3 pen/trees.py ... ../app/stitch/trees-large.json --sew --solid --across 125 --letters pen/trees/keychain-letters.png
+      the same at 125 mm, twigs in triple stitch, the wood along the word's edges firmed up
 
 The pictures are black on white at true size, with their dpi set. Strokes are stored as letters.json stores them, a
 ribbon's two edges (ax, ay, bx, by per point), here in hundredths of a millimetre around the middle of the design."""
@@ -19,6 +20,7 @@ PULL = 0.08  # mm added to each side of a column: thread draws in as it is pulle
 LINE, GAP = 1.08, 0.72  # mm: the finest satin and the finest opening twill holds, with a hair to spare
 WOOD = 0.62  # mm: drawn at least this thick it is sewn as satin, below that as a running line
 RUN = 0.35  # mm: a running line, sewn out and back
+EDGE, FIRM = 0.45, 0.25  # with --letters: wood from EDGE mm up is satin along a letter's edge, and this much heavier there
 LIMB, TRIPLE, STUB = 0.55, 0.5, 1.2  # mm, with --solid: satin from LIMB up, twigs in triple stitch, nothing shorter than STUB
 AROUND = [(-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1)]
 FULL = np.ones((3, 3))
@@ -191,20 +193,49 @@ def rounded(piece):
     return piece
 
 
-def sewn(ribbons, size, solid=False):
+def option(name):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else None
+
+
+def firm(mid, width, side, field, scale, off):
+    """Make the wood that borders a letter a little heavier and set it along the letter's edge, and clear twigs out of the letter.
+
+    `field` is how far each dot is outside the letters, in mm. Returns the line moved, its width, and what to keep."""
+    look = lambda f: ndi.map_coordinates(f, (mid * scale + off)[:, ::-1].T, order=1, mode="nearest")
+    out = look(field)
+    by = np.exp(-(np.maximum(np.abs(out - 0.3) - 0.5, 0) / 0.35) ** 2)  # 1 along an edge, 0 a millimetre away
+    slope = np.gradient(field, 1 / scale)
+    away = np.c_[look(slope[1]), look(slope[0])]
+    wide = np.where(width * (1 + FIRM * by) >= EDGE, np.maximum(width * (1 + FIRM * by), LINE * (1 + 0.12 * by)), width)
+    wide = width + (wide - width) * by
+    shift = np.clip(wide / 2 - out, 0, 0.45) * by
+    if len(mid) > 8:
+        shift = ndi.gaussian_filter1d(shift, 4)
+    return mid + away * shift[:, None], wide, (out > -0.7) | (width >= LINE)
+
+
+def sewn(ribbons, size, solid=False, field=None):
     """Sort strokes, in mm around the middle, into satin and running lines that keep to the limits.
     `solid` is for a larger piece: twigs in triple stitch, which lies as one unbroken line, no stubs, round ends."""
     scale, pad = 12, 24
     shape = (round(size[1] * scale) + 2 * pad, round(size[0] * scale) + 2 * pad)
     off = np.array([size[0] * scale / 2 + pad, size[1] * scale / 2 + pad])
     satin, running, wood, fine = [], [], [], TRIPLE if solid else RUN
+    pieces = []
     for r in ribbons:
         mid, half = (r[:, :2] + r[:, 2:]) / 2, (r[:, :2] - r[:, 2:]) / 2
         width = 2 * np.hypot(*half.T)
+        half = half / np.maximum(width[:, None] / 2, 1e-9)
+        keep = np.ones(len(mid), bool)
+        if field is not None:
+            mid, width, keep = firm(mid, width, half, field, scale, off)
+        cuts = np.flatnonzero(np.diff(np.r_[False, keep, False].astype(int)))
+        pieces += [(mid[a:b], half[a:b], width[a:b]) for a, b in zip(cuts[::2], cuts[1::2]) if b - a > 1]
+    for mid, half, width in pieces:
         step = np.r_[np.hypot(*np.diff(mid, axis=0).T), 0]
         for a, b, thick in stretches(width >= (LIMB if solid else WOOD), step, 1.3):
             a = max(0, a - 1)
-            side = half[a:b] / np.maximum(width[a:b, None] / 2, 1e-9)
+            side = half[a:b]
             if thick:
                 wood.append((mid[a:b], side, np.maximum(width[a:b], LINE) / 2))
             elif step[a:b].sum() > (STUB if solid else 0.5):
@@ -237,7 +268,7 @@ def sewn(ribbons, size, solid=False):
 
 def main():
     sew = "--sew" in sys.argv
-    across = float(sys.argv[sys.argv.index("--across") + 1]) if "--across" in sys.argv else 0
+    across, letters = float(option("--across") or 0), option("--letters")
     pictures = [Image.open(f) for f in sys.argv[1:3]]
     px = pictures[0].info["dpi"][0] / 25.4  # dots per mm
     inks = [np.asarray(im.convert("L")) < 128 for im in pictures]
@@ -267,12 +298,21 @@ def main():
               f"more than 0.15 mm out: {stray.sum() / ink.sum():.2%} added, {lost.sum() / ink.sum():.2%} lost")
         out[name] = [pack((r - np.tile(mid, 2)) / px) for r in ribbons]
     if sew:
+        grow = 1
         if across:
             grow = across / size[0]
             everything, size = [r * grow for r in everything], (across, size[1] * grow)
             out |= {"width": round(size[0], 2), "height": round(size[1], 2)}
-        solid = "--solid" in sys.argv
-        satin, running = sewn(everything, size, solid)
+        solid, field = "--solid" in sys.argv, None
+        if letters:
+            text = np.asarray(Image.open(letters).convert("L")) < 128
+            away = (ndi.distance_transform_edt(~text) - ndi.distance_transform_edt(text)) / px * grow
+            scale, pad = 12, 24
+            ys, xs = np.indices((round(size[1] * scale) + 2 * pad, round(size[0] * scale) + 2 * pad))
+            at = lambda v, n: (v - n * scale / 2 - pad) / scale / grow * px
+            field = ndi.map_coordinates(away, [at(ys, size[1]) + mid[1], at(xs, size[0]) + mid[0]], order=1, mode="nearest")
+            field = ndi.gaussian_filter(field, 0.15 * scale)
+        satin, running = sewn(everything, size, solid, field)
         out |= {"black": [pack(thin(r, 0.03)) for r in satin], "grey": [], "triple" if solid else "running": [pack(thin(r, 0.03)) for r in running]}
     with open(sys.argv[3], "w") as f:
         json.dump(out, f, separators=(",", ":"))
