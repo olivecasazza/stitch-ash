@@ -3,7 +3,7 @@ import { decode, random, write, type Letter, type Random, type Stroke } from './
 import type { Field } from './material'
 import type { Product } from './products'
 import type { Settings } from './settings'
-import { flat, sew, threads, type Place } from './thread'
+import { flat, RUNNING, sew, threads, TRIPLE, type Place } from './thread'
 
 const TAU = Math.PI * 2, rad = THREE.MathUtils.degToRad
 
@@ -99,15 +99,18 @@ function lines(rows: string[], S: Settings, field?: Field): THREE.Group {
 }
 
 /** Artwork traced by studio/pen/trees.py: strokes in hundredths of a millimetre around its middle; its size and the letters it spells in mm. */
-export interface Drawing { width: number, height: number, letter: number, black: number[][], grey: number[][], running: number[][] }
+export interface Drawing { width: number, height: number, letter: number, black: number[][], grey: number[][], running?: number[][], triple?: number[][] }
 /** How much more light grey thread gives back than black. */
 const GREY = 3
 
 /** A picture sewn stroke by stroke, grey behind black. `size` is its full width. */
-function drawn({ width, height, letter, black, grey, running }: Drawing, S: Settings, field?: Field): THREE.Group {
+function drawn({ width, height, letter, black, grey, running = [], triple = [] }: Drawing, S: Settings, field?: Field): THREE.Group {
     const r = random(S.seed), group = new THREE.Group(), T = S.thread / (S.size * 10 / width), far = new THREE.Vector2(width / 2, height / 2)
-    const layers = [[loose(grey.map(decode), false), GREY], [loose(running.map(decode), true), 1], [loose(black.map(decode), false), 1]] as const
-    for (const [strokes, dim] of layers) if (strokes.some(s => s.heavy.length + s.hair.length)) group.add(...threads(sew(strokes, flat, T, r), T, dim, field))
+    const layers = [
+        [loose(grey.map(decode), false), GREY, RUNNING], [loose(running.map(decode), true), 1, RUNNING],
+        [loose(triple.map(decode), true), 1, TRIPLE], [loose(black.map(decode), false), 1, RUNNING],
+    ] as const
+    for (const [strokes, dim, line] of layers) if (strokes.some(s => s.heavy.length + s.hair.length)) group.add(...threads(sew(strokes, flat, T, r, line), T, dim, field))
     return centred(group, new THREE.Box2(far.clone().negate(), far), new THREE.Vector2(), S.size / width, [letter])
 }
 

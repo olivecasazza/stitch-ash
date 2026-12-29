@@ -236,7 +236,7 @@ if (!product.page) {
     })
 }
 const drawings = product.making?.drawings ?? {}
-if ('art' in preset) folder('Artwork').add(S, 'art', { 'Nested circle': 'circle', 'One line': 'name', 'Two lines': 'stack', ...drawings.trees && { 'Trees, as drawn': 'trees', 'Trees, to be sewn': 'trees, sewn' } }).name('Design').onChange(() => change(true))
+if ('art' in preset) folder('Artwork').add(S, 'art', { 'Nested circle': 'circle', 'One line': 'name', 'Two lines': 'stack', ...drawings.trees && { 'Trees, as drawn': 'trees', 'Trees, to be sewn': 'trees, sewn', 'Trees, larger': 'trees, large' } }).name('Design').onChange(() => change(true))
 const fit = () => {
     dials.forEach((dial, key) => dial.show(S.art === 'circle' || !RING_ONLY.includes(key)))
     folders.get('Lettering')?.show(!(S.art in drawings)) // a drawing has no letters to space or slant

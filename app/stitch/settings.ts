@@ -84,7 +84,7 @@ export const RING_ONLY: readonly string[] = ['phrases', 'rings', 'shrink', 'hole
 export type NumberKey = (typeof CONTROLS)[number][0]
 export type Settings = Record<NumberKey, number> & {
     /** A layout for the pen's letters, or the name of one of the product's own `drawings`. */
-    art: 'circle' | 'name' | 'stack' | 'trees' | 'trees, sewn'
+    art: 'circle' | 'name' | 'stack' | 'trees' | 'trees, sewn' | 'trees, large'
     follow: boolean
     text: boolean
 }

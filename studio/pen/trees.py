@@ -4,6 +4,7 @@ Usage, from studio/ (needs numpy, scipy, pillow):
   python3 pen/trees.py pen/trees/keychain-embroidery-black.png pen/trees/keychain-embroidery-grey.png ../app/stitch/trees.json
   python3 pen/trees.py ... ../app/stitch/trees-sewn.json --sew     the same trees within docs/operations/quality.md: wood as
       satin at least LINE wide, twigs as a running line, joints trimmed, all in one colour
+  python3 pen/trees.py ... ../app/stitch/trees-large.json --sew --solid --across 120     the same at 120 mm, twigs in triple stitch
 
 The pictures are black on white at true size, with their dpi set. Strokes are stored as letters.json stores them, a
 ribbon's two edges (ax, ay, bx, by per point), here in hundredths of a millimetre around the middle of the design."""
@@ -18,6 +19,7 @@ PULL = 0.08  # mm added to each side of a column: thread draws in as it is pulle
 LINE, GAP = 1.08, 0.72  # mm: the finest satin and the finest opening twill holds, with a hair to spare
 WOOD = 0.62  # mm: drawn at least this thick it is sewn as satin, below that as a running line
 RUN = 0.35  # mm: a running line, sewn out and back
+LIMB, TRIPLE, STUB = 0.55, 0.5, 1.2  # mm, with --solid: satin from LIMB up, twigs in triple stitch, nothing shorter than STUB
 AROUND = [(-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1)]
 FULL = np.ones((3, 3))
 
@@ -175,23 +177,38 @@ def shut(ink, scale):
     return ~ink & (ndi.distance_transform_edt(room < r) ** 2 > 2 * r * r)
 
 
-def sewn(ribbons, size):
-    """Sort strokes, in mm around the middle, into satin and running lines that keep to the limits."""
+def rounded(piece):
+    """A column drawn in to a round end, where it would stop square."""
+    for _ in range(2):
+        piece = piece[::-1]
+        mid, half = (piece[:, :2] + piece[:, 2:]) / 2, (piece[:, :2] - piece[:, 2:]) / 2
+        along = np.r_[0, np.cumsum(np.hypot(*np.diff(mid, axis=0).T))]
+        r = min(np.hypot(*half[0]), along[-1] / 2)
+        at = np.r_[r * np.array([0, 0.08, 0.25, 0.5, 0.8]), along[along > r]]
+        mid, half = (np.c_[np.interp(at, along, v[:, 0]), np.interp(at, along, v[:, 1])] for v in (mid, half))
+        half *= np.sqrt(1 - (1 - np.minimum(at / r, 1) * 0.92 - 0.08) ** 2)[:, None]
+        piece = np.c_[mid + half, mid - half]
+    return piece
+
+
+def sewn(ribbons, size, solid=False):
+    """Sort strokes, in mm around the middle, into satin and running lines that keep to the limits.
+    `solid` is for a larger piece: twigs in triple stitch, which lies as one unbroken line, no stubs, round ends."""
     scale, pad = 12, 24
     shape = (round(size[1] * scale) + 2 * pad, round(size[0] * scale) + 2 * pad)
     off = np.array([size[0] * scale / 2 + pad, size[1] * scale / 2 + pad])
-    satin, running, wood = [], [], []
+    satin, running, wood, fine = [], [], [], TRIPLE if solid else RUN
     for r in ribbons:
         mid, half = (r[:, :2] + r[:, 2:]) / 2, (r[:, :2] - r[:, 2:]) / 2
         width = 2 * np.hypot(*half.T)
         step = np.r_[np.hypot(*np.diff(mid, axis=0).T), 0]
-        for a, b, thick in stretches(width >= WOOD, step, 1.3):
+        for a, b, thick in stretches(width >= (LIMB if solid else WOOD), step, 1.3):
             a = max(0, a - 1)
             side = half[a:b] / np.maximum(width[a:b, None] / 2, 1e-9)
             if thick:
                 wood.append((mid[a:b], side, np.maximum(width[a:b], LINE) / 2))
-            elif step[a:b].sum() > 0.5:
-                running.append(np.c_[mid[a:b] + side * RUN / 2, mid[a:b] - side * RUN / 2])
+            elif step[a:b].sum() > (STUB if solid else 0.5):
+                running.append(np.c_[mid[a:b] + side * fine / 2, mid[a:b] - side * fine / 2])
     union = np.zeros(shape, bool)
     wood.sort(key=lambda w: -(np.hypot(*np.diff(w[0], axis=0).T) * w[2][1:]).sum())
     for mid, side, half in wood:
@@ -206,11 +223,13 @@ def sewn(ribbons, size):
             piece = np.c_[mid[a:b] + side[a:b] * half[a:b, None], mid[a:b] - side[a:b] * half[a:b, None]]
             new = quads(piece, shape, scale, off)
             more = shut(union | new, scale).sum() - shut(union, scale).sum()
+            if solid and step[a:b].sum() < STUB:
+                continue
             if more > 0.16 * (new & ~union).sum():
-                running.append(np.c_[mid[a:b] + side[a:b] * RUN / 2, mid[a:b] - side[a:b] * RUN / 2])
+                running.append(np.c_[mid[a:b] + side[a:b] * fine / 2, mid[a:b] - side[a:b] * fine / 2])
                 continue
             union |= new
-            satin.append(piece)
+            satin.append(rounded(piece) if solid else piece)
     print(f"{len(satin)} satin columns, {len(running)} running lines, "
           f"{shut(union, scale).sum() / union.sum():.1%} of the satin's area closes up")
     return satin, running
@@ -218,6 +237,7 @@ def sewn(ribbons, size):
 
 def main():
     sew = "--sew" in sys.argv
+    across = float(sys.argv[sys.argv.index("--across") + 1]) if "--across" in sys.argv else 0
     pictures = [Image.open(f) for f in sys.argv[1:3]]
     px = pictures[0].info["dpi"][0] / 25.4  # dots per mm
     inks = [np.asarray(im.convert("L")) < 128 for im in pictures]
@@ -247,8 +267,13 @@ def main():
               f"more than 0.15 mm out: {stray.sum() / ink.sum():.2%} added, {lost.sum() / ink.sum():.2%} lost")
         out[name] = [pack((r - np.tile(mid, 2)) / px) for r in ribbons]
     if sew:
-        satin, running = sewn(everything, size)
-        out |= {"black": [pack(thin(r, 0.03)) for r in satin], "grey": [], "running": [pack(thin(r, 0.03)) for r in running]}
+        if across:
+            grow = across / size[0]
+            everything, size = [r * grow for r in everything], (across, size[1] * grow)
+            out |= {"width": round(size[0], 2), "height": round(size[1], 2)}
+        solid = "--solid" in sys.argv
+        satin, running = sewn(everything, size, solid)
+        out |= {"black": [pack(thin(r, 0.03)) for r in satin], "grey": [], "triple" if solid else "running": [pack(thin(r, 0.03)) for r in running]}
     with open(sys.argv[3], "w") as f:
         json.dump(out, f, separators=(",", ":"))
 
