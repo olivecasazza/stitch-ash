@@ -19,7 +19,7 @@ export const keychain: Product = {
     title: 'Keychain',
     making: {
         cloth: 'twill', thread: 'Black, 60 weight, trilobal polyester', sizes: { 'One size': 1 },
-        room: (x, y) => Math.min(x + LONG / 2 - BORDER, EYE - 0.46 - x, WIDE / 2 - BORDER - Math.abs(y)), clear: 0.1,
+        room: (x, y) => Math.min(x + LONG / 2 - BORDER, EYE - 0.46 - x, WIDE / 2 - BORDER - Math.abs(y)), clear: 0.1, small: 'print',
     },
     * build(S) {
         const metal = (shape: THREE.Shape, puff: number, tone = 1): Piece => ({ shape, weave: 'metal', puff, tone })

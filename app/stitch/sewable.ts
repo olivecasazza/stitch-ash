@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { SMALLEST, type Made } from './artwork'
 import type { Cloth, Product } from './products'
 
 /**
@@ -11,11 +12,11 @@ export const LIMITS: Record<Cloth | 'woven', { letter: number, line: number, gap
     // 60-weight thread. Letters 4 to 5 mm (AMANN, quoted at https://fastembroidery.com/blog/small-embroidery-lettering-problems),
     // lines 1 mm (https://customirononpatches.co.uk/artwork-guidelines), gaps 0.5 to 1 mm
     // (https://www.piworld.com/post/embroidery-digitizing-tips-on-creating-designs-with-letters/all)
-    twill: { letter: 4, line: 1, gap: 0.7 },
+    twill: { letter: SMALLEST.twill, line: 1, gap: 0.7 },
     // 40-weight thread. Fleece swallows small stitches, so letters 2 to 3 mm taller
     // (https://www.digitizingcraft.com/blogs/digitizing-tips/how-small-can-embroidery-text-be),
     // lines 1.27 mm (https://help.printful.com/hc/en-us/articles/50263985175953-How-should-I-prepare-my-design-for-embroidery)
-    fleece: { letter: 7, line: 1.27, gap: 1 },
+    fleece: { letter: SMALLEST.fleece, line: 1.27, gap: 1 },
     // Made on a loom, flat, 2 to 4 times finer than embroidery, which is where the gap comes from
     // (https://www.pandapatches.com/patch-manufacturability-specs)
     woven: { letter: 2, line: 0.5, gap: 0.25 },
@@ -42,7 +43,7 @@ export interface Report {
 }
 
 /** The stitching of a design in cm, before it is moved or turned onto the product. */
-export interface Stitching { at: Float32Array, idx: ArrayLike<number>, kin: ArrayLike<number> }
+export interface Stitching { at: Float32Array, idx: ArrayLike<number>, kin: ArrayLike<number>, print: boolean }
 export function stitching(art: THREE.Group): Stitching[] {
     const seen = new Set<THREE.BufferGeometry>(), all: Stitching[] = [], v = new THREE.Vector3(), home = new THREE.Matrix4()
     art.updateMatrixWorld(true)
@@ -52,7 +53,7 @@ export function stitching(art: THREE.Group): Stitching[] {
         seen.add(o.geometry)
         const p = o.geometry.getAttribute('position'), at = new Float32Array(p.count * 2), m = home.clone().multiply(o.matrixWorld)
         for (let i = 0; i < p.count; i++) at.set([v.fromBufferAttribute(p, i).applyMatrix4(m).x * art.scale.x, v.y * art.scale.x], i * 2)
-        all.push({ at, idx: o.geometry.index!.array, kin: o.geometry.getAttribute('aK').array })
+        all.push({ at, idx: o.geometry.index!.array, kin: o.geometry.getAttribute('aK').array, print: !!o.geometry.userData.print })
     })
     return all
 }
@@ -124,8 +125,8 @@ function narrow(w: number, h: number, shape: (i: number) => boolean, across: num
  * on the smallest, where it is finest.
  */
 export function measure(art: THREE.Group, making: Product['making'], limit = LIMITS[making.cloth]): Report {
-    const { cloth, sizes, room, clear } = making, scales = Object.entries(sizes).sort(([, a], [, b]) => a - b), least = scales[0]![1], most = scales.at(-1)![1]
-    const strokes = stitching(art), whole = new THREE.Box2(), v = new THREE.Vector2(), turn = art.rotation.z
+    const { cloth, sizes, room, clear, largest } = making, scales = Object.entries(sizes).sort(([, a], [, b]) => a - b), least = scales[0]![1], most = scales.at(-1)![1]
+    const strokes = stitching(art).filter(s => !s.print), whole = new THREE.Box2(), v = new THREE.Vector2(), turn = art.rotation.z
     let edge = Infinity, column = 0, line = 0
     for (const { at, idx, kin } of strokes) {
         for (let i = 0; i < idx.length; i++) {
@@ -154,7 +155,8 @@ export function measure(art: THREE.Group, making: Product['making'], limit = LIM
         bad[mark]!++
         data[i] = mark
     }
-    const letter = Math.min(...art.userData.letters as number[]) * 10, across = whole.getSize(v).toArray().sort((a, b) => a - b) as [number, number]
+    const heights = art.userData.letters as number[], made = art.userData.made as Made[] | undefined ?? heights.map((): Made => 'satin')
+    const letter = Math.min(...heights.filter((_, i) => made[i] === 'satin')) * 10, across = whole.getSize(v).toArray().sort((a, b) => a - b) as [number, number]
     const share = (n: number) => n / sewn, pct = (n: number) => `${(share(n) * 100).toFixed(1)}%`
     const judge = (fine: boolean, say: string, advice: string): Finding => fine ? { verdict: 'ok', say } : { verdict: 'fix', say: `${say}. ${advice}` }
     const hoops = (s: number) => Math.ceil(across[0] * s / FIELD[0]) * Math.ceil(across[1] * s / FIELD[1])
@@ -164,17 +166,33 @@ export function measure(art: THREE.Group, making: Product['making'], limit = LIM
         files++
         first = s
     }
+    // the whole design is printed first, so where thread stops short the print carries the shape
+    const printed = made.includes('print'), layers = share(bad[3]!)
+    const detail = (fine: boolean, say: string): Finding => fine || !printed ? judge(fine, say, 'Make it bigger, or write it again') : { verdict: 'ask', say: `${say}. The print underneath shows it: have the strokes sewn a little narrow` }
+    const layered: Finding = layers <= SLACK
+        ? { verdict: 'ok', say: `${pct(bad[3]!)} is three layers deep or more` }
+        : { verdict: 'ask', say: `${pct(bad[3]!)} is three layers deep or more. The stitch file has to leave out what is hidden underneath` }
     const spare = edge * least - clear, small = scales.length > 1 ? ` on ${scales[0]![0]}` : ''
     const findings = [
         judge(letter * least >= limit.letter, `Smallest letters ${(letter * least).toFixed(1)} mm high${small}, at least ${limit.letter}`, `Needs a design at least ${((whole.max.x - whole.min.x) * limit.letter / letter).toFixed(0)} cm across`),
-        judge(share(bad[1]!) <= SLACK, `${pct(bad[1]!)} of the lettering is thinner than ${limit.line} mm${small}`, 'Make it bigger, or write it again'),
-        judge(share(bad[2]!) <= SLACK, `${pct(bad[2]!)} closes up, in gaps under ${limit.gap} mm${small}`, 'Make it bigger, or write it again'),
-        judge(share(bad[3]!) <= SLACK, `${pct(bad[3]!)} is stitched three layers deep or more`, 'Write it again'),
+        detail(share(bad[1]!) <= SLACK, `${pct(bad[1]!)} of the lettering is thinner than ${limit.line} mm${small}`),
+        detail(share(bad[2]!) <= SLACK, `${pct(bad[2]!)} closes up, in gaps under ${limit.gap} mm${small}`),
+        layered,
         judge(spare >= 0, spare >= 0 ? `Clear of every seam and edge by ${((spare + clear) * 10).toFixed(0)} mm${small}` : `Comes ${(-spare * 10).toFixed(1)} mm too close to a seam or edge${small}`, 'Make it smaller, or move it'),
     ]
+    if (largest) {
+        const [w, h] = whole.getSize(new THREE.Vector2()).multiplyScalar(most).toArray(), fits = w <= largest[0] && h <= largest[1]
+        findings.push(judge(fits, `${w.toFixed(1)} x ${h.toFixed(1)} cm, the maker takes ${largest.join(' x ')}`, 'Turn it, or make it smaller'))
+    }
     // too fine for a needle is not always too fine for a loom
-    if (cloth === 'twill' && limit !== LIMITS.woven && findings.slice(0, 3).some(f => f.verdict === 'fix')
+    if (cloth === 'twill' && !printed && limit !== LIMITS.woven && findings.slice(0, 3).some(f => f.verdict === 'fix')
         && measure(art, making, LIMITS.woven).findings.slice(0, 3).every(f => f.verdict === 'ok')) findings.push({ verdict: 'ask', say: 'Woven instead of embroidered would hold this detail. It is flat, without raised thread' })
+    for (const how of ['print', 'line'] as const) {
+        const rings = made.flatMap((m, i) => m === how ? [i] : [])
+        if (!rings.length) continue
+        const [first, last] = [rings[0]! + 1, rings.at(-1)! + 1], mm = rings.map(i => (heights[i]! * 10 * least).toFixed(1)), which = first === last ? `Ring ${first} is` : `Rings ${first} to ${last} are`
+        findings.push({ verdict: 'ask', say: how === 'print' ? `${which} printed, with letters ${mm[0]} to ${mm.at(-1)} mm high. Under 2 mm they are texture, not words` : `${which} sewn as a single line, with letters ${mm.at(-1)} mm high${small}` })
+    }
     if (hoops(most) > 1) findings.push({ verdict: 'ask', say: `Needs the hoop moved: ${scales.map(([name, s]) => `${name} ${hoops(s)}`).join(', ')} placements on a ${FIELD.join(' x ')} cm machine. The joins can show` })
     if (files > 1) findings.push({ verdict: 'ask', say: `${files} stitch files, because one can only be resized by ${RESIZE * 100}% either way` })
     return {

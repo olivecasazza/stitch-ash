@@ -7,6 +7,7 @@ const shared: Record<string, THREE.IUniform> = {
     ...Object.fromEntries(LIVE.map(k => [k, { value: 0 }])),
     uLight: { value: new THREE.Vector3() },
     uView: { value: new THREE.Vector3() },
+    uHome: { value: new THREE.Vector3() },
     uRest: { value: 1 },
     uPixel: { value: 0 },
 }
@@ -21,6 +22,7 @@ export function relight(S: Settings, aim: THREE.Vector2, pixels = Infinity) {
     shared.uPixel!.value = S.frame / pixels
     for (const k of LIVE) shared[k]!.value = S[k]
     shared.uLight!.value.set(aim.x * 1.6, aim.y * 1.6, S.lz)
+    shared.uHome!.value.set(S.lx * 1.6, S.ly * 1.6, S.lz)
     shared.uView!.value.set(S.panx, S.pany, S.frame / 2)
     shared.uRest!.value = 2.56 * (S.lx * S.lx + S.ly * S.ly) + S.lz * S.lz
 }
@@ -37,7 +39,7 @@ export const NO_FIELD: Field = { map: zero, box: new THREE.Vector4(0, 0, 1, 1) }
 
 const LAMP = /* glsl */`
 uniform float ${LIVE.join(', ')};
-uniform vec3 uLight, uView; uniform float uRest, uPixel;
+uniform vec3 uLight, uView, uHome; uniform float uRest, uPixel;
 vec3 lamp(vec3 p) { return uLight - vec3((p.xy - uView.xy) / uView.z * 1.6 * near, 0.); }   // the way to the lamp
 `
 const COMMON = /* glsl */`
