@@ -16,6 +16,8 @@ pnpm build    # dist/index.html, one file that opens straight from disk
 
 **Save** writes the sliders to `presets/<product>.json`, so a look is reviewed and versioned like code. **Download PNG** exports the framed square with the lamp at rest: **As on the site** the background fades to nothing, without it the product lies on a table.
 
+**Is it still our ring?** holds every ring to the settings Olive chose, and checks it is centred and even. *Write it again* draws the same design afresh and shows only one that keeps every rule. The rules are in `../app/stitch/look.ts`, and what may be changed is in [quality.md](../docs/operations/quality.md#is-it-still-our-ring).
+
 **Can it be sewn?** measures the design a moment after every change: letters, lines, gaps, layers and room to the seams, on the smallest size. Open it to see the trouble spots on the design. `pnpm sewable` in the repository root says the same. The limits and what to do about them are in [quality.md](../docs/operations/quality.md#can-it-be-sewn).
 
 Sizes are in centimetres and thread in millimetres, and thread is always drawn at its real thickness: about 0.4 mm for 40 weight, 0.35 mm for 60. The hoodie is drawn in size L. The design grows and shrinks with the garment.

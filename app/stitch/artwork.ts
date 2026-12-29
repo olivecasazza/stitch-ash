@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { random, write, type Letter, type Random, type Stroke } from './letters'
 import type { Field } from './material'
+import type { Product } from './products'
 import type { Settings } from './settings'
 import { flat, sew, threads, type Place } from './thread'
 
@@ -66,8 +67,25 @@ function lines(rows: string[], S: Settings, field?: Field): THREE.Group {
     return placed
 }
 
+/** Leave out the sweeps that would run off the product. The letters stay: Studio says when those do not fit. */
+function trim(art: THREE.Group, { room, clear }: Product['making']) {
+    const v = new THREE.Vector3(), seen = new Set<THREE.BufferGeometry>()
+    art.updateMatrixWorld(true)
+    art.traverse((o) => {
+        if (!(o instanceof THREE.Mesh) || seen.has(o.geometry)) return
+        seen.add(o.geometry)
+        const at = o.geometry.getAttribute('position'), kin = o.geometry.getAttribute('aK'), over = new Set<number>()
+        for (let i = 0; i < at.count; i++) {
+            if (!kin.getX(i)) continue
+            v.fromBufferAttribute(at, i).applyMatrix4(o.matrixWorld)
+            if (room(v.x, v.y) < clear) over.add(kin.getY(i))
+        }
+        if (over.size) o.geometry.setIndex([...o.geometry.index!.array].filter((_, i, idx) => !kin.getX(idx[i]!) || !over.has(kin.getY(idx[i]!))))
+    })
+}
+
 /** The artwork a product carries, placed where its settings say. */
-export function artwork(S: Settings, field?: Field): THREE.Group {
+export function artwork(S: Settings, field?: Field, making?: Product['making']): THREE.Group {
     const g = S.art === 'circle' ? circle(S, field) : lines(S.art === 'name' ? ['stitch & ash'] : ['stitch', '& ash'], S, field)
     g.name = 'artwork'
     // what Studio needs to frame, move and re-sew it without rebuilding the product; `box` is the solid stitching and
@@ -75,6 +93,7 @@ export function artwork(S: Settings, field?: Field): THREE.Group {
     g.userData = { ...g.userData, field, size: S.size, scale: g.scale.x }
     g.position.set(S.artx, S.arty, 0)
     g.rotation.z = rad(S.arta)
+    if (making) trim(g, making)
     return g
 }
 

@@ -34,7 +34,7 @@ export const keychain: Product = {
         yield* cut(metal(arc(ring, 1.55, 0, Math.PI * 2).band(0.24), 0.16, 0.8), 1).meshes
         yield* twill.meshes
         yield* cord(edge, 0.05, random(S.seed))
-        yield artwork(S, twill.field)
+        yield artwork(S, twill.field, keychain.making)
         yield* cut({ shape: hole, weave: 'plastic', puff: 0.1, tone: 0.15 }, 1).meshes
         yield* cut(metal(eyelet, 0.12), 1).meshes
         yield* cut(metal(arc(ring, 1.55, Math.PI * 0.35, Math.PI).band(0.24), 0.16), 1).meshes

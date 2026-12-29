@@ -121,7 +121,7 @@ export const hoodie: Product = {
         yield* sew(left, line([-42, -23.6], [-37.7, -25.2], [-33.3, -24.7]))
         yield* sew(right, line([42.3, -22.9], [38.2, -24.5], [33.6, -24.4]))
         yield* sew(body, line([-26.5, -29.7], [-14.6, -30.9], [0, -30.5], [13.7, -30.7], [26.1, -29.9]), line([-26.6, 22], [-27.7, 14.1], [-26.5, 3.8]), line([26.4, 22.2], [27.7, 14.1], [26.4, 2.8]))
-        yield artwork(S, body)
+        yield artwork(S, body, hoodie.making)
         const hood = yield* lay('hood')
         yield* sew(hood, line([0.4, 53.4], [0.3, 42], [0, 27.8]), line([-12.4, 30], [-6.4, 28.3], [0, 27.8], [6.4, 28.4], [12.1, 30.1]))
     },

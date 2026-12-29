@@ -23,10 +23,13 @@ test("bars and gaps wide enough for the cloth pass", () => {
   assert.equal(verdicts(bars(4, 1.4, 1.2), on("fleece")), "ok ok ok ok ok");
 });
 test("a line thinner than the thread can hold is caught", () => {
-  assert.equal(verdicts(bars(4, 0.8, 2), on("twill")), "ok fix ok ok ok");
+  assert.equal(verdicts(bars(4, 0.8, 2), on("twill")), "ok fix ok ok ok ask");
 });
 test("a gap that will close is caught", () => {
-  assert.equal(verdicts(bars(4, 2, 0.5), on("twill")), "ok ok fix ok ok");
+  assert.equal(verdicts(bars(4, 2, 0.5), on("twill")), "ok ok fix ok ok ask");
+});
+test("detail too fine even for a loom is not sent to one", () => {
+  assert.equal(verdicts(bars(4, 0.3, 2), on("twill")), "ok fix ok ok ok");
 });
 test("letters too small for fleece are caught, though twill would hold them", () => {
   assert.equal(verdicts(bars(4, 2, 2, 5), on("fleece")), "fix ok ok ok ok");

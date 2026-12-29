@@ -18,7 +18,7 @@ export const patch: Product = {
         const twill = cut({ shape: round(W), weave: 'twill', puff: 0.35, rumple: 0.01 }, S.foldSeed)
         const edge = new Path(round(W - BORDER * 0.6), 600).stroke(0, BORDER, 0.35)
         yield* twill.meshes
-        yield artwork(S, twill.field)
+        yield artwork(S, twill.field, patch.making)
         yield* cord(edge, 0.05, random(S.seed))
     },
 }

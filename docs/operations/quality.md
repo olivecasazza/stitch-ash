@@ -37,9 +37,30 @@ Copy, fill in, send with the order. Tolerances are suggestions to agree with the
 | Border | Corded, closed, no gap at the join | None |
 | Backing | Adhesive with a peel sheet, sewable | |
 
+## Is it still our ring?
+
+The settings Olive chose are the design. Nothing below is changed to make something easier or cheaper to make (Olive, 2026-12-29).
+
+| Rule | Ours |
+| --- | --- |
+| Names on the outer ring | 7 |
+| Rings | 4 to 10 |
+| Ring spacing | 3.25 to 3.9, so the rings lock into each other |
+| Letters shrink inward | 0.83 to 0.92 |
+| Letter spacing | -0.91 to -0.5, packed tight |
+| Stroke weight | 1.39 to 1.6 |
+| Tall stems | 1.35 to 1.6 |
+| Off centre | At most 3%. The two she sent back were 4.5% and 5.6% |
+| Uneven around the ring | At most 8.5%. The one she sent back was 12% |
+
+- **Free to change:** size, place, angle, and *Writing*, which draws the same design by hand again.
+- ***Write it again*** in Studio tries new writings and shows only one that keeps every rule, and can be sewn if any can.
+- **If it cannot be sewn,** the answer is a bigger size, another way of making it, or another writing. If none works, say so and ask. Do not loosen the ring.
+- The rules live in `app/stitch/look.ts`. Only Olive changes them.
+
 ## Can it be sewn?
 
-Check every design before anyone outside sees it:
+Check every design before anyone outside sees it. The same command checks the ring:
 
 ```sh
 pnpm sewable                          # every product as saved
@@ -58,12 +79,14 @@ It measures the stitching itself, on every size we sell. A design keeps its prop
 | Layers of thread in one place | 2 | 2 | Our choice. More breaks needles |
 | Room to seams and edges | 1 mm | 15 mm | A guess. Ask |
 
-- **FIX** means change the design. Up to 2% of the lettering may break a limit, because pen strokes end in points. That 2% is our choice too.
+- **FIX** means it is not ready. Up to 2% of the lettering may break a limit, because pen strokes end in points. That 2% is our choice too.
 - **ask** means only the supplier can say. Put it in the message.
 - When a supplier gives their own limits, put them in `app/stitch/sewable.ts` and run it again.
 - **It cannot tell you** how black thread looks on black cloth, how much the cloth pulls, or whether a join shows. Only a sewn sample can.
 
-Long thin sweeps are sewn as a single running line, so they are not held to the thinnest line.
+**Woven patches** are made on a loom, two to four times finer than embroidery: [letters from 2 mm, lines from 0.5 mm](https://www.pandapatches.com/patch-manufacturability-specs). They are flat. The check says when one would hold what embroidery cannot.
+
+Long thin sweeps are sewn as a single running line, so they are not held to the thinnest line. Any that would run off the product are left out.
 
 On fleece, ask for: cut-away backing, a film on top so stitches do not sink, and a first layer of stitches underneath. Large rings pull the fabric inward, so ask them to stitch from the centre out.
 
