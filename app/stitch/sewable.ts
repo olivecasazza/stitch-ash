@@ -125,7 +125,7 @@ function narrow(w: number, h: number, shape: (i: number) => boolean, across: num
  * on the smallest, where it is finest.
  */
 export function measure(art: THREE.Group, making: Product['making'], limit = LIMITS[making.cloth]): Report {
-    const { cloth, sizes, room, clear, largest } = making, scales = Object.entries(sizes).sort(([, a], [, b]) => a - b), least = scales[0]![1], most = scales.at(-1)![1]
+    const { cloth, sizes, room, clear, largest, shades } = making, scales = Object.entries(sizes).sort(([, a], [, b]) => a - b), least = scales[0]![1], most = scales.at(-1)![1]
     const strokes = stitching(art).filter(s => !s.print), whole = new THREE.Box2(), v = new THREE.Vector2(), turn = art.rotation.z
     let edge = Infinity, column = 0, line = 0
     for (const { at, idx, kin } of strokes) {
@@ -183,6 +183,10 @@ export function measure(art: THREE.Group, making: Product['making'], limit = LIM
     if (largest) {
         const [w, h] = whole.getSize(new THREE.Vector2()).multiplyScalar(most).toArray(), fits = w <= largest[0] && h <= largest[1]
         findings.push(judge(fits, `${w.toFixed(1)} x ${h.toFixed(1)} cm, the maker takes ${largest.join(' x ')}`, 'Turn it, or make it smaller'))
+    }
+    if (shades) {
+        const spools = art.userData.spools as string[], used = new Set(spools).size
+        findings.push(judge(used <= shades.most, `Thread, from the outside in: ${spools.join(', ')}`, `That is ${used}, and the maker takes ${shades.most}`))
     }
     // too fine for a needle is not always too fine for a loom
     if (cloth === 'twill' && !printed && limit !== LIMITS.woven && findings.slice(0, 3).some(f => f.verdict === 'fix')

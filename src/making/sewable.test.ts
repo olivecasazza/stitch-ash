@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import * as THREE from "three";
+import { artwork } from "../../app/stitch/artwork.ts";
 import type { Letter } from "../../app/stitch/letters.ts";
 import { type Cloth } from "../../app/stitch/products/index.ts";
 import { measure } from "../../app/stitch/sewable.ts";
+import { NEUTRAL } from "../../app/stitch/settings.ts";
 import { flat, sew, threads } from "../../app/stitch/thread.ts";
 
 /** Upright bars 2 cm long, each `wide` mm across with `apart` mm between them. */
@@ -54,4 +56,12 @@ test("a design bigger than a machine's field, or sizes too far apart for one fil
   const { findings } = measure(bars(20, 20, 5), on("fleece", { S: 0.8, L: 1 }, 100));
   assert.deepEqual(findings.filter(f => f.verdict !== "ok").map(f => f.verdict), ["ask"]);
   assert.match(findings.at(-1)!.say, /2 stitch files/);
+});
+test("each ring is sewn in the nearest thread there is, and too many are caught", () => {
+  const making = (most: number) => ({ ...on("fleece"), shades: { card: { Light: 0.4, Mid: 0.1, Dark: 0.02 }, most } });
+  const S = { ...NEUTRAL, art: "circle" as const, rings: 3, shade: 0.35, dim: 0.25 }, art = artwork(S, undefined, making(2));
+  assert.deepEqual(art.userData.spools, ["Light", "Mid", "Dark"]);
+  const said = (most: number) => measure(art, making(most)).findings.find(f => f.say.startsWith("Thread"))!.verdict;
+  assert.equal(said(3), "ok");
+  assert.equal(said(2), "fix");
 });

@@ -102,7 +102,7 @@ Once a day, 10 minutes: answer, label anything waiting, note anything asked twic
 > Hi [name], it left on [date]. Tracking: [link]. It should reach you by [date]. If it has not, write to me and I will chase it.
 
 **Which size?**
-> Lay a hoodie you like flat and measure from armpit to armpit. Ours are [S 48, M 51, L 54, XL 57, XXL 60] cm across. If you are between two, go up.
+> Lay a hoodie you like flat and measure from armpit to armpit. Ours are [S 59, M 62, L 65, XL 68, XXL 71] cm across. If you are between two, go up.
 
 **It is faulty**
 > I am sorry, that should not have left here. Do you want a new one or your money back? Either way you do not need to send that one back.
