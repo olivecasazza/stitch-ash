@@ -20,7 +20,7 @@ PULL = 0.08  # mm added to each side of a column: thread draws in as it is pulle
 LINE, GAP = 1.08, 0.72  # mm: the finest satin and the finest opening twill holds, with a hair to spare
 WOOD = 0.62  # mm: drawn at least this thick it is sewn as satin, below that as a running line
 RUN = 0.35  # mm: a running line, sewn out and back
-EDGE, FIRM = 0.45, 0.25  # with --letters: wood from EDGE mm up is satin along a letter's edge, and this much heavier there
+EDGE, FIRM, EASE = 0.4, 0.4, 0.25  # with --letters: along a letter's edge wood from EDGE mm up is satin and FIRM heavier, away from it EASE lighter
 LIMB, TRIPLE, STUB = 0.55, 0.5, 1.2  # mm, with --solid: satin from LIMB up, twigs in triple stitch, nothing shorter than STUB
 AROUND = [(-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1)]
 FULL = np.ones((3, 3))
@@ -197,24 +197,27 @@ def option(name):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else None
 
 
-def firm(mid, width, side, field, scale, off):
-    """Make the wood that borders a letter a little heavier and set it along the letter's edge, and clear twigs out of the letter.
+def firm(mid, width, field, lift, scale, off):
+    """Make the wood that borders a letter heavier and set it along the letter's edge, ease the rest, and clear twigs out of the letter.
 
-    `field` is how far each dot is outside the letters, in mm. Returns the line moved, its width, and what to keep."""
+    `field` is how far each dot is outside the letters, in mm, and `lift` how much more weight each column of dots needs.
+    Returns the line moved, its width, and what to keep."""
     look = lambda f: ndi.map_coordinates(f, (mid * scale + off)[:, ::-1].T, order=1, mode="nearest")
     out = look(field)
     by = np.exp(-(np.maximum(np.abs(out - 0.3) - 0.5, 0) / 0.35) ** 2)  # 1 along an edge, 0 a millimetre away
     slope = np.gradient(field, 1 / scale)
     away = np.c_[look(slope[1]), look(slope[0])]
-    wide = np.where(width * (1 + FIRM * by) >= EDGE, np.maximum(width * (1 + FIRM * by), LINE * (1 + 0.12 * by)), width)
-    wide = width + (wide - width) * by
-    shift = np.clip(wide / 2 - out, 0, 0.45) * by
+    more = lift[np.round(mid[:, 0] * scale + off[0]).astype(int).clip(0, len(lift) - 1)]
+    edge = np.where(width * more >= EDGE, np.maximum(width, LINE) * (1 + FIRM * more), width)
+    rest = width * (1 - EASE) * more
+    wide = rest + (edge - rest) * by
+    shift = np.clip(wide / 2 - out, 0, 0.6) * by
     if len(mid) > 8:
         shift = ndi.gaussian_filter1d(shift, 4)
     return mid + away * shift[:, None], wide, (out > -0.7) | (width >= LINE)
 
 
-def sewn(ribbons, size, solid=False, field=None):
+def sewn(ribbons, size, solid=False, field=None, lift=None):
     """Sort strokes, in mm around the middle, into satin and running lines that keep to the limits.
     `solid` is for a larger piece: twigs in triple stitch, which lies as one unbroken line, no stubs, round ends."""
     scale, pad = 12, 24
@@ -228,7 +231,7 @@ def sewn(ribbons, size, solid=False, field=None):
         half = half / np.maximum(width[:, None] / 2, 1e-9)
         keep = np.ones(len(mid), bool)
         if field is not None:
-            mid, width, keep = firm(mid, width, half, field, scale, off)
+            mid, width, keep = firm(mid, width, field, np.ones(shape[1]) if lift is None else lift, scale, off)
         cuts = np.flatnonzero(np.diff(np.r_[False, keep, False].astype(int)))
         pieces += [(mid[a:b], half[a:b], width[a:b]) for a, b in zip(cuts[::2], cuts[1::2]) if b - a > 1]
     for mid, half, width in pieces:
@@ -261,6 +264,12 @@ def sewn(ribbons, size, solid=False, field=None):
                 continue
             union |= new
             satin.append(rounded(piece) if solid else piece)
+    if field is not None and lift is None:
+        # the eye reads uneven fill as a lean, so see where the wood lies thin from left to right and sew it again heavier there
+        for r in running:
+            union |= quads(r, shape, scale, off)
+        fill = ndi.gaussian_filter1d(union[pad:-pad, pad:-pad].mean(0), 9 * scale, mode="nearest")
+        return sewn(ribbons, size, solid, field, np.pad(np.clip((fill.max() / fill) ** 2, 1, 1.7), pad, mode="edge"))
     print(f"{len(satin)} satin columns, {len(running)} running lines, "
           f"{shut(union, scale).sum() / union.sum():.1%} of the satin's area closes up")
     return satin, running

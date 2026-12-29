@@ -67,7 +67,7 @@ export const PRODUCTS: StaticProduct[] = [
         price: 15,
         details: [
             { label: 'Material', lines: ['Black twill.', 'Corded edge.', 'Metal split ring.'] },
-            { label: 'Size', lines: ['14 × 3 cm.'] },
+            { label: 'Size', lines: ['14 × 4.8 cm.'] },
             { label: 'Embroidery', lines: ['Black thread on black.'] },
             { label: 'Care', lines: ['Spot clean only.'] },
             { label: 'Shipping & Returns', lines: ['Tracked shipping.', 'No returns. Faulty or wrong items replaced.'] },
