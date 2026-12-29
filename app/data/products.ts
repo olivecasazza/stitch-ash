@@ -50,13 +50,13 @@ export const PRODUCTS: StaticProduct[] = [
         details: [
             { label: 'Material', lines: ['420 gsm fleece.', '75% cotton, 25% polyester.'] },
             { label: 'Fit', lines: ['Oversized, dropped shoulder.', '65 cm across the chest in L.', 'No drawcord.'] },
-            { label: 'Embroidery', lines: ['Grey thread on black, darker towards the middle.', '34 cm circle on the back.', 'The same circle on every size.'] },
+            { label: 'Embroidery', lines: ['Dark grey thread on black.', '34 cm circle on the back.', 'The same circle on every size.'] },
             { label: 'Care', lines: ['Cold wash, inside out.', 'Tumble dry low or hang.', 'Do not dry-clean.'] },
             { label: 'Shipping & Returns', lines: ['Made to order.', 'Tracked shipping.', 'No returns. Faulty or wrong items replaced.'] },
         ],
         sizes: [{ label: 'S', value: 'S' }, { label: 'M', value: 'M' }, { label: 'L', value: 'L' }, { label: 'XL', value: 'XL' }, { label: 'XXL', value: 'XXL' }],
         renders: [
-            { src: '/renders/hoodie.webp', thumb: '/renders/thumb/hoodie.webp', alt: 'Black hoodie from the back, a circle of grey stitched lettering that darkens towards the middle' },
+            { src: '/renders/hoodie.webp', thumb: '/renders/thumb/hoodie.webp', alt: 'Black hoodie from the back, a circle of dark grey stitched lettering' },
             { src: '/renders/hoodie-close.webp', thumb: '/renders/thumb/hoodie-close.webp', alt: 'The stitched letters up close', view: { frame: 17.5, panx: -7.8, pany: 7.5 } },
         ],
         model: 'hoodie',
@@ -86,14 +86,14 @@ export const PRODUCTS: StaticProduct[] = [
         details: [
             { label: 'Material', lines: ['Black twill.', 'Corded edge.'] },
             { label: 'Size', lines: ['Round, 9 cm across.'] },
-            { label: 'Embroidery', lines: ['Grey thread on black.', 'The inner rings are printed.'] },
+            { label: 'Embroidery', lines: ['Dark grey thread on black.', 'The inner rings are printed.'] },
             { label: 'Application', lines: ['Adhesive back, or sew on.'] },
             { label: 'Care', lines: ['Sewn on: cold wash, inside out.'] },
             { label: 'Shipping & Returns', lines: ['Tracked shipping.', 'No returns. Faulty or wrong items replaced.'] },
         ],
         sizes: [{ label: 'One size', value: 'one-size' }],
         renders: [
-            { src: '/renders/patch.webp', thumb: '/renders/thumb/patch.webp', alt: 'Round black patch, stitch & ash in rings of grey thread' },
+            { src: '/renders/patch.webp', thumb: '/renders/thumb/patch.webp', alt: 'Round black patch, stitch & ash in rings of dark grey thread' },
             { src: '/renders/patch-close.webp', thumb: '/renders/thumb/patch-close.webp', alt: 'The stitched letters up close', view: { frame: 4.6, panx: -1.9, pany: 1.9 } },
         ],
         model: 'patch',
