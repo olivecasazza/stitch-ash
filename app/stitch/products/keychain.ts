@@ -3,6 +3,7 @@ import { artwork, cord, Path } from '../artwork'
 import { cut, type Piece } from '../cloth'
 import { random } from '../letters'
 import trees from '../trees.json'
+import sewn from '../trees-sewn.json'
 import type { Product } from '.'
 
 // A flight tag: 14 x 4.8 cm of twill with a corded edge, hung from a split ring. The name reads along it.
@@ -20,7 +21,8 @@ export const keychain: Product = {
     title: 'Keychain',
     making: {
         cloth: 'twill', thread: 'Black, 60 weight, trilobal polyester', sizes: { 'One size': 1 },
-        room: (x, y) => Math.min(x + LONG / 2 - BORDER, EYE - 0.46 - x, WIDE / 2 - BORDER - Math.abs(y)), clear: 0.1, drawing: { ...trees, letter: 21 },
+        room: (x, y) => Math.min(x + LONG / 2 - BORDER, EYE - 0.46 - x, WIDE / 2 - BORDER - Math.abs(y)), clear: 0.1,
+        drawings: { 'trees': { ...trees, letter: 21 }, 'trees, sewn': { ...sewn, letter: 21 } },
     },
     * build(S) {
         const metal = (shape: THREE.Shape, puff: number, tone = 1): Piece => ({ shape, weave: 'metal', puff, tone })

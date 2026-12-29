@@ -1,6 +1,9 @@
 """Trace flat artwork into the strokes a needle would sew: satin columns along every trunk, limb and twig.
 
-Usage, from studio/: python3 pen/trees.py BLACK.png GREY.png ../app/stitch/trees.json   (needs numpy, scipy, pillow)
+Usage, from studio/ (needs numpy, scipy, pillow):
+  python3 pen/trees.py pen/trees/keychain-embroidery-black.png pen/trees/keychain-embroidery-grey.png ../app/stitch/trees.json
+  python3 pen/trees.py ... ../app/stitch/trees-sewn.json --sew     the same trees within docs/operations/quality.md: wood as
+      satin at least LINE wide, twigs as a running line, joints trimmed, all in one colour
 
 The pictures are black on white at true size, with their dpi set. Strokes are stored as letters.json stores them, a
 ribbon's two edges (ax, ay, bx, by per point), here in hundredths of a millimetre around the middle of the design."""
@@ -12,6 +15,9 @@ from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
 
 PULL = 0.08  # mm added to each side of a column: thread draws in as it is pulled tight, so a line is sewn a little wide
+LINE, GAP = 1.08, 0.72  # mm: the finest satin and the finest opening twill holds, with a hair to spare
+WOOD = 0.62  # mm: drawn at least this thick it is sewn as satin, below that as a running line
+RUN = 0.35  # mm: a running line, sewn out and back
 AROUND = [(-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1)]
 FULL = np.ones((3, 3))
 
@@ -140,16 +146,91 @@ def thin(p, tol):
     return p[keep]
 
 
+def quads(ribbon, shape, scale, off):
+    """The ribbon filled in, on a picture `scale` dots to the mm."""
+    im = Image.new("1", shape[::-1])
+    draw = ImageDraw.Draw(im)
+    p = ribbon * scale + np.tile(off, 2)
+    for a, b in zip(p, p[1:]):
+        draw.polygon([tuple(a[:2]), tuple(b[:2]), tuple(b[2:]), tuple(a[2:])], fill=1)
+    return np.asarray(im)
+
+
+def stretches(flags, step, least):
+    """Runs of equal flags along a line, those shorter than `least` mm given to their neighbours."""
+    flags = flags.copy()
+    for value in (False, True):  # first close short breaks in the wood, then drop short bits of wood
+        edges = np.flatnonzero(np.diff(np.r_[-1, flags.astype(int), -1]))
+        for a, b in zip(edges, edges[1:]):
+            if flags[a] == value and step[a:b].sum() < least and (value or (a > 0 and b < len(flags))):
+                flags[a:b] = not value
+    edges = np.flatnonzero(np.diff(np.r_[-1, flags.astype(int), -1]))
+    return [(a, b, bool(flags[a])) for a, b in zip(edges, edges[1:])]
+
+
+def shut(ink, scale):
+    """Openings a needle would close: sky a GAP-wide brush cannot reach."""
+    r = GAP * scale / 2
+    room = ndi.distance_transform_edt(~ink)
+    return ~ink & (ndi.distance_transform_edt(room < r) ** 2 > 2 * r * r)
+
+
+def sewn(ribbons, size):
+    """Sort strokes, in mm around the middle, into satin and running lines that keep to the limits."""
+    scale, pad = 12, 24
+    shape = (round(size[1] * scale) + 2 * pad, round(size[0] * scale) + 2 * pad)
+    off = np.array([size[0] * scale / 2 + pad, size[1] * scale / 2 + pad])
+    satin, running, wood = [], [], []
+    for r in ribbons:
+        mid, half = (r[:, :2] + r[:, 2:]) / 2, (r[:, :2] - r[:, 2:]) / 2
+        width = 2 * np.hypot(*half.T)
+        step = np.r_[np.hypot(*np.diff(mid, axis=0).T), 0]
+        for a, b, thick in stretches(width >= WOOD, step, 1.3):
+            a = max(0, a - 1)
+            side = half[a:b] / np.maximum(width[a:b, None] / 2, 1e-9)
+            if thick:
+                wood.append((mid[a:b], side, np.maximum(width[a:b], LINE) / 2))
+            elif step[a:b].sum() > 0.5:
+                running.append(np.c_[mid[a:b] + side * RUN / 2, mid[a:b] - side * RUN / 2])
+    union = np.zeros(shape, bool)
+    wood.sort(key=lambda w: -(np.hypot(*np.diff(w[0], axis=0).T) * w[2][1:]).sum())
+    for mid, side, half in wood:
+        # what already lies under satin is left out, but for a short bite that holds the joint
+        deep = ndi.distance_transform_edt(union)
+        at = np.round(mid * scale + off).astype(int)
+        inside = deep[at[:, 1].clip(0, shape[0] - 1), at[:, 0].clip(0, shape[1] - 1)]
+        step = np.r_[np.hypot(*np.diff(mid, axis=0).T), 0]
+        for a, b, free in stretches(inside < 0.35 * scale, step, 0.8):
+            if not free or b - a < 2:
+                continue
+            piece = np.c_[mid[a:b] + side[a:b] * half[a:b, None], mid[a:b] - side[a:b] * half[a:b, None]]
+            new = quads(piece, shape, scale, off)
+            more = shut(union | new, scale).sum() - shut(union, scale).sum()
+            if more > 0.16 * (new & ~union).sum():
+                running.append(np.c_[mid[a:b] + side[a:b] * RUN / 2, mid[a:b] - side[a:b] * RUN / 2])
+                continue
+            union |= new
+            satin.append(piece)
+    print(f"{len(satin)} satin columns, {len(running)} running lines, "
+          f"{shut(union, scale).sum() / union.sum():.1%} of the satin's area closes up")
+    return satin, running
+
+
 def main():
+    sew = "--sew" in sys.argv
     pictures = [Image.open(f) for f in sys.argv[1:3]]
     px = pictures[0].info["dpi"][0] / 25.4  # dots per mm
     inks = [np.asarray(im.convert("L")) < 128 for im in pictures]
     ys, xs = np.where(inks[0] | inks[1])
     mid = np.array([xs.min() + xs.max(), ys.min() + ys.max()]) / 2
-    out = {"width": round((np.ptp(xs) + 1) / px, 2), "height": round((np.ptp(ys) + 1) / px, 2)}
+    size = (np.ptp(xs) + 1) / px, (np.ptp(ys) + 1) / px
+    out = {"width": round(size[0], 2), "height": round(size[1], 2), "running": []}
+    pack = lambda r: np.round(r * [100, -100, 100, -100]).astype(int).ravel().tolist()
+    everything = []
     for name, ink in zip(("black", "grey"), inks):
         thick = ndi.distance_transform_edt(ink)
         ribbons = [r for r in (ribbon(line, thick, px) for line in lines(ink, thick)) if r is not None]
+        everything += [(r - np.tile(mid, 2)) / px for r in ribbons]
         ribbons = [thin(r, 0.035 * px) for r in ribbons]
         ribbons.sort(key=lambda r: -np.hypot(*(r[:, :2] - r[:, 2:]).T).max())  # trunks first, twigs over them
         redrawn = Image.new("1", ink.shape[::-1])
@@ -164,8 +245,10 @@ def main():
         print(f"{name}: {len(ribbons)} strokes, {sum(map(len, ribbons))} points, "
               f"overlap {(got & ink).sum() / (got | ink).sum():.1%}, "
               f"more than 0.15 mm out: {stray.sum() / ink.sum():.2%} added, {lost.sum() / ink.sum():.2%} lost")
-        flip = np.array([1, -1, 1, -1]) * 100 / px
-        out[name] = [np.round((r - np.tile(mid, 2)) * flip).astype(int).ravel().tolist() for r in ribbons]
+        out[name] = [pack((r - np.tile(mid, 2)) / px) for r in ribbons]
+    if sew:
+        satin, running = sewn(everything, size)
+        out |= {"black": [pack(thin(r, 0.03)) for r in satin], "grey": [], "running": [pack(thin(r, 0.03)) for r in running]}
     with open(sys.argv[3], "w") as f:
         json.dump(out, f, separators=(",", ":"))
 

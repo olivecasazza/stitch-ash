@@ -83,8 +83,8 @@ export const controls: readonly Control[] = CONTROLS
 export const RING_ONLY: readonly string[] = ['phrases', 'rings', 'shrink', 'hole', 'turn', 'shift', 'shiftDir', 'shiftStep', 'bend', 'depth', 'dim'] satisfies NumberKey[]
 export type NumberKey = (typeof CONTROLS)[number][0]
 export type Settings = Record<NumberKey, number> & {
-    /** `drawing` is the product's own picture, for a product that has one. */
-    art: 'circle' | 'name' | 'stack' | 'drawing'
+    /** A layout for the pen's letters, or the name of one of the product's own `drawings`. */
+    art: 'circle' | 'name' | 'stack' | 'trees' | 'trees, sewn'
     follow: boolean
     text: boolean
 }

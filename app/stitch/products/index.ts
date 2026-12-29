@@ -19,8 +19,8 @@ export interface Product {
         room(x: number, y: number): number
         /** How far from them the stitching has to stay, in cm. */
         clear: number
-        /** A picture this product can carry instead of the name. Kept here so no other page has to load it. */
-        drawing?: Drawing
+        /** Pictures this product can carry instead of the name. Kept here so no other page has to load them. */
+        drawings?: Partial<Record<Settings['art'], Drawing>>
     }
     /** Build the product flat on the table, in cm, back to front. Piece by piece, so a page can breathe in between. */
     build(S: Settings): Iterable<THREE.Object3D>
