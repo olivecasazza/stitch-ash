@@ -48,8 +48,8 @@ export const PRODUCTS: StaticProduct[] = [
         name: 'Hoodie',
         price: 110,
         details: [
-            { label: 'Material', lines: ['Heavyweight fleece.'] },
-            { label: 'Fit', lines: ['Dropped shoulder.'] },
+            { label: 'Material', lines: ['420 gsm fleece.', '75% cotton, 25% polyester.'] },
+            { label: 'Fit', lines: ['Oversized, dropped shoulder.', '65 cm across the chest in L.', 'No drawcord.'] },
             { label: 'Embroidery', lines: ['Grey thread on black, darker towards the middle.', '34 cm circle on the back.', 'The same circle on every size.'] },
             { label: 'Care', lines: ['Cold wash, inside out.', 'Tumble dry low or hang.', 'Do not dry-clean.'] },
             { label: 'Shipping & Returns', lines: ['Made to order.', 'Tracked shipping.', 'No returns. Faulty or wrong items replaced.'] },

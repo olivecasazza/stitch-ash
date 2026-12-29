@@ -120,7 +120,7 @@ Up to five in the first year. Each new one costs a sample, a set-up, photos, sto
 
 ## Open questions for Olive
 
-1. **Which hoodie?** Apliiq stitches on its own. The 12.5 oz IND420XD is the closest to the chosen blank: 420 gsm, oversized, dropped shoulder. The 10 oz IND4000 takes 33 cm at most. The 8.5 oz SS4500 is the cheapest. The shop says heavyweight with a dropped shoulder, which is only true of the first. Profit for each is in [pricing.md](pricing.md).
+1. **Which hoodie?** Apliiq stitches on its own. The 12.5 oz IND420XD is the closest to the chosen blank, and the one drawn on the site and in Studio: 420 gsm, oversized, dropped shoulder, 65 cm across in L. The 10 oz IND4000 takes 33 cm at most. The 8.5 oz SS4500 is the cheapest. The shop gives the weight, fibre and fit of the first, so choosing another changes the page. Profit for each is in [pricing.md](pricing.md).
 2. **Which product first?** Recommended: the keychain. Lowest cost, no sizes, easiest to post, and it teaches you every step.
 
 ## Sources checked

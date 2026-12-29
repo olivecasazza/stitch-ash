@@ -73,13 +73,20 @@ function circle(S: Settings, field?: Field, making?: Product['making']): THREE.G
     // letters shrink ring by ring, until on the smallest size they are too small to fill with stitches
     const least = making && Math.min(...Object.values(making.sizes)) * 10
     const made = heights.map((h): Made => !making || h * k * least! >= SMALLEST[making.cloth] ? 'satin' : making.small)
+    // a ring is as dark as `dim` asks, or as near as there is thread for
+    const card = Object.entries(making?.shades?.card ?? {}), far = (tone: number, want: number) => Math.abs(Math.log(tone / want))
+    const spools = heights.map((_, i) => {
+        const want = S.shade * S.dim ** i
+        return card.reduce((a, b) => far(b[1], want) < far(a[1], want) ? b : a, card[0] ?? ['', want] as [string, number])
+    })
     // inner rings lie under outer ones
-    for (let i = rings.length - 1; i >= 0; i--) for (const m of threads(made[i] === 'line' ? again[i]!() : rings[i]!, T, S.dim ** i, field, made[i] === 'print')) {
+    for (let i = rings.length - 1; i >= 0; i--) for (const m of threads(made[i] === 'line' ? again[i]!() : rings[i]!, T, spools[i]![1] / S.shade, field, made[i] === 'print')) {
         m.position.z = -i * S.depth * reach
         group.add(m)
     }
     const placed = centred(group, box, mid, k, heights)
     placed.userData.made = made
+    placed.userData.spools = spools.map(([name]) => name)
     return placed
 }
 
@@ -133,7 +140,7 @@ export function artwork(S: Settings, field?: Field, making?: Product['making']):
     const g = S.art === 'circle' ? circle(S, field, making) : lines(S.art === 'name' ? ['stitch & ash'] : ['stitch', '& ash'], S, field)
     g.name = 'artwork'
     // what Studio needs to frame, move and re-sew it without rebuilding the product; `box` is the solid stitching and
-    // `letters` the height of its small letters on each ring, in cm, and `made` how each ring is
+    // `letters` the height of its small letters on each ring, in cm, `made` how each ring is and `spools` its thread
     g.userData = { ...g.userData, field, size: S.size, scale: g.scale.x }
     g.position.set(S.artx, S.arty, 0)
     g.rotation.z = rad(S.arta)
