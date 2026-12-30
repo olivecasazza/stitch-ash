@@ -71,20 +71,27 @@ pnpm sewable hoodie size=32           # try a change without saving it
 
 Studio shows the same answer while you draw, under *Can it be sewn?*, and marks the trouble spots on the design.
 
-It measures the stitching itself, on every size we sell. A design keeps its proportions, so it grows and shrinks with the garment. Detail is judged on the smallest size, where it is finest.
+It measures the stitching itself. The hoodie design is one size on every hoodie, and has to fit the smallest. A product listed in several sizes has its design grow with it, and detail is judged on the smallest, where it is finest.
 
 | Check | Patch and keychain | Hoodie | Source |
 | --- | --- | --- | --- |
 | Smallest letters, without their tall strokes | 4 mm, 60-weight thread | 7 mm, 40-weight thread | [AMANN](https://fastembroidery.com/blog/small-embroidery-lettering-problems), [plus 2 to 3 mm on fleece](https://www.digitizingcraft.com/blogs/digitizing-tips/how-small-can-embroidery-text-be) |
 | Thinnest line | 1 mm | 1.27 mm | [Patch maker](https://customirononpatches.co.uk/artwork-guidelines), [Printful](https://help.printful.com/hc/en-us/articles/50263985175953-How-should-I-prepare-my-design-for-embroidery) |
 | Smallest gap | 0.7 mm | 1 mm | [0.5 to 1 mm](https://www.piworld.com/post/embroidery-digitizing-tips-on-creating-designs-with-letters/all) |
-| Layers of thread in one place | 2 | 2 | Our choice. More breaks needles |
+| Layers of thread in one place | 2 | 2 | Our choice. More breaks needles. Not a fault in the design: whoever makes the stitch file [removes what is hidden underneath](https://docs.wilcom.com/embroiderystudio/27/en/OnlineHelp/Summary/summary_-_special/summary_-_special-23.htm) |
 | Room to seams and edges | 1 mm | 15 mm | A guess. Ask |
 
 - **FIX** means it is not ready. Up to 2% of the lettering may break a limit, because pen strokes end in points. That 2% is our choice too.
 - **ask** means only the supplier can say. Put it in the message.
 - When a supplier gives their own limits, put them in `app/stitch/sewable.ts` and run it again.
 - **It cannot tell you** how black thread looks on black cloth, how much the cloth pulls, or whether a join shows. Only a sewn sample can.
+
+**Rings too small to fill with stitches** keep their size and shape and are made another way. The check says which rings, and the pictures draw them that way. Each product's choice is `small` in `app/stitch/products/`.
+
+- **Patch: printed.** The whole design is printed on the cloth and the outer rings are stitched over it. [Makers offer print and stitching on one patch](https://www.pandapatches.com/custom-sublimation-patch-with-embroidery-why-choose-that). Printed words read [down to 2 mm](https://www.pandapatches.com/custom-printed-patches-when-to-choose-print-over-embroidery); smaller rings come out as texture. This kind of ink cannot print light on dark, so the cloth is white and the black is printed too.
+- **Hoodie: a single line.** One thread follows the pen instead of filling the letter, as embroiderers do for [text too small to fill](https://digitemb.com/university/learn/paths/handle-small-text-caps-puff-applique-and-jacket-backs). How it reads on fleece needs a sample.
+
+**Thread colour:** one dark grey, the same on every ring (Olive, 2026-12-29). The light on the stitches does the rest. For the hoodie, *Brightness* and *Inner rings darker* in Studio pick the nearest of [Apliiq's threads](https://help.apliiq.com/portal/en/kb/articles/custom-embroidery-thread-colors) for each ring, and the check names them. They take [up to 5 online](https://help.apliiq.com/portal/en/kb/articles/how-to-prepare-artwork-for-custom-embroidery). How bright each looks is measured off their photo, where Dark Grey and Black are close, so see real thread before ordering.
 
 **Woven patches** are made on a loom, two to four times finer than embroidery: [letters from 2 mm, lines from 0.5 mm](https://www.pandapatches.com/patch-manufacturability-specs). They are flat. The check says when one would hold what embroidery cannot.
 

@@ -33,7 +33,7 @@ Finding suppliers, comparing quotes, ordering safely, and what to do when one le
 | Print Press Co, Illinois | Stitching on your blanks | About $1 per 1,000 stitches, no minimum, $40 digitizing, free from 24 | Largest hoop, who pays for ruined blanks |
 | French Press Custom, California | The same | 24 minimum, hoops to about 12 x 14 in | Whether they take your blanks |
 | US Colorworks, North Carolina | The same, larger runs | 6 minimum, published stitch prices | Largest size |
-| [Apliiq](https://www.apliiq.com/custom/embroidery), made in the US | On demand, stitched on the back | Up to 34 cm wide. $10 up to 15,000 stitches, then $0.40 per 1,000. Hoodies $19 to $29, $1 a piece, $11 digitizing. Connects to Shopify. Nothing smaller than 2 mm | Whether the design can grow with the size. Postage over 2 lb. [One help page](https://help.apliiq.com/portal/en/kb/articles/i-can-t-expand-my-artwork-to-it-s-full-size) still says 4 x 4 inches |
+| [Apliiq](https://www.apliiq.com/custom/embroidery), made in the US | On demand, stitched on the back | Up to 34 x 35 cm on the back, 33 x 33 on the IND4000: each hoodie's page has a table. $10 up to 15,000 stitches, then $0.40 per 1,000. Hoodies $19 to $39, $1 a piece, $11 digitizing. Connects to Shopify. Nothing smaller than 2 mm | Which hoodies take a design this big, extra cost for XXL. Postage is $15.65 over 2 lb. [One help page](https://help.apliiq.com/portal/en/kb/articles/i-can-t-expand-my-artwork-to-it-s-full-size) still says 4 x 4 inches |
 | Printful | On demand, chest and front only | No minimum, replaces faults reported in 30 days. Up to 10 x 6 in on the front. It does not stitch hoodie backs | |
 | [AEF Emblem](https://aefemblem.com/aef-keytags-keychains/aef-embroidered-remove-before-flight-key-tags/) | Keychain | $5.32 at 100, no set-up fee, both sides stitched, 12 to 14 days | Whether our lettering is too fine |
 | [247Patches](https://247patches.com/patch-borders/merrowed/) | Patch | 4 in size $3.63 at 100, plus 15% for adhesive, free proof and freight | The same |
@@ -58,10 +58,10 @@ Run [`pnpm sewable`](quality.md#can-it-be-sewn) first. If it says FIX, the desig
 > Hi, I run a small clothing shop and need a quote.
 >
 > - Garment: black pullover hoodie, 400 gsm fleece, 65% polyester 35% cotton. I supply them. / You supply them.
-> - Design: one circle of lettering on the upper back, one thread colour. File attached at real size.
-> - Size: it grows with the garment. Widths for S to XXL: [paste them from `pnpm sewable`]. Please also price it at the largest size you can stitch in one hooping.
-> - Detail, on the smallest size: letters [x] mm high, lines no thinner than 1.27 mm, gaps no smaller than 1 mm.
-> - Thread: black, on the black garment, with a shine so it shows when light hits it. Which brand and number would you use? Rayon or polyester?
+> - Design: one circle of lettering on the upper back, six rings, one thread colour. File attached at real size.
+> - Size: 34 cm wide, the same on every size.
+> - Detail: letters [x] mm high, lines no thinner than 1.27 mm, gaps no smaller than 1 mm.
+> - Thread: dark grey, on the black garment, with a shine so it shows when light hits it. Which brand and number would you use? Rayon or polyester?
 > - Quantity: 12, 24 and 50.
 >
 > Please tell me:

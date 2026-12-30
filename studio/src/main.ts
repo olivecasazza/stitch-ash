@@ -50,14 +50,11 @@ const number = () => {
     let order = 0
     stage.traverse(o => o.renderOrder = ++order)
 }
+let unpicked: THREE.Object3D | undefined // the last artwork, until its replacement has been drawn
 /** Sew the artwork again on the product that is already there. */
 function resew() {
     const old = stage.getObjectByName('artwork')!, parent = old.parent!, at = parent.children.indexOf(old)
-    old.traverse(o => {
-        if (!(o instanceof THREE.Mesh)) return
-        o.geometry.dispose()
-        ;(o.material as THREE.Material).dispose()
-    })
+    unpicked = old
     old.removeFromParent()
     parent.add(artwork(S, old.userData.field, product.making))
     parent.children.splice(at, 0, parent.children.pop()!)
@@ -99,6 +96,13 @@ function draw(w = free(), h = innerHeight) {
     relight(S, light, product.page ? undefined : shooting ? SITE : Math.min(w, h) * renderer.getPixelRatio())
     place(w, h)
     renderer.render(scene, camera)
+    // thrown away any sooner, the shaders would go with it and be compiled afresh at every step of a slider
+    unpicked?.traverse(o => {
+        if (!(o instanceof THREE.Mesh)) return
+        o.geometry.dispose()
+        ;(o.material as THREE.Material).dispose()
+    })
+    unpicked = undefined
     outline(w, h)
 }
 
@@ -158,16 +162,22 @@ function rewrite() {
     dials.get('seed')?.updateDisplay()
     change('artwork')
 }
+/** Both checks take far longer than a frame, so they wait for the sliders to rest, and only run while their folder is open. */
 function recheck() {
     clearTimeout(checking)
-    const { making } = product, shape = look(stage.getObjectByName('artwork') as THREE.Group, S, !product.page), broken = shape.filter(f => f.verdict === 'fix').length
-    looking.title(shape.length ? `Is it still our ring? ${broken ? `${broken} broken` : 'Yes'}` : 'Writing')
+    const { making } = product
     again.name('Write it again')
-    list(rules, shape)
-    if (!making) return
+    looking.title('Is it still our ring?')
+    sewing.title('Can it be sewn?')
     spots.hidden = true
-    sewing.title('Can it be sewn? …')
+    if (looking._closed && sewing._closed) return
     checking = window.setTimeout(() => {
+        if (!looking._closed) {
+            const shape = look(stage.getObjectByName('artwork') as THREE.Group, S, !product.page), broken = shape.filter(f => f.verdict === 'fix').length
+            looking.title(shape.length ? `Is it still our ring? ${broken ? `${broken} broken` : 'Yes'}` : 'Writing')
+            list(rules, shape)
+        }
+        if (!making || sewing._closed) return
         const { sizes, findings, marks } = measure(stage.getObjectByName('artwork') as THREE.Group, making)
         const count = (kind: string) => findings.filter(f => f.verdict === kind).length, wrong = count('fix'), open = count('ask')
         sewing.title(`Can it be sewn? ${wrong ? `${wrong} to fix` : open ? `Yes, ${open} to ask` : 'Yes'}`)
@@ -220,7 +230,7 @@ const gui = new GUI({ title: 'Studio  (H hides)', width: 310 })
 const others = Object.keys(products).filter(k => k !== id && !products[k]!.page)
 const keep = () => localStorage.setItem(KEY, JSON.stringify({ from: JSON.stringify(preset), now: current() }))
 gui.add({ id }, 'id', Object.fromEntries(Object.entries(products).map(([k, p]) => [p.title, k]))).name('Product').onChange((k: string) => location.hash = k)
-const looking = gui.addFolder('Is it still our ring?'), again = looking.add({ go: rewrite }, 'go').name('Write it again')
+const looking = gui.addFolder('Is it still our ring?').close(), again = looking.add({ go: rewrite }, 'go').name('Write it again')
 const sewing = gui.addFolder('Can it be sewn?').close()
 const folders = new Map<string, GUI>(), dials = new Map<NumberKey, ReturnType<GUI['add']>>()
 const folder = (name: string) => folders.get(name) ?? folders.set(name, gui.addFolder(name)).get(name)!
@@ -285,10 +295,11 @@ function framed() {
     box.hidden = !!product.page || gui._hidden || folder('Artwork')._closed && sewing._closed
     box.classList.toggle('checked', !sewing._closed)
 }
-for (const f of [folder('Artwork'), sewing]) {
+for (const f of [folder('Artwork'), looking, sewing]) {
     f.onOpenClose(() => {
         framed()
         redraw()
+        if (f !== folder('Artwork')) recheck()
     })
 }
 framed()

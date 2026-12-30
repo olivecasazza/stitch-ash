@@ -1,30 +1,27 @@
 import * as THREE from 'three'
-import { artwork, Path, seams } from '../artwork'
+import { artwork } from '../artwork'
 import { cut, type Fold, type Piece } from '../cloth'
-import { random } from '../letters'
 import type { Product } from '.'
 
 type Point = [number, number]
+/** Independent IND420XD, laid flat, in cm: https://blob.apliiq.com/sitestorage/BaseSizeChart/Chart_1030.jpg */
+const SMALL = { chest: 59.1, length: 69.9 }, LARGE = { chest: 64.8, length: 74.9 }
+/** The shapes below were drawn 54 cm across the chest and 68 long. This makes them an L, sleeves included: 96.5 from the middle of the back. */
+const fit = ([x, y]: Point): Point => [x * LARGE.chest / 54, y * LARGE.length / 68]
 /** A closed outline from smooth runs: corners are wherever one run ends and the next begins. */
 function outline(...runs: Point[][]) {
     const s = new THREE.Shape()
-    s.moveTo(...runs[0]![0]!)
+    s.moveTo(...fit(runs[0]![0]!))
     for (const run of runs) {
-        const v = run.slice(1).map(p => new THREE.Vector2(...p))
+        const v = run.slice(1).map(p => new THREE.Vector2(...fit(p)))
         if (v.length === 1) s.lineTo(v[0]!.x, v[0]!.y)
         else s.splineThru(v)
     }
     return s
 }
-const line = (...p: Point[]) => new Path(new THREE.SplineCurve(p.map(q => new THREE.Vector2(...q))), 120)
-const fold = (soft: number, high: number, ...points: Point[]): Fold => ({ points, soft, high })
+const fold = (soft: number, high: number, ...points: Point[]): Fold => ({ points: points.map(fit), soft, high })
 
-/** Across the chest, laid flat, in cm, from the maker's size chart: the picture of a table among the product's photos. */
-const CHEST = { S: 48, M: 51, L: 54, XL: 57, XXL: 60 }
-
-// The back of the blank, size L, laid flat, in cm: 54 across the chest, 51 at the shoulder seams, 68 from
-// shoulder to hem, sleeves 57.5. From the maker's size chart (ParticleDancing HYKL0008); they publish no photo
-// of the back. The two sides are deliberately not mirror images.
+// The back of the hoodie. Its seams are blind stitched, so none show. The two sides are deliberately not mirror images.
 const bodyShape = outline(
     [[-9, 30.5], [-3.4, 29.1], [3.4, 29.1], [9, 30.5]],
     [[9, 30.5], [18, 27.8], [27, 22.7]],
@@ -100,29 +97,23 @@ const pieces: Record<'sleeveL' | 'sleeveR' | 'cuffL' | 'cuffR' | 'hem' | 'body' 
 export const hoodie: Product = {
     title: 'Hoodie, back',
     making: {
-        cloth: 'fleece', thread: 'Black, 40 weight, trilobal polyester',
-        sizes: Object.fromEntries(Object.entries(CHEST).map(([size, across]) => [size, across / CHEST.L])),
-        // the side seams, the neck and the ribbed hem. How close a hoop gets to them is a guess until an embroiderer says
-        room: (x, y) => Math.min(CHEST.L / 2 - Math.abs(x), 29 - y, y + 30.5), clear: 1.5,
+        cloth: 'fleece', thread: 'Dark Grey, on a black Independent IND420XD',
+        // the same on every hoodie, and the most Apliiq stitches on this back: https://www.apliiq.com/customize/mens/hoodies/Mainstreet-Hooded-Sweatshirt
+        sizes: { 'Every size': 1 }, largest: [34.2, 34.9],
+        // measured off their photo of the spools, white being 0.8: https://help.apliiq.com/portal/en/kb/articles/custom-embroidery-thread-colors
+        shades: { card: { 'Silver': 0.39, 'Light Grey': 0.19, 'Grey': 0.1, 'Dark Grey': 0.038, 'Black': 0.03 }, most: 5 },
+        // the side seams, the neck and the ribbed hem of an S. How close a hoop gets to them is a guess until an embroiderer says
+        room: (x, y) => Math.min(SMALL.chest / 2 - Math.abs(x), 29 / 68 * SMALL.length - y, y + 30.5 / 68 * SMALL.length), clear: 1.5, small: 'line',
     },
     * build(S) {
-        const r = random(S.seed), T = 0.05
         function* lay(name: keyof typeof pieces) {
             const { meshes, field } = cut(pieces[name], S.foldSeed + name.length)
             yield* meshes
             return field
         }
-        yield* lay('cuffL')
-        yield* lay('cuffR')
-        const left = yield* lay('sleeveL'), right = yield* lay('sleeveR')
-        yield* lay('hem')
+        for (const name of ['cuffL', 'cuffR', 'sleeveL', 'sleeveR', 'hem'] as const) yield* lay(name)
         const body = yield* lay('body')
-        const sew = (field: typeof body, ...paths: Path[]) => seams(paths.flatMap(p => [p.stroke(0.32, 0.02), p.stroke(-0.32, 0.02)]), T, r, field)
-        yield* sew(left, line([-42, -23.6], [-37.7, -25.2], [-33.3, -24.7]))
-        yield* sew(right, line([42.3, -22.9], [38.2, -24.5], [33.6, -24.4]))
-        yield* sew(body, line([-26.5, -29.7], [-14.6, -30.9], [0, -30.5], [13.7, -30.7], [26.1, -29.9]), line([-26.6, 22], [-27.7, 14.1], [-26.5, 3.8]), line([26.4, 22.2], [27.7, 14.1], [26.4, 2.8]))
         yield artwork(S, body, hoodie.making)
-        const hood = yield* lay('hood')
-        yield* sew(hood, line([0.4, 53.4], [0.3, 42], [0, 27.8]), line([-12.4, 30], [-6.4, 28.3], [0, 27.8], [6.4, 28.4], [12.1, 30.1]))
+        yield* lay('hood')
     },
 }

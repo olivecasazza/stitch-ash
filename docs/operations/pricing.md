@@ -6,6 +6,7 @@ How to set, check and change a price here. The arithmetic is done by `pnpm prici
 
 - A price has to cover one item sold alone, in the post, including the ones that go wrong. If it only works in a big order, it does not work.
 - The target is profit of 50% to 100% on top of real cost (Olive, 2026-12-24).
+- The dearest product makes the least (Olive, 2026-12-30). The hoodie may stay under 50%, and `pnpm pricing` will still say TOO LOW. It must stay above zero in a bad stretch: one hoodie gone wrong costs more than a dozen keychains earn.
 - "Profit on cost" and "margin" are different numbers. 50% on cost is a 33% margin. 100% on cost is a 50% margin.
 - On a small item the supplier's price is only about a third of the real cost. Postage is the biggest part.
 - Nobody changes a live price without Olive saying yes to the number.
@@ -19,9 +20,9 @@ pnpm pricing sku-002=18 sku-003=14    # try other prices without changing anythi
 
 | Product | Price | Profit per order | On cost | Price for 50% | Price for 100% |
 | --- | --- | --- | --- | --- | --- |
-| Hoodie as drawn, 50 cm, chosen blank, US embroiderer, 24 at a time | $110 | $15.33 | 16% | $145 | $198 |
-| Hoodie, 30 cm, three rings, 10 oz blank, Apliiq, one at a time | $110 | $46.42 | 73% | $94 | $129 |
-| The same on an 8.5 oz blank | $110 | $56.47 | 106% | $66 | $107 |
+| Hoodie, six rings at 34 cm, Apliiq, 12.5 oz, dropped shoulder | $110 | $17.87 | 19% | $140 | $192 |
+| The same at 33 cm on a 10 oz hoodie | $110 | $32.42 | 42% | $117 | $160 |
+| The same at 34 cm on an 8.5 oz hoodie | $110 | $41.27 | 60% | $103 | $141 |
 | Keychain | $15 | $5.38 | 56% | $15 | $20 |
 | Patch, tracked parcel | $12 | $3.99 | 50% | $12 | $17 |
 | Patch, plain envelope | $12 | $5.03 | 72% | $11 | $15 |
@@ -31,7 +32,17 @@ These use published prices and labelled guesses, not quotes. The command prints 
 What it says:
 
 1. **Keychain and patch reach the target, just.** A bad stretch takes nearly all of the profit on a patch.
-2. **The hoodie works at $110 only if it costs $54 or less**, finished, packed and landed. The design as drawn, on the chosen blank, does not get there. Olive finds $110 too expensive anyway (2026-12-28). A 30 cm design made on demand costs far less.
+2. **The hoodie works at $110 only if it costs $54 or less**, finished, packed and landed. Made on demand it costs $51 to $71, depending on the hoodie. Olive finds $110 too expensive (2026-12-28).
+
+   Profit here is after the goods, postage, packing, card fees and expected losses. It is before the monthly bills (about $40), samples (about $370 once), advertising, income tax and your own time. What each saving does at $110:
+
+   | Hoodie | As it is | Customer pays $8 shipping | [Apliiq VIP](https://www.apliiq.com/print-on-demand/join-apliiq-very-important-partner), 20% off | Both | Price for 50% with both |
+   | --- | --- | --- | --- | --- | --- |
+   | 12.5 oz | $18 | $25 | $32 | $39 | $106 |
+   | 10 oz | $32 | $40 | $44 | $52 | $86 |
+   | 8.5 oz | $41 | $49 | $51 | $59 | $75 |
+
+   VIP costs about $30 to $40 a month, so it needs 3 or 4 hoodies a month to pay.
 3. **Printful cannot make our back design.** It embroiders the chest, a large front and the wrists of its hoodies, not the back. An earlier version of this page said otherwise. See [what to ask a supplier for](#work-backwards-from-the-price).
 
 ## The five ways to price, and which to use when
@@ -220,8 +231,8 @@ Judging whether a price is wrong takes numbers. With under 100 product-page visi
 ## Open questions for Olive
 
 1. **Send patches by envelope?** Then $11 plus $2 postage reaches 50%. Making the patch 8.8 cm instead of 9 also drops it to the supplier's next size down and saves about 50¢ each.
-2. **Which hoodie?** The blank you like at $110 needs factory embroidery at about $9. Settled by a quote, when Olive is ready to ask for one.
-3. **How big is the back design?** Recommended: 30 cm for the first quote, with a second price for the size you want.
+2. **What does the hoodie cost?** It is the 12.5 oz from Apliiq (Olive, 2026-12-30). At $110 it makes 19% on cost, against 50% and more on the small things, which fits the rule above. Below about $108 a bad stretch loses money, unless the customer pays the postage or VIP takes 20% off.
+3. **How big is the back design?** 34 cm wide on every size (Olive, 2026-12-29), unless a cheaper way to go bigger turns up.
 4. **What is an hour of your time worth?** $20 is assumed.
 
 ## Sources checked

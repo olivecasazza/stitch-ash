@@ -187,10 +187,11 @@ void main() {
     vec2 up = uGrain, side = vec2(up.y, -up.x), g = vec2(dot(vP.xy, side), dot(vP.xy, up)), tilt = vec2(0.);
     float tone = 1.;
     if (uWeave < .5) {                      // knit face: columns of small vs
-        vec2 k = g / vec2(.13, .1); float c = fract(k.x) - .5, s = seen(k.x) * seen(k.y);
-        float v = sin(6.2832 * (k.y + abs(c) * 1.6));
-        tilt = (side * c * 1.6 + up * v * .35) * s; tone = 1. - .35 * s * smoothstep(.3, .5, abs(c));
-        tone *= .9 + .2 * noise(g * 9.) * noise(g * 31.) * 2.;
+        vec2 k = g / vec2(.1, .075); float c = fract(k.x) - .5, a = abs(c), s = seen(k.x) * seen(k.y);
+        float d = fract(k.y - a * 1.5 + .12 * noise(g * 5.)) - .5;             // each v is two short yarns leaning apart
+        tilt = ((up - side * sign(c) * .9) * d * 1.5 + side * sign(c) * (a - .25) * 2.2) * s;
+        tone = 1. - s * (.5 * smoothstep(.25, .5, abs(d)) + .35 * smoothstep(.17, .25, abs(a - .25)));
+        tone *= .75 + .5 * noise(g * 9.) * noise(g * 31.) + .25 * noise(g * 90.);
     } else if (uWeave < 1.5) {              // rib: deep upright cords
         float k = g.x / .42, c = fract(k) - .5, s = seen(k);
         tilt = side * sin(c * 6.2832) * .95 * s; tone = 1. - .5 * s * smoothstep(.28, .5, abs(c));

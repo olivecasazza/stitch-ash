@@ -29,13 +29,13 @@ From an idea to something on sale, and off sale again.
 
 | | Stage | Next step | In the way |
 | --- | --- | --- | --- |
-| Hoodie | 3 | Olive picks the size, see below | Sewable, but the hoop has to be moved, and $110 is too expensive |
+| Hoodie | 3 to 4 | Ask Apliiq the questions in [vendors.md](vendors.md), then buy one sample | Six rings, 34 cm wide, 64,000 stitches. $110 leaves $18 to $41, depending on the hoodie |
 | Keychain | 3 to 4 | Ask for a proof of our lettering at 14 cm | Nothing. $15 pays |
-| Patch | 3 | Olive picks: woven, or larger | Our ring is too fine to embroider at 9 cm. A woven patch holds it, flat |
+| Patch | 3 | Ask for a sample with print and stitching | Two outer rings stitched, the rest [printed](quality.md#can-it-be-sewn) |
 
 ## From drawing to thread
 
-**Send the digitizer:** the design as SVG, plus a PNG at real size with a ruler in it, finished size in mm, fabric, thread numbers, and a photo of stitching you like. Not a screenshot of the lit 3D picture. They will try to stitch the shadows.
+**Send the digitizer:** the design as SVG (`pnpm artwork hoodie hoodie.svg` writes it at real size), plus a PNG at real size with a ruler in it, finished size in mm, fabric, thread numbers, and a photo of stitching you like. Not a screenshot of the lit 3D picture. They will try to stitch the shadows.
 
 **Ask for:** the stitch count, a picture of the stitch plan, the DST file and the working file, and a photo of the sew-out.
 
@@ -43,15 +43,22 @@ From an idea to something on sale, and off sale again.
 
 | Hoodie design on an L | Stitches | Cost | Hoop placements, S to XXL |
 | --- | --- | --- | --- |
-| 50 cm, as drawn | 71,000 | $31 | 2 to 4 |
-| 45 cm | 64,000 | $29 | 2 |
-| 32 cm | 48,000 | $22 | 1 |
+| 53 cm, ten rings | 118,000 | $51 | 2 to 4 |
+| 52 cm, seven rings | 103,000 | $45 | 2 to 4 |
+| 52 cm, six rings | 94,000 | $41 | 2 to 4 |
+| 52 cm, five rings | 84,000 | $37 | 2 to 4 |
+| 37 cm, six rings | 67,000 | $30 | 1, and 2 on XL and XXL |
+| **34 cm wide, six rings, at Apliiq** | 64,000 | $30 | 1 |
+
+**Six rings** (Olive asked for five to seven, 2026-12-29). Every ring on the hoodie is filled with stitches, and the smallest printed letters on the patch are 2.1 mm, which can still be read. A seventh would be 1.7 mm.
 
 **Bigger than one hoop** means two or more placements that must line up. It costs more, fails more, and can show a join. Two ways round it: a shop with a larger machine, or a factory that stitches the back before sewing the hoodie together. Ask for a sample before believing any of them.
 
-**Thread colour:** buy a real thread card. Screens lie, and dark greys lie most. Put strands on the actual fleece, by a window and under a lamp. **Olive chose black on black on 2026-12-28**, for all three products. It shows only when light catches it, so ask for a shiny thread (rayon or trilobal polyester), not a matt one, and see it sewn before ordering. The pictures draw thread thicker than life, so it can be seen at all, and how much it shines is a guess until a sample.
+**Thread colour:** buy a real thread card. Screens lie, and dark greys lie most. Put strands on the actual fleece, by a window and under a lamp. **Olive chose one dark grey thread on 2026-12-29**, the same on every ring, for the hoodie and the patch. The keychain is still black on black. Both show mostly when light catches them, so ask for a shiny thread (rayon or trilobal polyester), not a matt one, and see it sewn before ordering. The pictures draw thread thicker than life, so it can be seen at all, and how much it shines is a guess until a sample.
 
 ## Choose a blank
+
+**The hoodie is the 12.5 oz Independent IND420XD from Apliiq** (Olive, 2026-12-30): 420 gsm, oversized, dropped shoulder, 65 cm across in L. It is the one drawn on the site and in Studio. The 10 oz IND4000 takes 33 cm at most, and the 8.5 oz SS4500 is the cheapest. Changing it changes the product page.
 
 Buy two or three, one size, and score them blind:
 
@@ -66,7 +73,7 @@ Buy two or three, one size, and score them blind:
 
 Also: is the black the same black in every size? Buy an S and an XXL and look.
 
-**The design scales with the hoodie** (Olive, 2026-12-28), so it looks the same on an S as on an XXL. A stitch file can only be resized by about 10%, so S to XXL needs two files. Ask the digitizer for both from one drawing, and whether they charge for the second.
+**The design is 34 cm wide on every size** (Olive, 2026-12-29), so one stitch file does them all. It looks smaller on an XXL. Apliiq takes at most 34.3 x 34.9 cm on a back and 100,000 stitches, so the ring is turned until its long strokes fit. Until then it was to grow with the hoodie, which costs more and cannot be made one at a time.
 
 ## Real photographs
 
@@ -115,8 +122,7 @@ Up to five in the first year. Each new one costs a sample, a set-up, photos, sto
 
 ## Open questions for Olive
 
-1. **Which hoodie design?** Olive finds $110 too expensive. At 30 cm every size fits one hoop, and it can be made one at a time.
-2. **Which product first?** Recommended: the keychain. Lowest cost, no sizes, easiest to post, and it teaches you every step.
+1. **Which product first?** Recommended: the keychain. Lowest cost, no sizes, easiest to post, and it teaches you every step.
 
 ## Sources checked
 

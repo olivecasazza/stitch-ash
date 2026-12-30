@@ -1,11 +1,18 @@
 import * as THREE from 'three'
 import { decode, random, write, type Letter, type Random, type Stroke } from './letters'
 import type { Field } from './material'
-import type { Product } from './products'
+import type { Cloth, Product } from './products'
 import type { Settings } from './settings'
 import { flat, RUNNING, sew, threads, TRIPLE, type Place } from './thread'
 
 const TAU = Math.PI * 2, rad = THREE.MathUtils.degToRad
+
+/** The smallest letters stitches can fill, in mm without their tall strokes. Where these come from: docs/operations/quality.md. */
+export const SMALLEST: Record<Cloth, number> = { twill: 4, fleece: 7 }
+/** How a ring is made: filled with stitches, printed underneath them, or sewn as a single line. */
+export type Made = 'satin' | Product['making']['small']
+/** Letters as the bare path of the pen, to be followed by one thread. */
+const single = (letters: Letter[]): Letter[] => letters.map(l => ({ ...l, heavy: [], hair: [...l.hair, ...l.heavy.map(s => s.map((v, i) => i % 4 < 2 ? v : v / 1000))] }))
 
 /** How far the middle of a round edge is from the origin, given how far out it is at even steps all the way round. */
 export const middle = (edge: Float64Array): [number, number] => {
@@ -13,22 +20,22 @@ export const middle = (edge: Float64Array): [number, number] => {
     return [at(Math.cos), at(Math.sin)]
 }
 
-/** The hole and the outer edge of a ring, as the eye follows them. */
-export function edges(points: Iterable<[x: number, y: number]>, steps = 48) {
+/** The hole and the outer edge of a ring, as the eye follows them. `each` shows it every point. */
+export function edges(each: (see: (x: number, y: number) => void) => void, steps = 48) {
     const hole = new Float64Array(steps).fill(Infinity), rim = new Float64Array(steps)
-    for (const [x, y] of points) {
-        const i = Math.floor((Math.atan2(y, x) / TAU + 1) % 1 * steps), r = Math.hypot(x, y)
-        hole[i] = Math.min(hole[i]!, r)
-        rim[i] = Math.max(rim[i]!, r)
-    }
+    each((x, y) => {
+        const i = Math.floor((Math.atan2(y, x) / TAU + 1) % 1 * steps), r = Math.sqrt(x * x + y * y)
+        if (r < hole[i]!) hole[i] = r
+        if (r > rim[i]!) rim[i] = r
+    })
     return { hole, rim }
 }
 
-/** Every corner of the solid stitching. */
-function* corners(sewn: { geometry: THREE.BufferGeometry }[]): Generator<[number, number]> {
+/** Shows the edges of the solid stitching: both ends of every third row, which are a thread or less apart. Sweeps are too faint to count. */
+const corners = (sewn: { geometry: THREE.BufferGeometry }[]) => (see: (x: number, y: number) => void) => {
     for (const { geometry } of sewn) {
-        const p = geometry.getAttribute('position'), kin = geometry.getAttribute('aK')
-        for (let i = 0; i < p.count; i++) if (!kin.getX(i)) yield [p.getX(i), p.getY(i)]
+        const p = geometry.getAttribute('position').array, kin = geometry.getAttribute('aK').array
+        for (let i = 0; i < p.length / 3; i += i % 2 ? 5 : 1) if (!kin[2 * i]) see(p[3 * i]!, p[3 * i + 1]!)
     }
 }
 
@@ -36,8 +43,8 @@ function* corners(sewn: { geometry: THREE.BufferGeometry }[]): Generator<[number
 const twigs = (S: Settings) => S.font === 'trees' ? TRIPLE : RUNNING
 
 /** The name in nested rings. Built at radius 1, scaled so the furthest tip sits at `size` across. */
-function circle(S: Settings, field?: Field): THREE.Group {
-    const r = random(S.seed), group = new THREE.Group(), rings: ReturnType<typeof sew>[] = [], heights: number[] = [], start = r.u() * TAU
+function circle(S: Settings, field?: Field, making?: Product['making']): THREE.Group {
+    const r = random(S.seed), group = new THREE.Group(), rings: ReturnType<typeof sew>[] = [], heights: number[] = [], again: (() => ReturnType<typeof sew>)[] = [], start = r.u() * TAU
     let R = 1, c = [0, 0] as [number, number], unit = 0, repeat = 0, T = 0, reach = 0
     for (let k = 0; k < S.rings && R > S.hole; k++) {
         const n = k ? Math.max(1, Math.round(TAU * R / (repeat * unit * S.shrink ** k))) : S.phrases
@@ -55,22 +62,35 @@ function circle(S: Settings, field?: Field): THREE.Group {
         }
         const ring = sew(letters, place, T, r, twigs(S))
         rings.push(ring)
+        again.push(() => sew(single(letters), place, T, random(S.seed)))
         heights.push(5 * u)
         reach = Math.max(reach, ring.reach)
         const a = rad(S.shiftDir + k * S.shiftStep)
         c = [ox + S.shift * Math.cos(a), oy + S.shift * Math.sin(a)]
         R -= S.pitch * u
     }
-    // inner rings lie under outer ones
-    for (let k = rings.length - 1; k >= 0; k--) for (const m of threads(rings[k]!, T, S.dim ** k, field)) {
-        m.position.z = -k * S.depth * reach
-        group.add(m)
-    }
     // handwriting wanders, so the ring is centred on its hole and its rim, not on where the pen set out
     const box = new THREE.Box2(), k = S.size / 2 / reach, { hole, rim } = edges(corners(rings)), [a, b] = [middle(hole), middle(rim)]
     const mid = new THREE.Vector2(a[0] + b[0], a[1] + b[1]).multiplyScalar(Number.isFinite(a[0]) ? 0.5 : 0)
     for (const ring of rings) box.union(ring.box)
-    return centred(group, box, mid, k, heights)
+    // letters shrink ring by ring, until on the smallest size they are too small to fill with stitches
+    const least = making && Math.min(...Object.values(making.sizes)) * 10
+    const made = heights.map((h): Made => !making || h * k * least! >= SMALLEST[making.cloth] ? 'satin' : making.small)
+    // a ring is as dark as `dim` asks, or as near as there is thread for
+    const card = Object.entries(making?.shades?.card ?? {}), far = (tone: number, want: number) => Math.abs(Math.log(tone / want))
+    const spools = heights.map((_, i) => {
+        const want = S.shade * S.dim ** i
+        return card.reduce((a, b) => far(b[1], want) < far(a[1], want) ? b : a, card[0] ?? ['', want] as [string, number])
+    })
+    // inner rings lie under outer ones
+    for (let i = rings.length - 1; i >= 0; i--) for (const m of threads(made[i] === 'line' ? again[i]!() : rings[i]!, T, spools[i]![1] / S.shade, field, made[i] === 'print')) {
+        m.position.z = -i * S.depth * reach
+        group.add(m)
+    }
+    const placed = centred(group, box, mid, k, heights)
+    placed.userData.made = made
+    placed.userData.spools = spools.map(([name]) => name)
+    return placed
 }
 
 /** Scale a design to size with its visual middle at the origin. */
@@ -155,10 +175,10 @@ function trim(art: THREE.Group, { room, clear }: Product['making']) {
 /** The artwork a product carries, placed where its settings say. */
 export function artwork(S: Settings, field?: Field, making?: Product['making']): THREE.Group {
     const drawing = making?.drawings?.[S.art]
-    const g = drawing ? drawn(drawing, S, field) : S.art === 'circle' ? circle(S, field) : lines(S.art === 'name' ? ['stitch & ash'] : ['stitch', '& ash'], S, field)
+    const g = drawing ? drawn(drawing, S, field) : S.art === 'circle' ? circle(S, field, making) : lines(S.art === 'name' ? ['stitch & ash'] : ['stitch', '& ash'], S, field)
     g.name = 'artwork'
     // what Studio needs to frame, move and re-sew it without rebuilding the product; `box` is the solid stitching and
-    // `letters` the height of its small letters on each ring, in cm
+    // `letters` the height of its small letters on each ring, in cm, `made` how each ring is and `spools` its thread
     g.userData = { ...g.userData, field, size: S.size, high: S.high, scale: g.scale.x }
     g.position.set(S.artx, S.arty, 0)
     g.rotation.z = rad(S.arta)

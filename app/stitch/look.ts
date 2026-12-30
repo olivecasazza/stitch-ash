@@ -40,7 +40,7 @@ function balance(art: THREE.Group, size: number) {
         }
     }
     // overlapping slices, so it does not matter where they start
-    const slices = sectors.map((a, i) => a + sectors[(i + 1) % 48]!), mean = slices.reduce((sum, a) => sum + a, 0) / 48, { hole, rim } = edges(points)
+    const slices = sectors.map((a, i) => a + sectors[(i + 1) % 48]!), mean = slices.reduce((sum, a) => sum + a, 0) / 48, { hole, rim } = edges(see => points.forEach(([x, y]) => see(x, y)))
     return {
         // the hole and the rim, whichever is further from the middle
         off: Math.max(Math.hypot(...middle(hole)), Math.hypot(...middle(rim))) / size,

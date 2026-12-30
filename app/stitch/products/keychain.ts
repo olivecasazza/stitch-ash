@@ -23,7 +23,7 @@ export const keychain: Product = {
     title: 'Keychain',
     making: {
         cloth: 'twill', thread: 'Black, 60 weight, trilobal polyester', sizes: { 'One size': 1 },
-        room: (x, y) => Math.min(LONG / 2 - Math.abs(x), WIDE / 2 - Math.abs(y), Math.hypot(x - EYE, y) - 0.46), clear: 0.1,
+        room: (x, y) => Math.min(LONG / 2 - Math.abs(x), WIDE / 2 - Math.abs(y), Math.hypot(x - EYE, y) - 0.46), clear: 0.1, small: 'print',
         drawings: { 'trees': { ...trees, letter: 21 }, 'trees, sewn': { ...sewn, letter: 21 }, 'trees, large': { ...large, letter: 25 } },
     },
     * build(S) {

@@ -21,6 +21,12 @@ export interface Product {
         clear: number
         /** Pictures this product can carry instead of the name. Kept here so no other page has to load them. */
         drawings?: Partial<Record<Settings['art'], Drawing>>
+        /** The most the maker takes, across and up, in cm. */
+        largest?: [number, number]
+        /** The threads there are, by how much light each gives back, and how many one piece may use. Each ring takes the nearest. */
+        shades?: { card: Record<string, number>, most: number }
+        /** What becomes of a ring whose letters are too small to fill with stitches: printed under the rest, or sewn as a single line. */
+        small: 'print' | 'line'
     }
     /** Build the product flat on the table, in cm, back to front. Piece by piece, so a page can breathe in between. */
     build(S: Settings): Iterable<THREE.Object3D>

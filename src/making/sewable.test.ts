@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import * as THREE from "three";
+import { artwork } from "../../app/stitch/artwork.ts";
 import type { Letter } from "../../app/stitch/letters.ts";
 import { type Cloth } from "../../app/stitch/products/index.ts";
 import { measure } from "../../app/stitch/sewable.ts";
+import { NEUTRAL } from "../../app/stitch/settings.ts";
 import { flat, sew, threads } from "../../app/stitch/thread.ts";
 
 /** Upright bars 2 cm long, each `wide` mm across with `apart` mm between them. */
@@ -16,7 +18,7 @@ function bars(count: number, wide: number, apart: number, letter = 10) {
   return art;
 }
 const on = (cloth: Cloth, sizes: Record<string, number> = { one: 1 }, half = 50) =>
-  ({ cloth, thread: "", sizes, clear: 1, room: (x: number, y: number) => half - Math.max(Math.abs(x), Math.abs(y)) });
+  ({ cloth, thread: "", sizes, clear: 1, small: "print" as const, room: (x: number, y: number) => half - Math.max(Math.abs(x), Math.abs(y)) });
 const verdicts = (art: THREE.Group, making: ReturnType<typeof on>) => measure(art, making).findings.map(f => f.verdict).join(" ");
 
 test("bars and gaps wide enough for the cloth pass", () => {
@@ -35,8 +37,8 @@ test("letters too small for fleece are caught, though twill would hold them", ()
   assert.equal(verdicts(bars(4, 2, 2, 5), on("fleece")), "fix ok ok ok ok");
   assert.equal(verdicts(bars(4, 2, 2, 5), on("twill")), "ok ok ok ok ok");
 });
-test("three layers of thread in one place are caught, two are not", () => {
-  assert.equal(verdicts(bars(3, 3, -3), on("twill")), "ok ok ok fix ok");
+test("three layers of thread in one place are a job for whoever makes the stitch file, two are fine", () => {
+  assert.equal(verdicts(bars(3, 3, -3), on("twill")), "ok ok ok ask ok");
   assert.equal(verdicts(bars(2, 3, -3), on("twill")), "ok ok ok ok ok");
 });
 test("detail is judged on the smallest size", () => {
@@ -45,8 +47,21 @@ test("detail is judged on the smallest size", () => {
 test("running off the product is caught", () => {
   assert.equal(verdicts(bars(4, 2, 2), on("twill", { one: 1 }, 2.5)), "ok ok ok ok fix");
 });
+test("a design bigger than the maker takes is caught", () => {
+  const said = (across: number) => measure(bars(4, 4, 1), { ...on("twill"), largest: [across, 100] }).findings.find(f => f.say.includes("the maker takes"))!.verdict;
+  assert.equal(said(0.5), "fix");
+  assert.equal(said(100), "ok");
+});
 test("a design bigger than a machine's field, or sizes too far apart for one file, are questions for the supplier", () => {
   const { findings } = measure(bars(20, 20, 5), on("fleece", { S: 0.8, L: 1 }, 100));
   assert.deepEqual(findings.filter(f => f.verdict !== "ok").map(f => f.verdict), ["ask"]);
   assert.match(findings.at(-1)!.say, /2 stitch files/);
+});
+test("each ring is sewn in the nearest thread there is, and too many are caught", () => {
+  const making = (most: number) => ({ ...on("fleece"), shades: { card: { Light: 0.4, Mid: 0.1, Dark: 0.02 }, most } });
+  const S = { ...NEUTRAL, art: "circle" as const, rings: 3, shade: 0.35, dim: 0.25 }, art = artwork(S, undefined, making(2));
+  assert.deepEqual(art.userData.spools, ["Light", "Mid", "Dark"]);
+  const said = (most: number) => measure(art, making(most)).findings.find(f => f.say.startsWith("Thread"))!.verdict;
+  assert.equal(said(3), "ok");
+  assert.equal(said(2), "fix");
 });

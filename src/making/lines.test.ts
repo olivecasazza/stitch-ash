@@ -3,6 +3,8 @@ import { test } from "node:test";
 import * as THREE from "three";
 import { artwork } from "../../app/stitch/artwork.ts";
 import { fetchFont } from "../../app/stitch/letters.ts";
+import { products } from "../../app/stitch/products/index.ts";
+import { measure } from "../../app/stitch/sewable.ts";
 import { controls, NEUTRAL, type NumberKey, type Settings } from "../../app/stitch/settings.ts";
 
 const base: Settings = { ...NEUTRAL, art: "name", size: 12, high: 3, gap: -0.2, loose: 1, thread: 0.2, pitch: 5 };
@@ -30,4 +32,8 @@ test("trees go round in rings, at the size that was set", () => {
   assert.equal(letters.length, 3);
   const { x, y } = box.getSize(new THREE.Vector2());
   assert.ok(Math.max(x, y) <= 20.01 && Math.min(x, y) > 18, `${x} x ${y}`);
+});
+test("lines can be checked on a product with a card of threads", () => {
+  const S: Settings = { ...base, font: "trees", art: "stack", size: 30, high: 28 };
+  assert.ok(measure(artwork(S, undefined, products.hoodie.making), products.hoodie.making).findings.length);
 });

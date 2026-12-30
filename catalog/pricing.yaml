@@ -50,10 +50,10 @@ products:
   sku-001:
     # Embroidered and blackletter hoodies from small brands, read 2026-12-24.
     market: { low: 46.00, high: 149.00 }
-    current: contract
+    current: apliiq
     routes:
       contract:
-        title: Chosen blank, stitched by a US embroiderer
+        title: Chosen blank, six rings at 37 cm, stitched by a US embroiderer
         postage: { cost: 10.50, status: published } # USPS Ground Advantage, 2 lb, zone 5
         supplierCoversFaults: false
         costs:
@@ -61,18 +61,28 @@ products:
           - { name: Import duty at 52%, cost: 10.56, status: estimate }
           - { name: Freight from China, cost: 6.00, status: estimate }
           - { name: Freight to and from the embroiderer, cost: 3.00, status: estimate }
-          - { name: "Stitching, 71,000 at the 24-piece rate", cost: 31.46, status: estimate } # https://uscolorworks.com/embroidery-pricing: $5.84 for 10,000, then $0.42 per 1,000. Moving the hoop may cost more
+          - { name: "Stitching, 67,000 at the 24-piece rate", cost: 29.78, status: estimate } # https://uscolorworks.com/embroidery-pricing: $5.84 for 10,000, then $0.42 per 1,000. Moving the hoop may cost more
           - { name: Inspecting and packing, cost: 1.70, status: estimate } # 5 minutes at $20 an hour
           - { name: Mailer and card, cost: 1.50, status: estimate }
-      # One at a time, no stock, stitched on the back up to 34 cm wide: https://www.apliiq.com/custom/embroidery
+      # One at a time, no stock, up to 5 thread shades online: https://www.apliiq.com/custom/embroidery
       # Prices: https://help.apliiq.com/portal/en/kb/articles/understanding-apliiq-dropship-product-pricing
+      # XXL costs more, they do not say how much. VIP takes 20% off goods and stitching for about $30 to $40 a month
       apliiq:
-        title: Apliiq on demand, 10 oz Independent IND4000, three rings at 30 cm
-        postage: { cost: 11.80, status: estimate } # their 16 to 31.9 oz band. Over 32 oz it is 15.65: weigh the sample
+        title: Apliiq on demand, 12.5 oz Independent IND420XD, dropped shoulder, six rings at 34 cm
+        postage: { cost: 15.65, status: estimate } # their 32 to 47.9 oz band. Under 32 oz it is 11.80: weigh the sample
         supplierCoversFaults: true # their mistakes, reported within 30 days. Not sizing, and not fine detail that sews badly
         costs:
+          - { name: Hoodie IND420XD, cost: 38.95, status: published }
+          - { name: "Stitching, 64,000", cost: 29.60, status: estimate } # $10 for 15,000, then $0.40 per 1,000
+          - { name: Fulfilment fee, cost: 1.00, status: published }
+          - { name: "Digitizing, $11 over 10", cost: 1.10, status: published }
+      apliiqten: # its back takes 33 x 33 cm at most
+        title: The same at 33 cm on the 10 oz Independent IND4000
+        postage: { cost: 11.80, status: estimate }
+        supplierCoversFaults: true
+        costs:
           - { name: Hoodie IND4000, cost: 29.45, status: published }
-          - { name: "Stitching, 26,000", cost: 14.40, status: estimate } # $10 for 15,000, then $0.40 per 1,000
+          - { name: "Stitching, 61,000", cost: 28.40, status: estimate }
           - { name: Fulfilment fee, cost: 1.00, status: published }
           - { name: "Digitizing, $11 over 10", cost: 1.10, status: published }
       apliiqmid:
@@ -81,7 +91,7 @@ products:
         supplierCoversFaults: true
         costs:
           - { name: Hoodie SS4500, cost: 19.40, status: published }
-          - { name: "Stitching, 26,000", cost: 14.40, status: estimate }
+          - { name: "Stitching, 64,000", cost: 29.60, status: estimate }
           - { name: Fulfilment fee, cost: 1.00, status: published }
           - { name: "Digitizing, $11 over 10", cost: 1.10, status: published }
   sku-002:

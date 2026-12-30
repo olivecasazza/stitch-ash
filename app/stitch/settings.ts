@@ -29,7 +29,7 @@ const CONTROLS = [
     ['depth', 'Artwork', 'Layer gap', 0, 0.25, 0.001, 1],
     ['dim', 'Artwork', 'Inner rings darker', 0.5, 1, 0.005, 1],
 
-    ['shade', 'Thread', 'Brightness', 0.002, 0.8, 0.001],
+    ['shade', 'Thread', 'Brightness', 0.002, 0.8, 0.001, 1],
     ['sheen', 'Thread', 'Sheen', 0, 0.6, 0.005],
     ['gloss', 'Thread', 'Sheen tightness', 2, 120, 1],
     ['relief', 'Thread', 'Relief', 0, 3, 0.01],
