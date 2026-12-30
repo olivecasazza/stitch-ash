@@ -50,9 +50,9 @@ function balance(art: THREE.Group, size: number) {
     }
 }
 
-/** Is it still our ring? Nothing to say about a single line of lettering. `placed` is false behind the page, where there is nothing to be centred on. */
+/** Is it still our ring? Nothing to say about a single line of lettering, or one grown from trees. `placed` is false behind the page, where there is nothing to be centred on. */
 export function look(art: THREE.Group, S: Settings, placed = true): Finding[] {
-    if (S.art !== 'circle') return []
+    if (S.art !== 'circle' || S.font !== 'pen') return []
     const broken = Object.entries(RING).filter(([key, [, from, to]]) => S[key as NumberKey] < from || S[key as NumberKey] > to)
     const { off, lean, uneven } = balance(art, S.size), pct = (n: number) => `${(n * 100).toFixed(1)}%`
     const judge = (ok: boolean, say: string): Finding => ({ verdict: ok ? 'ok' : 'fix', say })

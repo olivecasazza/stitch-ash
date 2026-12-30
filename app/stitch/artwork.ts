@@ -1,9 +1,9 @@
 import * as THREE from 'three'
-import { random, write, type Letter, type Random, type Stroke } from './letters'
+import { decode, random, write, type Letter, type Random, type Stroke } from './letters'
 import type { Field } from './material'
 import type { Cloth, Product } from './products'
 import type { Settings } from './settings'
-import { flat, sew, threads, type Place } from './thread'
+import { flat, RUNNING, sew, threads, TRIPLE, type Place } from './thread'
 
 const TAU = Math.PI * 2, rad = THREE.MathUtils.degToRad
 
@@ -39,6 +39,9 @@ const corners = (sewn: { geometry: THREE.BufferGeometry }[]) => (see: (x: number
     }
 }
 
+/** The pen's sweeps are a single running line; a tree's twigs are sewn over three times. */
+const twigs = (S: Settings) => S.font === 'trees' ? TRIPLE : RUNNING
+
 /** The name in nested rings. Built at radius 1, scaled so the furthest tip sits at `size` across. */
 function circle(S: Settings, field?: Field, making?: Product['making']): THREE.Group {
     const r = random(S.seed), group = new THREE.Group(), rings: ReturnType<typeof sew>[] = [], heights: number[] = [], again: (() => ReturnType<typeof sew>)[] = [], start = r.u() * TAU
@@ -57,7 +60,7 @@ function circle(S: Settings, field?: Field, making?: Product['making']): THREE.G
             const t0 = th + x * u / radius, rr = radius + y * u, s = Math.sin(t0), q = Math.cos(t0), t = t0 + dx * u / radius
             return [ox + (s * rr + q * dx * u) * (1 - b) + Math.sin(t) * rr * b, oy + (q * rr - s * dx * u) * (1 - b) + Math.cos(t) * rr * b]
         }
-        const ring = sew(letters, place, T, r)
+        const ring = sew(letters, place, T, r, twigs(S))
         rings.push(ring)
         again.push(() => sew(single(letters), place, T, random(S.seed)))
         heights.push(5 * u)
@@ -100,22 +103,56 @@ function centred(group: THREE.Group, box: THREE.Box2, mid: THREE.Vector2, k: num
     return placed
 }
 
-/** The name on one line, or stacked over two. `size` is its full width. */
+/** Lines written with letters `width` wide, set one above the other, and the size of their solid strokes. */
+function set(rows: string[], S: Settings, width: number) {
+    const r = random(S.seed), written = rows.map(t => write(t, { ...S, width }, r, true)), widest = Math.max(...written.map(w => w.width))
+    const box = new THREE.Box2(), v = new THREE.Vector2()
+    const placed = written.map(({ letters, width }, i) => letters.map(l => ({ ...l, x: l.x + (widest - width) / 2, lift: l.lift - i * S.pitch * 2 })))
+    for (const { x, lift, heavy } of placed.flat()) for (const s of heavy) for (let i = 0; i < s.length; i += 4) {
+        for (const e of [1, -1]) box.expandByPoint(v.set(x + s[i]! + e * s[i + 2]!, lift + s[i + 1]! + e * s[i + 3]!))
+    }
+    return { r, placed, size: box.getSize(new THREE.Vector2()) }
+}
+
+/**
+ * The name on one line, or stacked over two, `size` wide and `high` high. Spacing and weight change the letters within
+ * that: they are written narrower or wider until the line fits, so the strokes keep their weight.
+ */
 function lines(rows: string[], S: Settings, field?: Field): THREE.Group {
-    const r = random(S.seed), group = new THREE.Group()
-    const written = rows.map(t => write(t, S, r, true)), widest = Math.max(...written.map(w => w.width)), T = S.thread / 10 / (S.size / widest)
-    const box = new THREE.Box2(), sewn = written.map(({ letters, width }, i) => {
-        const place: Place = (x, dx, y) => flat(x + (widest - width) / 2, dx, y - i * S.pitch * 2)
-        return sew(letters, place, T, r)
-    })
-    for (const s of sewn) {
+    let least = 0.3, most = 6, fitted = set(rows, S, 1)
+    for (let i = 0; i < 14; i++) {
+        const width = Math.sqrt(least * most)
+        fitted = set(rows, S, width)
+        if (fitted.size.x / fitted.size.y < S.size / S.high) least = width
+        else most = width
+    }
+    const { r, placed, size } = fitted, k = S.high / size.y, T = S.thread / 10 / k, group = new THREE.Group(), box = new THREE.Box2()
+    const last = S.size / k / size.x // what letters at their narrowest or widest still leave over
+    for (const letters of placed) {
+        const s = sew(letters, (x, dx, y) => [(x + dx) * last, y], T, r, twigs(S))
         box.union(s.box)
         group.add(...threads(s, T, 1, field))
     }
     // up and down, the eye goes by the small letters as much as by the few tall stems above them
-    const small = (5 - (written.length - 1) * S.pitch * 2) / 2, mid = box.getCenter(new THREE.Vector2())
+    const small = (5 - (rows.length - 1) * S.pitch * 2) / 2, mid = box.getCenter(new THREE.Vector2())
     mid.y = (mid.y + small) / 2
-    return centred(group, box, mid, S.size / (box.max.x - box.min.x), [5])
+    return centred(group, box, mid, k, [5])
+}
+
+/** Artwork traced by studio/pen/trees.py: strokes in hundredths of a millimetre around its middle; its size and the letters it spells in mm. */
+export interface Drawing { width: number, height: number, letter: number, black: number[][], grey: number[][], running?: number[][], triple?: number[][] }
+/** How much more light grey thread gives back than black. */
+const GREY = 3
+
+/** A picture sewn stroke by stroke, grey behind black. `size` is its full width. */
+function drawn({ width, height, letter, black, grey, running = [], triple = [] }: Drawing, S: Settings, field?: Field): THREE.Group {
+    const r = random(S.seed), group = new THREE.Group(), T = S.thread / (S.size * 10 / width), far = new THREE.Vector2(width / 2, height / 2)
+    const layers = [
+        [loose(grey.map(decode), false), GREY, RUNNING], [loose(running.map(decode), true), 1, RUNNING],
+        [loose(triple.map(decode), true), 1, TRIPLE], [loose(black.map(decode), false), 1, RUNNING],
+    ] as const
+    for (const [strokes, dim, line] of layers) if (strokes.some(s => s.heavy.length + s.hair.length)) group.add(...threads(sew(strokes, flat, T, r, line), T, dim, field))
+    return centred(group, new THREE.Box2(far.clone().negate(), far), new THREE.Vector2(), S.size / width, [letter])
 }
 
 /** Leave out the sweeps that would run off the product. The letters stay: Studio says when those do not fit. */
@@ -137,11 +174,12 @@ function trim(art: THREE.Group, { room, clear }: Product['making']) {
 
 /** The artwork a product carries, placed where its settings say. */
 export function artwork(S: Settings, field?: Field, making?: Product['making']): THREE.Group {
-    const g = S.art === 'circle' ? circle(S, field, making) : lines(S.art === 'name' ? ['stitch & ash'] : ['stitch', '& ash'], S, field)
+    const drawing = making?.drawings?.[S.art]
+    const g = drawing ? drawn(drawing, S, field) : S.art === 'circle' ? circle(S, field, making) : lines(S.art === 'name' ? ['stitch & ash'] : ['stitch', '& ash'], S, field)
     g.name = 'artwork'
     // what Studio needs to frame, move and re-sew it without rebuilding the product; `box` is the solid stitching and
     // `letters` the height of its small letters on each ring, in cm, `made` how each ring is and `spools` its thread
-    g.userData = { ...g.userData, field, size: S.size, scale: g.scale.x }
+    g.userData = { ...g.userData, field, size: S.size, high: S.high, scale: g.scale.x }
     g.position.set(S.artx, S.arty, 0)
     g.rotation.z = rad(S.arta)
     if (making) trim(g, making)

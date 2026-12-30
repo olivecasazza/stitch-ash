@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { SMALLEST, type Made } from './artwork'
 import type { Cloth, Product } from './products'
+import { TRIPLE } from './thread'
 
 /**
  * Can it be sewn? Measures the stitching itself, in millimetres, in every size the product comes in.
@@ -137,7 +138,7 @@ export function measure(art: THREE.Group, making: Product['making'], limit = LIM
         for (let i = 0; i < idx.length; i += 6) { // from the middle of one pair of edge points to the middle of the next
             const a = idx[i]! * 2, c = idx[i + 2]! * 2
             const long = Math.hypot(at[c]! + at[c + 2]! - at[a]! - at[a + 2]!, at[c + 1]! + at[c + 3]! - at[a + 1]! - at[a + 3]!) / 2
-            if (kin[a]) line += long
+            if (kin[a]) line += long * (kin[a] === TRIPLE ? 3 : 1)
             else column += long
         }
     }
@@ -184,8 +185,9 @@ export function measure(art: THREE.Group, making: Product['making'], limit = LIM
         const [w, h] = whole.getSize(new THREE.Vector2()).multiplyScalar(most).toArray(), fits = w <= largest[0] && h <= largest[1]
         findings.push(judge(fits, `${w.toFixed(1)} x ${h.toFixed(1)} cm, the maker takes ${largest.join(' x ')}`, 'Turn it, or make it smaller'))
     }
-    if (shades) {
-        const spools = art.userData.spools as string[], used = new Set(spools).size
+    const spools = art.userData.spools as string[] | undefined // only rings differ in thread
+    if (shades && spools) {
+        const used = new Set(spools).size
         findings.push(judge(used <= shades.most, used > 1 ? `Thread, from the outside in: ${spools.join(', ')}` : `Thread: ${spools[0]}, every ring`, `That is ${used}, and the maker takes ${shades.most}`))
     }
     // too fine for a needle is not always too fine for a loom

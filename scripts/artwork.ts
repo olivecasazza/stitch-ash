@@ -4,6 +4,7 @@
 // shape the strokes that cross would run together, and nobody could tell the letters apart.
 import { readFile, writeFile } from "node:fs/promises";
 import { artwork } from "../app/stitch/artwork.ts";
+import { fetchFont } from "../app/stitch/letters.ts";
 import { products, type Model } from "../app/stitch/products/index.ts";
 import { stitching } from "../app/stitch/sewable.ts";
 import { NEUTRAL } from "../app/stitch/settings.ts";
@@ -11,6 +12,7 @@ import { NEUTRAL } from "../app/stitch/settings.ts";
 const [id, file] = process.argv.slice(2);
 if (!id || !(id in products) || !file) throw new Error(`expected a product and a file, like "hoodie hoodie.svg". Products: ${Object.keys(products).join(", ")}`);
 const settings = { ...NEUTRAL, ...JSON.parse(await readFile(`studio/presets/${id}.json`, "utf8")) };
+await fetchFont(settings.font);
 const art = artwork(settings, undefined, products[id as Model].making), turn = art.rotation.z, cos = Math.cos(turn) * 10, sin = Math.sin(turn) * 10;
 
 let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;

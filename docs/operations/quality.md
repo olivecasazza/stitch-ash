@@ -26,7 +26,7 @@ Copy, fill in, send with the order. Tolerances are suggestions to agree with the
 
 | Keychain | Spec | Allowed |
 | --- | --- | --- |
-| Size | 14 x 3.2 cm | 2 mm |
+| Size | 14 x 4.8 cm | 2 mm |
 | Sides stitched | Both | |
 | Ring | Split ring, closed, no sharp end | None |
 | Pull test | Holds 5 kg for 10 seconds | None |
