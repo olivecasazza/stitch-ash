@@ -26,6 +26,6 @@ To add a product: write `../app/stitch/products/<name>.ts`, saying in `making` w
 
 These are renderings, not photographs. Wherever the shop shows one it says so.
 
-The letters come from the pen program in `pen/`; see `pen/letters.py` to write new ones.
+**Letters** come in two fonts, *Pen* and *Trees*, chosen under *Lettering*. Either can be set on one line, on two, or in rings, and every slider works on both. The pen's come from `pen/letters.py`. The trees are letter-shaped gaps with bare trees grown round them by `pen/treefont.py`. The keychain's *Trees, as drawn*, *to be sewn* and *larger* are finished drawings, not lettering, so the Lettering sliders do not touch them. `pen/trees.py` traces those.
 
 The pictures in `public/renders/` are drawn by `pnpm pictures` in the repository root, as 1400 px WebP. The shop shows them until its live view is ready. Run it again when a preset or the renderer changes: it also [checks that they look stitched](../docs/operations/quality.md#do-the-pictures-look-stitched). Those in `thumb/` are 640 px, lit with the pointer over the product.

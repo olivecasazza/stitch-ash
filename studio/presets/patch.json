@@ -1,5 +1,6 @@
 {
   "art": "circle",
+  "font": "pen",
   "width": 0.82,
   "gap": -0.66,
   "space": 0,
@@ -10,6 +11,7 @@
   "flourish": 0.8,
   "seed": 443,
   "size": 8,
+  "high": 2.0,
   "artx": 0,
   "arty": 0,
   "arta": 0,

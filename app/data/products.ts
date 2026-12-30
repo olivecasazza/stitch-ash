@@ -67,15 +67,15 @@ export const PRODUCTS: StaticProduct[] = [
         price: 15,
         details: [
             { label: 'Material', lines: ['Black twill.', 'Corded edge.', 'Metal split ring.'] },
-            { label: 'Size', lines: ['14 × 3 cm.'] },
+            { label: 'Size', lines: ['14 × 4.8 cm.'] },
             { label: 'Embroidery', lines: ['Black thread on black.'] },
             { label: 'Care', lines: ['Spot clean only.'] },
             { label: 'Shipping & Returns', lines: ['Tracked shipping.', 'No returns. Faulty or wrong items replaced.'] },
         ],
         sizes: [{ label: 'One size', value: 'one-size' }],
         renders: [
-            { src: '/renders/keychain.webp', thumb: '/renders/thumb/keychain.webp', alt: 'Black flight-tag keychain, stitch & ash in black thread, metal split ring' },
-            { src: '/renders/keychain-close.webp', thumb: '/renders/thumb/keychain-close.webp', alt: 'The eyelet, ring and lettering up close', view: { frame: 7, panx: 3.8, pany: 0.3 } },
+            { src: '/renders/keychain.webp', thumb: '/renders/thumb/keychain.webp', alt: 'Black flight-tag keychain, bare winter trees in black thread with stitch & ash in the gaps between them, metal split ring' },
+            { src: '/renders/keychain-close.webp', thumb: '/renders/thumb/keychain-close.webp', alt: 'The stitched branches up close', view: { frame: 6, panx: -1, pany: 0 } },
         ],
         model: 'keychain',
     },

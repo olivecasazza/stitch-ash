@@ -4,6 +4,7 @@
 // Without that, strokes in one thread run together and nobody can tell the letters apart.
 import { readFile, writeFile } from "node:fs/promises";
 import { artwork } from "../app/stitch/artwork.ts";
+import { fetchFont } from "../app/stitch/letters.ts";
 import { products, type Model } from "../app/stitch/products/index.ts";
 import { LIMITS, stitching } from "../app/stitch/sewable.ts";
 import { NEUTRAL } from "../app/stitch/settings.ts";
@@ -14,6 +15,7 @@ const { making } = products[id as Model];
 /** Cloth left showing round a stroke, in mm: what stitches will not close over. Where the design is also printed, a fine line does it. */
 const gap = making.small === "print" ? 0.2 : LIMITS[making.cloth].gap;
 const settings = { ...NEUTRAL, ...JSON.parse(await readFile(`studio/presets/${id}.json`, "utf8")) };
+await fetchFont(settings.font);
 const art = artwork(settings, undefined, making), turn = art.rotation.z, cos = Math.cos(turn) * 10, sin = Math.sin(turn) * 10;
 
 let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;

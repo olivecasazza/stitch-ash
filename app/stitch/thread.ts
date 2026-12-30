@@ -8,10 +8,14 @@ export const flat: Place = (x, dx, y) => [x + dx, y]
 
 export interface Sewn { geometry: THREE.BufferGeometry, box: THREE.Box2, reach: number }
 
-/** A stroke laid on the sewing surface: middle, half width and direction at each point, and how far one edge runs ahead of the other. */
-interface Laid { n: number, hair: 0 | 1, id: number, off: number, rows: number, M: Float64Array, N: Float64Array, dir: Float64Array, along: Float64Array, lean: Float64Array }
+/** How a line too fine for satin is sewn: once over, which shows as dashes, or three times, which closes them up. */
+export const RUNNING = 1, TRIPLE = 2
+type Line = typeof RUNNING | typeof TRIPLE
 
-function lay({ x, lift }: Letter, s: Stroke, hair: 0 | 1, place: Place, T: number, r: Random): Laid | undefined {
+/** A stroke laid on the sewing surface: middle, half width and direction at each point, and how far one edge runs ahead of the other. */
+interface Laid { n: number, hair: 0 | Line, id: number, off: number, rows: number, M: Float64Array, N: Float64Array, dir: Float64Array, along: Float64Array, lean: Float64Array }
+
+function lay({ x, lift }: Letter, s: Stroke, hair: 0 | Line, place: Place, T: number, r: Random): Laid | undefined {
     const n = s.length / 4
     if (n < 2) return
     const M = new Float64Array(2 * n), N = new Float64Array(2 * n), dir = new Float64Array(2 * n), along = new Float64Array(n), lean = new Float64Array(n)
@@ -49,17 +53,17 @@ function lay({ x, lift }: Letter, s: Stroke, hair: 0 | 1, place: Place, T: numbe
 const cuts = (lean: Float64Array, i: number, T: number) => Math.min(12, Math.max(1, Math.ceil(Math.abs(lean[i + 1]! - lean[i]!) * 2 / T)))
 
 /** Sew strokes into ribbons of geometry. T is the thread's width in the units `place` returns. */
-export function sew(letters: Letter[], place: Place, T: number, r: Random): Sewn {
+export function sew(letters: Letter[], place: Place, T: number, r: Random, line: Line = RUNNING): Sewn {
     const laid: Laid[] = []
     let rows = 0
-    const add = (it: Letter, s: Stroke, hair: 0 | 1) => {
+    const add = (it: Letter, s: Stroke, hair: 0 | Line) => {
         const one = lay(it, s, hair, place, T, r)
         if (!one) return
         laid.push(one)
         rows += one.rows
     }
     for (const it of letters) {
-        for (const s of it.hair) add(it, s, 1)
+        for (const s of it.hair) add(it, s, line)
         for (const s of it.heavy) add(it, s, 0)
     }
     // two points to a row, one at each edge. Studio does this at every step of a slider, so nothing here is made per point
@@ -144,7 +148,7 @@ const FRAG = /* glsl */`
 uniform float uThread, uDim, uPass, uPrint;
 varying vec2 vT, vW, vPack; varying vec3 vP, vUV; varying float vThread; flat varying vec2 vK;
 void main() {
-    float u = vUV.x, au = abs(u), fu = fwidth(u), run = step(.5, vK.x);
+    float u = vUV.x, au = abs(u), fu = fwidth(u), run = step(.5, vK.x), triple = step(1.5, vK.x);
     vec2 t = normalize(vT), p = vec2(-t.y, t.x);
     float cols = max(vW.x, 1e-5) / vThread, ph = (vUV.y + u * vUV.z) / vThread;
     // drawn thicker than it is: its frayed ends stay true to size, and it rounds less so the letters keep their light
@@ -171,13 +175,13 @@ void main() {
         // silhouette: the pen stroke, each thread ending a hair short of the edge at its own place
         float edge = max(1. - fray * h * fine * (1. - run) / max(cols / (1. - grown * .85), .8), .4), dash = fract(q / 3.4);
         float a = w * (1. - smoothstep(edge - fu * 1.5, edge, au));
-        a *= mix(1., smoothstep(0., .04, dash) * (1. - smoothstep(.8, .84, dash)), run * fine);
+        a *= mix(1., smoothstep(0., .04, dash) * (1. - smoothstep(.8, .84, dash)), run * (1. - triple) * fine);
         cover += a;
         if (uPass > .5) continue;
         // satin: round threads side by side along the stroke, the column rounding over where the needle dives at its edges
         vec2 tilt = t * f * 2. * ridge * fine + column + p * sin(6.2832 * (ply + f * 1.2 + h * 9.)) * plied * fine;
-        // running stitch: one round thread lying along the line
-        tilt = mix(tilt, dome * 1.5 + t * (smoothstep(.6, .84, dash) - (1. - smoothstep(0., .2, dash))) * relief * fine, run);
+        // running stitch: one round thread lying along the line. Sewn three times, its passes fill each other's dips
+        tilt = mix(tilt, dome * 1.5 + t * (smoothstep(.6, .84, dash) - (1. - smoothstep(0., .2, dash))) * relief * (1. - .8 * triple) * fine, run);
         vec3 N = normalize(vec3(tilt - bend, 1.)), F = vec3(mix(p, t, run), 0.);
         F = normalize(F - N * dot(N, F));                                  // the way the fibres run
         // each thread is round: it catches the lamp along its own back and goes dark where it meets the next. Without
