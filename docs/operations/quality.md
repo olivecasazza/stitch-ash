@@ -80,6 +80,7 @@ It measures the stitching itself. The hoodie design is one size on every hoodie,
 | Smallest gap | 0.7 mm | 1 mm | [0.5 to 1 mm](https://www.piworld.com/post/embroidery-digitizing-tips-on-creating-designs-with-letters/all) |
 | Layers of thread in one place | 2 | 2 | Our choice. More breaks needles. Not a fault in the design: whoever makes the stitch file [removes what is hidden underneath](https://docs.wilcom.com/embroiderystudio/27/en/OnlineHelp/Summary/summary_-_special/summary_-_special-23.htm) |
 | Room to seams and edges | 1 mm | 15 mm | A guess. Ask |
+| Edges lying on another stroke in the same thread | 20% | 20% | Our choice. Lettering that reads easily has 5 to 8%. The rings have 35 to 46% |
 
 - **FIX** means it is not ready. Up to 2% of the lettering may break a limit, because pen strokes end in points. That 2% is our choice too.
 - **ask** means only the supplier can say. Put it in the message.
@@ -91,6 +92,8 @@ It measures the stitching itself. The hoodie design is one size on every hoodie,
 - **Patch: printed.** The whole design is printed on the cloth and the outer rings are stitched over it. [Makers offer print and stitching on one patch](https://www.pandapatches.com/custom-sublimation-patch-with-embroidery-why-choose-that). Printed words read [down to 2 mm](https://www.pandapatches.com/custom-printed-patches-when-to-choose-print-over-embroidery); smaller rings come out as texture. This kind of ink cannot print light on dark, so the cloth is white and the black is printed too.
 - **Hoodie: a single line.** One thread follows the pen instead of filling the letter, as embroiderers do for [text too small to fill](https://digitemb.com/university/learn/paths/handle-small-text-caps-puff-applique-and-jacket-backs). How it reads on fleece needs a sample.
 
+**Letters that run together.** In one thread, a stroke disappears where it lies on another. The rings overlap on purpose, so `pnpm sewable` says *ask*, not FIX. The answer is to leave cloth between the strokes, which `pnpm artwork` does: 1 mm on the hoodie, because fleece closes over less. That keeps 81% of the stitching and leaves 2% too thin to sew. On the patch the print underneath draws the edges. Whether it reads is for a sewn sample to say.
+
 **Thread colour:** one dark grey, the same on every ring (Olive, 2026-12-29). The light on the stitches does the rest. For the hoodie, *Brightness* and *Inner rings darker* in Studio pick the nearest of [Apliiq's threads](https://help.apliiq.com/portal/en/kb/articles/custom-embroidery-thread-colors) for each ring, and the check names them. They take [up to 5 online](https://help.apliiq.com/portal/en/kb/articles/how-to-prepare-artwork-for-custom-embroidery). How bright each looks is measured off their photo, where Dark Grey and Black are close, so see real thread before ordering.
 
 **Woven patches** are made on a loom, two to four times finer than embroidery: [letters from 2 mm, lines from 0.5 mm](https://www.pandapatches.com/patch-manufacturability-specs). They are flat. The check says when one would hold what embroidery cannot.
@@ -98,6 +101,17 @@ It measures the stitching itself. The hoodie design is one size on every hoodie,
 Long thin sweeps are sewn as a single running line, so they are not held to the thinnest line. Any that would run off the product are left out.
 
 On fleece, ask for: cut-away backing, a film on top so stitches do not sink, and a first layer of stitches underneath. Large rings pull the fabric inward, so ask them to stitch from the centre out.
+
+## Do the pictures look stitched?
+
+```sh
+pnpm pictures           # draws every product picture into public/renders, and checks them
+pnpm pictures --check   # only checks
+```
+
+Run it after any change to the renderer, a preset or a close-up. It measures how much of the stitching in each close-up shows single threads, on an ordinary and a sharp screen. Under 40% fails. The close-up Olive called a smooth raised surface (2026-12-30) scores 9 to 16%, one full of specks 29 to 33%, and the good ones 52 to 93%.
+
+Buildbot runs the check on every pull request, so a picture like that cannot reach the shop. It does not judge taste: look at them as well.
 
 ## Faults
 
