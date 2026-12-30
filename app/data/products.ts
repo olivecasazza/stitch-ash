@@ -57,7 +57,7 @@ export const PRODUCTS: StaticProduct[] = [
         sizes: [{ label: 'S', value: 'S' }, { label: 'M', value: 'M' }, { label: 'L', value: 'L' }, { label: 'XL', value: 'XL' }, { label: 'XXL', value: 'XXL' }],
         renders: [
             { src: '/renders/hoodie.webp', thumb: '/renders/thumb/hoodie.webp', alt: 'Black hoodie from the back, a circle of dark grey stitched lettering' },
-            { src: '/renders/hoodie-close.webp', thumb: '/renders/thumb/hoodie-close.webp', alt: 'The stitched letters up close', view: { frame: 17.5, panx: -7.8, pany: 7.5 } },
+            { src: '/renders/hoodie-close.webp', thumb: '/renders/thumb/hoodie-close.webp', alt: 'The stitched letters up close', view: { frame: 9, panx: -9.5, pany: 10, bold: 4.5 } },
         ],
         model: 'hoodie',
     },
@@ -94,7 +94,7 @@ export const PRODUCTS: StaticProduct[] = [
         sizes: [{ label: 'One size', value: 'one-size' }],
         renders: [
             { src: '/renders/patch.webp', thumb: '/renders/thumb/patch.webp', alt: 'Round black patch, stitch & ash in rings of dark grey thread' },
-            { src: '/renders/patch-close.webp', thumb: '/renders/thumb/patch-close.webp', alt: 'The stitched letters up close', view: { frame: 4.6, panx: -1.9, pany: 1.9 } },
+            { src: '/renders/patch-close.webp', thumb: '/renders/thumb/patch-close.webp', alt: 'The stitched letters up close', view: { frame: 4.6, panx: -1.9, pany: 1.9, bold: 4.5 } },
         ],
         model: 'patch',
     },

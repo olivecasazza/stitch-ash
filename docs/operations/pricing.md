@@ -6,6 +6,7 @@ How to set, check and change a price here. The arithmetic is done by `pnpm prici
 
 - A price has to cover one item sold alone, in the post, including the ones that go wrong. If it only works in a big order, it does not work.
 - The target is profit of 50% to 100% on top of real cost (Olive, 2026-12-24).
+- The dearest product makes the least (Olive, 2026-12-30). The hoodie may stay under 50%, and `pnpm pricing` will still say TOO LOW. It must stay above zero in a bad stretch: one hoodie gone wrong costs more than a dozen keychains earn.
 - "Profit on cost" and "margin" are different numbers. 50% on cost is a 33% margin. 100% on cost is a 50% margin.
 - On a small item the supplier's price is only about a third of the real cost. Postage is the biggest part.
 - Nobody changes a live price without Olive saying yes to the number.
@@ -230,7 +231,7 @@ Judging whether a price is wrong takes numbers. With under 100 product-page visi
 ## Open questions for Olive
 
 1. **Send patches by envelope?** Then $11 plus $2 postage reaches 50%. Making the patch 8.8 cm instead of 9 also drops it to the supplier's next size down and saves about 50¢ each.
-2. **Which hoodie?** The blank you like at $110 needs factory embroidery at about $9. Settled by a quote, when Olive is ready to ask for one.
+2. **What does the hoodie cost?** It is the 12.5 oz from Apliiq (Olive, 2026-12-30). At $110 it makes 19% on cost, against 50% and more on the small things, which fits the rule above. Below about $108 a bad stretch loses money, unless the customer pays the postage or VIP takes 20% off.
 3. **How big is the back design?** 34 cm wide on every size (Olive, 2026-12-29), unless a cheaper way to go bigger turns up.
 4. **What is an hour of your time worth?** $20 is assumed.
 
