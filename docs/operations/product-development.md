@@ -35,7 +35,7 @@ From an idea to something on sale, and off sale again.
 
 ## From drawing to thread
 
-**Send the digitizer:** the design as SVG, plus a PNG at real size with a ruler in it, finished size in mm, fabric, thread numbers, and a photo of stitching you like. Not a screenshot of the lit 3D picture. They will try to stitch the shadows.
+**Send the digitizer:** the design as SVG (`pnpm artwork hoodie hoodie.svg` writes it at real size), plus a PNG at real size with a ruler in it, finished size in mm, fabric, thread numbers, and a photo of stitching you like. Not a screenshot of the lit 3D picture. They will try to stitch the shadows.
 
 **Ask for:** the stitch count, a picture of the stitch plan, the DST file and the working file, and a photo of the sew-out.
 
@@ -57,6 +57,8 @@ From an idea to something on sale, and off sale again.
 **Thread colour:** buy a real thread card. Screens lie, and dark greys lie most. Put strands on the actual fleece, by a window and under a lamp. **Olive chose one dark grey thread on 2026-12-29**, the same on every ring, for the hoodie and the patch. The keychain is still black on black. Both show mostly when light catches them, so ask for a shiny thread (rayon or trilobal polyester), not a matt one, and see it sewn before ordering. The pictures draw thread thicker than life, so it can be seen at all, and how much it shines is a guess until a sample.
 
 ## Choose a blank
+
+**The hoodie is the 12.5 oz Independent IND420XD from Apliiq** (Olive, 2026-12-30): 420 gsm, oversized, dropped shoulder, 65 cm across in L. It is the one drawn on the site and in Studio. The 10 oz IND4000 takes 33 cm at most, and the 8.5 oz SS4500 is the cheapest. Changing it changes the product page.
 
 Buy two or three, one size, and score them blind:
 
@@ -120,8 +122,7 @@ Up to five in the first year. Each new one costs a sample, a set-up, photos, sto
 
 ## Open questions for Olive
 
-1. **Which hoodie?** Apliiq stitches on its own. The 12.5 oz IND420XD is the closest to the chosen blank, and the one drawn on the site and in Studio: 420 gsm, oversized, dropped shoulder, 65 cm across in L. The 10 oz IND4000 takes 33 cm at most. The 8.5 oz SS4500 is the cheapest. The shop gives the weight, fibre and fit of the first, so choosing another changes the page. Profit for each is in [pricing.md](pricing.md).
-2. **Which product first?** Recommended: the keychain. Lowest cost, no sizes, easiest to post, and it teaches you every step.
+1. **Which product first?** Recommended: the keychain. Lowest cost, no sizes, easiest to post, and it teaches you every step.
 
 ## Sources checked
 

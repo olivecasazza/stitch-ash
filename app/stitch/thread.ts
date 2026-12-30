@@ -153,6 +153,8 @@ void main() {
     // they are gone. So they do where a turn fans them wide apart, which would stand out as dark specks
     float per = max(vPack.y * sqrt(.5 * (dot(dFdx(vP.xy), dFdx(vP.xy)) + dot(dFdy(vP.xy), dFdy(vP.xy)))), length(vec2(dFdx(ph), dFdy(ph))));
     float fine = clamp(2. - per * 4., 0., 1.) * smoothstep(.35, .75, vPack.x);
+    // where they melt among threads that do show, the piece keeps their average light, or it would flash like metal
+    float melted = clamp(2. - uPixel * vPack.y / max(vPack.x, 1e-4) * 4., 0., 1.) / 3.;
     vec2 dome = p * vW.y * u * relief, bend = slope(vP.xy), column = dome * (exp(-(1. - au) * cols / 1.3) + .3);
     // the twist of the strand itself, only where there are pixels enough to draw it
     float ply = u * cols * 1.1, plied = twist * relief * (1. - smoothstep(.1, .2, fwidth(ply)));
@@ -173,13 +175,15 @@ void main() {
         cover += a;
         if (uPass > .5) continue;
         // satin: round threads side by side along the stroke, the column rounding over where the needle dives at its edges
-        vec2 tilt = t * f * 2. * ridge * fine + column + p * sin(6.2832 * (ply + h * 9.)) * plied * fine;
+        vec2 tilt = t * f * 2. * ridge * fine + column + p * sin(6.2832 * (ply + f * 1.2 + h * 9.)) * plied * fine;
         // running stitch: one round thread lying along the line
         tilt = mix(tilt, dome * 1.5 + t * (smoothstep(.6, .84, dash) - (1. - smoothstep(0., .2, dash))) * relief * fine, run);
         vec3 N = normalize(vec3(tilt - bend, 1.)), F = vec3(mix(p, t, run), 0.);
         F = normalize(F - N * dot(N, F));                                  // the way the fibres run
-        float fh = dot(F, H), groove = 1. - .55 * fine * (1. - run) * pow(abs(f) * 2., 2.5);
-        float shine = pow(max(1. - fh * fh, 0.), gloss) * smoothstep(-.1 - soft, .35, dot(N, L));   // thread shines across its fibres
+        // each thread is round: it catches the lamp along its own back and goes dark where it meets the next. Without
+        // this the shine runs across all of them as one sheet, and stitching looks like moulded plastic
+        float fh = dot(F, H), side_ = mix(melted, f * f * 4., fine) * (1. - run), groove = 1. - .8 * side_;
+        float shine = pow(max(1. - fh * fh, 0.), gloss) * smoothstep(-.1 - soft, .35, dot(N, L)) * (1. - .75 * side_);   // thread shines across its fibres
         ink += a * groove * (1. + vary * (h - .5) * fine) * (shade * (amb + key * facing(N, L) * near_) + sheen * shine * near_);
     }
     if (uPrint > .5) ink *= mix(1., reaching(vP) * facing(normalize(vec3(-bend, 1.)), real) / max(facing(vec3(0., 0., 1.), normalize(uHome)), .1), key / (key + amb));

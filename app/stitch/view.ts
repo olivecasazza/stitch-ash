@@ -4,8 +4,9 @@ import { relight, swung } from './material'
 import { products, type Model } from './products'
 import { NEUTRAL, type Settings } from './settings'
 
-/** The part of a product to look at, in cm. */
-export type View = Pick<Settings, 'frame' | 'panx' | 'pany'>
+/** The part of a product to look at, in cm, and the least thickness of its thread in pixels. */
+const VIEW = ['frame', 'panx', 'pany', 'bold'] as const satisfies readonly (keyof Settings)[]
+export type View = Pick<Settings, typeof VIEW[number]>
 
 /** Aim the camera at a product so its framed square always fits, whatever shape the picture is. */
 export function aimAtProduct(camera: PerspectiveCamera, S: Settings, w: number, h: number) {
@@ -23,7 +24,7 @@ export function aimAtProduct(camera: PerspectiveCamera, S: Settings, w: number, 
  * `look` moves the camera to another part of the product; `stop` takes it all down.
  */
 export async function mountProduct(canvas: HTMLCanvasElement, model: Model, preset: Partial<Settings>, stopped = () => false) {
-    const whole: Settings = { ...NEUTRAL, ...preset }, S = { ...whole }, to: View = { frame: S.frame, panx: S.panx, pany: S.pany }
+    const whole: Settings = { ...NEUTRAL, ...preset }, S = { ...whole }, to: View = { ...S }
     const stage = new Group(), ground = table()
     stage.add(ground)
     for (const piece of products[model].build(S)) {
@@ -61,18 +62,17 @@ export async function mountProduct(canvas: HTMLCanvasElement, model: Model, pres
 
     let last = performance.now()
     renderer.setAnimationLoop((now) => {
-        const dt = Math.min(now - last, 100) / 1000, zoom = Math.abs(S.frame - to.frame) + Math.abs(S.panx - to.panx) + Math.abs(S.pany - to.pany)
+        const dt = Math.min(now - last, 100) / 1000, zoom = VIEW.reduce((far, k) => far + Math.abs(S[k] - to[k]), 0)
         last = now
         if (light.distanceToSquared(aim) < 1e-6 && zoom < 1e-3) return // a still picture costs nothing
         const move = still.matches ? 1 : 1 - Math.exp(-dt * 9)
         light.lerp(aim, 1 - Math.exp(-dt / S.lag))
-        for (const k of ['frame', 'panx', 'pany'] as const) S[k] += (to[k] - S[k]) * move
+        for (const k of VIEW) S[k] += (to[k] - S[k]) * move
         draw()
     })
     return {
         look(view: Partial<View> = {}) {
-            const { frame, panx, pany } = { ...whole, ...view }
-            Object.assign(to, { frame, panx, pany })
+            for (const k of VIEW) to[k] = view[k] ?? whole[k]
         },
         stop() {
             gone.abort()

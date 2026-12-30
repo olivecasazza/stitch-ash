@@ -15,6 +15,7 @@
     "catalog:validate": "tsx scripts/catalog.ts validate",
     "pricing": "tsx scripts/pricing.ts",
     "sewable": "tsx scripts/sewable.ts",
+    "artwork": "tsx scripts/artwork.ts",
     "design:drift": "tsx scripts/design-drift.ts",
     "catalog:plan": "tsx scripts/catalog.ts plan",
     "catalog:apply": "tsx scripts/catalog.ts apply",
