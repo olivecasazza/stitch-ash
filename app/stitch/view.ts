@@ -1,5 +1,6 @@
 import { Group, MathUtils, PerspectiveCamera, Scene, Vector2, WebGLRenderer } from 'three'
 import { table } from './cloth'
+import { fetchFont } from './letters'
 import { relight, swung } from './material'
 import { products, type Model } from './products'
 import { NEUTRAL, type Settings } from './settings'
@@ -26,6 +27,8 @@ export async function mountProduct(canvas: HTMLCanvasElement, model: Model, pres
     const whole: Settings = { ...NEUTRAL, ...preset }, S = { ...whole }, to: View = { frame: S.frame, panx: S.panx, pany: S.pany }
     const stage = new Group(), ground = table()
     stage.add(ground)
+    await fetchFont(S.font)
+    if (stopped()) return
     for (const piece of products[model].build(S)) {
         stage.add(piece)
         await new Promise(done => setTimeout(done)) // cutting cloth is slow on a phone: let the page answer between pieces

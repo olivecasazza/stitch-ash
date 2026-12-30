@@ -4,6 +4,7 @@ import './studio.css'
 import GUI from 'lil-gui'
 import * as THREE from 'three'
 import { artwork } from '../../app/stitch/artwork'
+import { fetchFont } from '../../app/stitch/letters'
 import { aimAtPage } from '../../app/stitch/circle'
 import { look } from '../../app/stitch/look'
 import { table } from '../../app/stitch/cloth'
@@ -31,6 +32,7 @@ const S: Settings = { ...NEUTRAL, ...preset, ...edits(id) }
 /** What a save writes: only the settings this product declares. */
 const current = () => Object.fromEntries(Object.keys(preset).map(k => [k, S[k as keyof Settings]])) as Partial<Settings>
 addEventListener('hashchange', () => location.reload())
+if ('font' in preset) await fetchFont('trees') // here every design is a click away
 
 // ---- stage
 const canvas = document.querySelector('canvas')!, overlay = document.querySelector<HTMLElement>('.sheet')!
@@ -237,11 +239,18 @@ if (!product.page) {
 }
 const drawings = product.making?.drawings ?? {}
 if ('art' in preset) folder('Artwork').add(S, 'art', { 'Nested circle': 'circle', 'One line': 'name', 'Two lines': 'stack', ...drawings.trees && { 'Trees, as drawn': 'trees', 'Trees, to be sewn': 'trees, sewn', 'Trees, larger': 'trees, large' } }).name('Design').onChange(() => change(true))
+/** What suits trees: upright and close, so neighbours share their wood. The pen goes back to what is saved. */
+const GROVE = { gap: -0.5, space: 0.1, weight: 1.05, slant: 0, tall: 1, loose: 0.3, flourish: 1 } satisfies Partial<Settings>
+if ('font' in preset) folder('Lettering').add(S, 'font', { 'Pen': 'pen', 'Trees': 'trees' }).name('Letters').onChange((font: Settings['font']) => {
+    for (const key of Object.keys(GROVE) as (keyof typeof GROVE)[]) S[key] = font === preset.font || font === 'pen' ? preset[key] ?? NEUTRAL[key] : GROVE[key]
+    dials.forEach(dial => dial.updateDisplay())
+    change('artwork')
+})
 const fit = () => {
     const hidden = S.art === 'circle' ? LINES_ONLY : S.art in drawings ? [...LINES_ONLY, ...RING_ONLY] : NOT_LINES
     dials.forEach((dial, key) => dial.show(!hidden.includes(key)))
     folders.get('Lettering')?.show(!(S.art in drawings)) // a drawing has no letters to space or slant
-    rules.hidden = S.art !== 'circle'
+    rules.hidden = S.art !== 'circle' || S.font !== 'pen'
 }
 function change(rebuilds?: boolean | 'artwork') {
     if (rebuilds === 'artwork') loose = true

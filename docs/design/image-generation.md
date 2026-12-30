@@ -153,6 +153,8 @@ Line width decides the process. The limits are the ones in `docs/operations/qual
 
 Do not reach those limits by recomposing with a wide `--line`: at 1 mm the twigs fuse into blobs, or the name is lost. Keep the finished layout and change how each line is sewn. `studio/pen/trees.py BLACK.png GREY.png OUT.json --sew` traces the art, sews wood as satin and twigs as running lines, and trims the joints. The keychain went from 44% too thin to under 1% with its layout unchanged. Running lines show as dashes. With `--solid --across MM` the art is enlarged first and twigs are sewn in triple stitch, about 0.5 mm wide, which lies as an unbroken line; `pnpm sewable` does not measure running or triple lines, so prove those on a sewn sample. `--letters MASK.png`, the letter shapes the art was grown around on the same pixel grid, firms up the wood along each letter and clears twigs out of it, which makes the word read sooner without changing the layout.
 
+For letters that can be set in any order, spacing or layout, grow each one alone: `studio/pen/treefont.py` runs `compose.py` per letter over several seeds, keeps the takes that read best, and stores them as strokes for Studio. About a minute a picture on one core. A letter alone reads better than in a word (0.8 to 0.9), because all the wood goes to its own outline.
+
 Score each glyph by shape match, not by average darkness: the average passed letters with a trunk through the crossbar. Then look at the image; `&` can score 0.9 and still read weakly.
 
 Single-render methods that failed:

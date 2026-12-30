@@ -217,6 +217,15 @@ def firm(mid, width, field, lift, scale, off):
     return mid + away * shift[:, None], wide, (out > -0.7) | (width >= LINE)
 
 
+def outside(away, mid, px, size):
+    """`away`, a picture of how far each dot is outside the letters in mm, on the grid `sewn` works on."""
+    scale, pad = 12, 24
+    ys, xs = np.indices((round(size[1] * scale) + 2 * pad, round(size[0] * scale) + 2 * pad))
+    at = lambda v, n: (v - n * scale / 2 - pad) / scale * px
+    field = ndi.map_coordinates(away, [at(ys, size[1]) + mid[1], at(xs, size[0]) + mid[0]], order=1, mode="nearest")
+    return ndi.gaussian_filter(field, 0.15 * scale)
+
+
 def sewn(ribbons, size, solid=False, field=None, lift=None):
     """Sort strokes, in mm around the middle, into satin and running lines that keep to the limits.
     `solid` is for a larger piece: twigs in triple stitch, which lies as one unbroken line, no stubs, round ends."""
@@ -316,11 +325,7 @@ def main():
         if letters:
             text = np.asarray(Image.open(letters).convert("L")) < 128
             away = (ndi.distance_transform_edt(~text) - ndi.distance_transform_edt(text)) / px * grow
-            scale, pad = 12, 24
-            ys, xs = np.indices((round(size[1] * scale) + 2 * pad, round(size[0] * scale) + 2 * pad))
-            at = lambda v, n: (v - n * scale / 2 - pad) / scale / grow * px
-            field = ndi.map_coordinates(away, [at(ys, size[1]) + mid[1], at(xs, size[0]) + mid[0]], order=1, mode="nearest")
-            field = ndi.gaussian_filter(field, 0.15 * scale)
+            field = outside(away, mid, px / grow, size)
         satin, running = sewn(everything, size, solid, field)
         out |= {"black": [pack(thin(r, 0.03)) for r in satin], "grey": [], "triple" if solid else "running": [pack(thin(r, 0.03)) for r in running]}
     with open(sys.argv[3], "w") as f:

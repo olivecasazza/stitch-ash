@@ -3,7 +3,7 @@ import type { Settings } from './settings'
 
 /** A pen stroke: centre x, centre y, half-nib x, half-nib y for each point. x-height is 5. */
 export type Stroke = Float32Array
-interface Take { heavy: Stroke[], hair: Stroke[] }
+export interface Take { heavy: Stroke[], hair: Stroke[] }
 export interface Letter extends Take { x: number, lift: number }
 export type Random = ReturnType<typeof random>
 
@@ -17,8 +17,15 @@ export const decode = (s: number[]): Stroke => {
     return o
 }
 /** letter -> [plain takes, takes with tall stems and sweeps] */
-const POOL: Record<string, Take[][]> = Object.fromEntries(Object.entries(raw).map(([ch, sets]) =>
-    [ch, sets.map(takes => takes.map(t => ({ heavy: t.h.map(decode), hair: t.f.map(decode) })))]))
+type Pool = Record<string, Take[][]>
+/** What a line can be written in. The pen is always here; the trees are heavy, so they are only fetched for a design that uses them. */
+export const FONTS: { pen: Pool, trees?: Pool } = {
+    pen: Object.fromEntries(Object.entries(raw).map(([ch, sets]) => [ch, sets.map(takes => takes.map(t => ({ heavy: t.h.map(decode), hair: t.f.map(decode) })))])),
+}
+/** Have a font ready before anything is written in it. */
+export async function fetchFont(font: Settings['font']) {
+    if (font === 'trees') FONTS.trees ??= (await import('./treefont')).trees
+}
 
 export function random(seed: number) {
     let a = seed >>> 0
@@ -51,6 +58,8 @@ function edges(heavy: Stroke[]) {
 
 /** Write one line: letters with their x position, and the width the line takes when it repeats. */
 export function write(text: string, S: Settings, r: Random, tall: boolean): { letters: Letter[], width: number } {
+    const pool = FONTS[S.font]
+    if (!pool) throw new Error(`fetchFont('${S.font}') has to finish first`)
     const L = S.loose, ds = drift(r, 0.035 * L), dz = drift(r, 0.045 * L), dy = drift(r, 0.13 * L), dg = drift(r, 0.05 * L), wander = drift(r, 0.24 * L, 0.9)
     const bags: Record<string, Take[]> = {}, letters: Letter[] = []
     let x = 0, prev: Float64Array | null = null, sp = 0
@@ -62,7 +71,7 @@ export function write(text: string, S: Settings, r: Random, tall: boolean): { le
         // every take of a letter is used once before any is used again, so no two neighbours are copies
         let bag = bags[ch]
         if (!bag?.length) {
-            bag = bags[ch] = POOL[ch]![+tall]!.slice()
+            bag = bags[ch] = pool[ch]![+tall]!.slice()
             for (let i = bag.length - 1; i > 0; i--) {
                 const j = r.u() * (i + 1) | 0;
                 [bag[i], bag[j]] = [bag[j]!, bag[i]!]
@@ -82,7 +91,7 @@ export function write(text: string, S: Settings, r: Random, tall: boolean): { le
             return o
         }
         const heavy = take.heavy.map(shape)
-        const sweep = tall && (ch !== 's' || first) && r.u() < S.flourish // an entry sweep mid-word would cut through its neighbour
+        const sweep = tall && (S.font !== 'pen' || ch !== 's' || first) && r.u() < S.flourish // an entry sweep mid-word would cut through its neighbour
         const [lo, hi] = edges(heavy)
         if (prev) {
             let m = -99

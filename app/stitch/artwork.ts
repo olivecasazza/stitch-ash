@@ -32,6 +32,9 @@ function* corners(sewn: { geometry: THREE.BufferGeometry }[]): Generator<[number
     }
 }
 
+/** The pen's sweeps are a single running line; a tree's twigs are sewn over three times. */
+const twigs = (S: Settings) => S.font === 'trees' ? TRIPLE : RUNNING
+
 /** The name in nested rings. Built at radius 1, scaled so the furthest tip sits at `size` across. */
 function circle(S: Settings, field?: Field): THREE.Group {
     const r = random(S.seed), group = new THREE.Group(), rings: ReturnType<typeof sew>[] = [], heights: number[] = [], start = r.u() * TAU
@@ -50,7 +53,7 @@ function circle(S: Settings, field?: Field): THREE.Group {
             const t0 = th + x * u / radius, rr = radius + y * u, s = Math.sin(t0), q = Math.cos(t0), t = t0 + dx * u / radius
             return [ox + (s * rr + q * dx * u) * (1 - b) + Math.sin(t) * rr * b, oy + (q * rr - s * dx * u) * (1 - b) + Math.cos(t) * rr * b]
         }
-        const ring = sew(letters, place, T, r)
+        const ring = sew(letters, place, T, r, twigs(S))
         rings.push(ring)
         heights.push(5 * u)
         reach = Math.max(reach, ring.reach)
@@ -106,7 +109,7 @@ function lines(rows: string[], S: Settings, field?: Field): THREE.Group {
     const { r, placed, size } = fitted, k = S.high / size.y, T = S.thread / 10 / k, group = new THREE.Group(), box = new THREE.Box2()
     const last = S.size / k / size.x // what letters at their narrowest or widest still leave over
     for (const letters of placed) {
-        const s = sew(letters, (x, dx, y) => [(x + dx) * last, y], T, r)
+        const s = sew(letters, (x, dx, y) => [(x + dx) * last, y], T, r, twigs(S))
         box.union(s.box)
         group.add(...threads(s, T, 1, field))
     }

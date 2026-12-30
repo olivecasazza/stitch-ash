@@ -90,6 +90,8 @@ export type NumberKey = (typeof CONTROLS)[number][0]
 export type Settings = Record<NumberKey, number> & {
     /** A layout for the pen's letters, or the name of one of the product's own `drawings`. */
     art: 'circle' | 'name' | 'stack' | 'trees' | 'trees, sewn' | 'trees, large'
+    /** What the letters are made of. */
+    font: 'pen' | 'trees'
     follow: boolean
     text: boolean
 }
@@ -103,5 +105,5 @@ export const NEUTRAL: Settings = {
     lx: -0.5, ly: 0.7, lz: 0.8, amb: 0.3, key: 2, soft: 0, near: 0, exposure: 1, swing: 0, lag: 0.3,
     frame: 40, panx: 0, pany: 0, yaw: 0, pitch3d: 0, roll: 0,
     fade: 1, wide: 100, cx: 50, cy: 50, mwide: 100, mcx: 50, mcy: 50, spin: 0, parallax: 0,
-    art: 'circle', follow: false, text: false,
+    art: 'circle', font: 'pen', follow: false, text: false,
 }
