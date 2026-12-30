@@ -28,4 +28,4 @@ These are renderings, not photographs. Wherever the shop shows one it says so.
 
 The letters come from the pen program in `pen/`; see `pen/letters.py` to write new ones.
 
-The pictures in `public/renders/` are this app's exports, **As on the site**, as 1400 px WebP. The shop shows them until its live view is ready. Export them again when a preset changes. Those in `thumb/` are 640 px, lit with the pointer over the product.
+The pictures in `public/renders/` are drawn by `pnpm pictures` in the repository root, as 1400 px WebP. The shop shows them until its live view is ready. Run it again when a preset or the renderer changes: it also [checks that they look stitched](../docs/operations/quality.md#do-the-pictures-look-stitched). Those in `thumb/` are 640 px, lit with the pointer over the product.

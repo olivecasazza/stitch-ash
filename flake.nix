@@ -108,10 +108,32 @@
             pnpm build
           '';
         };
+        # The sandbox has no network, so the packages come from a pinned fetch
+        # of pnpm-lock.yaml. When the lockfile changes, set `hash` to the value
+        # the failing build prints.
+        pnpmDeps = pkgs.fetchPnpmDeps {
+          pname = "stitch-and-ash-web";
+          version = "0";
+          src = self;
+          fetcherVersion = 3;
+          hash = "sha256-G5eNwdcy5DHvDaasfiS+krWianXX3X0FzA1A1fiPPUI=";
+        };
+        pnpmCheck =
+          pname: tools: command:
+          pkgs.stdenvNoCC.mkDerivation {
+            inherit pname pnpmDeps;
+            version = "0";
+            src = self;
+            nativeBuildInputs = nodePackages ++ [ pkgs.pnpmConfigHook ] ++ tools;
+            buildPhase = command;
+            installPhase = "touch $out";
+            dontFixup = true;
+          };
       in
       {
         devShells.default = pkgs.mkShell {
-          buildInputs = nodePackages ++ shopifyTools;
+          # `pnpm pictures` draws with chromium
+          buildInputs = nodePackages ++ shopifyTools ++ pkgs.lib.optional pkgs.stdenv.isLinux pkgs.chromium;
 
           shellHook = ''
             export PATH="$PWD/node_modules/.bin:$PATH"
@@ -220,27 +242,11 @@
         formatter = pkgs.nixfmt-rfc-style;
 
         checks = {
-          # The sandbox has no network, so the packages come from a pinned fetch
-          # of pnpm-lock.yaml. When the lockfile changes, set `hash` to the value
-          # the failing build prints.
-          catalog-validate = pkgs.stdenvNoCC.mkDerivation (final: {
-            pname = "catalog-validate";
-            version = "0";
-            src = self;
-            pnpmDeps = pkgs.fetchPnpmDeps {
-              inherit (final) pname version src;
-              fetcherVersion = 3;
-              hash = "sha256-G5eNwdcy5DHvDaasfiS+krWianXX3X0FzA1A1fiPPUI=";
-            };
-            nativeBuildInputs = [
-              pkgs.nodejs_22
-              pkgs.pnpm
-              pkgs.pnpmConfigHook
-            ];
-            buildPhase = "pnpm catalog:validate";
-            installPhase = "touch $out";
-            dontFixup = true;
-          });
+          catalog-validate = pnpmCheck "catalog-validate" [ ] "pnpm catalog:validate";
+        }
+        // pkgs.lib.optionalAttrs (system == "x86_64-linux") {
+          # Draws the close-ups and fails if single threads cannot be seen in them.
+          pictures = pnpmCheck "pictures" [ pkgs.chromium ] "HOME=$TMPDIR pnpm pictures --check";
         };
       }
     );

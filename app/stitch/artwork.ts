@@ -82,6 +82,7 @@ function circle(S: Settings, field?: Field, making?: Product['making']): THREE.G
     // inner rings lie under outer ones
     for (let i = rings.length - 1; i >= 0; i--) for (const m of threads(made[i] === 'line' ? again[i]!() : rings[i]!, T, spools[i]![1] / S.shade, field, made[i] === 'print')) {
         m.position.z = -i * S.depth * reach
+        m.geometry.userData.spool = spools[i]![0]
         group.add(m)
     }
     const placed = centred(group, box, mid, k, heights)

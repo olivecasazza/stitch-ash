@@ -30,6 +30,8 @@ const STITCH = 0.4
 const ORIGIN = new THREE.Vector2()
 /** Share of the lettering that may break a limit. A pen stroke always ends in a point or two. */
 const SLACK = 0.02
+/** Share of the strokes' edges that may lie on other strokes in the same thread. Our lettering loses 5 to 8% where the strokes of one letter join; well past that, letters run together. */
+const MERGED = 0.2
 
 export interface Size { name: string, width: number, height: number, letter: number, stitches: number }
 /** `fix`: change the design. `ask`: only the supplier can say. */
@@ -43,7 +45,7 @@ export interface Report {
 }
 
 /** The stitching of a design in cm, before it is moved or turned onto the product. */
-export interface Stitching { at: Float32Array, idx: ArrayLike<number>, kin: ArrayLike<number>, print: boolean }
+export interface Stitching { at: Float32Array, idx: ArrayLike<number>, kin: ArrayLike<number>, print: boolean, spool?: string }
 export function stitching(art: THREE.Group): Stitching[] {
     const seen = new Set<THREE.BufferGeometry>(), all: Stitching[] = [], v = new THREE.Vector3(), home = new THREE.Matrix4()
     art.updateMatrixWorld(true)
@@ -53,19 +55,20 @@ export function stitching(art: THREE.Group): Stitching[] {
         seen.add(o.geometry)
         const p = o.geometry.getAttribute('position'), at = new Float32Array(p.count * 2), m = home.clone().multiply(o.matrixWorld)
         for (let i = 0; i < p.count; i++) at.set([v.fromBufferAttribute(p, i).applyMatrix4(m).x * art.scale.x, v.y * art.scale.x], i * 2)
-        all.push({ at, idx: o.geometry.index!.array, kin: o.geometry.getAttribute('aK').array, print: !!o.geometry.userData.print })
+        all.push({ at, idx: o.geometry.index!.array, kin: o.geometry.getAttribute('aK').array, print: !!o.geometry.userData.print, spool: o.geometry.userData.spool as string | undefined })
     })
     return all
 }
 
-/** How many strokes cover each dot, `px` cm apart. Sweeps are left out: they are one running line of thread at any size. */
+/** How many strokes cover each dot, `px` cm apart, which one is on top (`by`, -1 for none), and the thread of each. Sweeps are left out: they are one running line of thread at any size. */
 function print(strokes: Stitching[], box: THREE.Box2, px: number, pad: number) {
     const w = Math.ceil((box.max.x - box.min.x) / px) + 2 * pad, h = Math.ceil((box.max.y - box.min.y) / px) + 2 * pad, data = new Uint8Array(w * h), by = new Float32Array(w * h).fill(-1)
-    let pen = 0
-    for (const { at: p, kin, idx } of strokes) {
+    const spools: (string | undefined)[] = []
+    let pen = -1
+    for (const { at: p, kin, idx, spool } of strokes) {
         for (let i = 0; i < idx.length; i += 3) {
             if (kin[idx[i]! * 2]) continue
-            if (i % 6 === 0 && (!i || kin[idx[i]! * 2 + 1] !== kin[idx[i - 6]! * 2 + 1])) pen++
+            if (i % 6 === 0 && (!i || kin[idx[i]! * 2 + 1] !== kin[idx[i - 6]! * 2 + 1])) spools[++pen] = spool
             const [ax, ay, bx, by_, cx, cy] = [0, 1, 2].flatMap(j => [(p[idx[i + j]! * 2]! - box.min.x) / px + pad - 0.5, (p[idx[i + j]! * 2 + 1]! - box.min.y) / px + pad - 0.5]) as [number, number, number, number, number, number]
             for (let y = Math.max(0, Math.ceil(Math.min(ay, by_, cy))), end = Math.min(h - 1, Math.floor(Math.max(ay, by_, cy))); y <= end; y++) {
                 let lo = Infinity, hi = -Infinity
@@ -83,7 +86,21 @@ function print(strokes: Stitching[], box: THREE.Box2, px: number, pad: number) {
             }
         }
     }
-    return { data, w, h }
+    return { data, by, spools, w, h }
+}
+
+/** The share of the strokes' edges that cannot be seen, because what is beside them is another stroke in the same thread. */
+function merged({ by, spools, w, h }: ReturnType<typeof print>) {
+    let open = 0, lost = 0
+    for (let i = 0; i < w * (h - 1); i++) {
+        for (const j of [i + 1, i + w]) {
+            const a = by[i]!, b = by[j]!
+            if (a === b) continue
+            if (a >= 0 && b >= 0 && spools[a] === spools[b]) lost++
+            else open++
+        }
+    }
+    return lost / (open + lost || 1)
 }
 
 /** Squared distance, in dots, from every dot to the nearest one where `on` holds (Felzenszwalb and Huttenlocher). */
@@ -144,7 +161,7 @@ export function measure(art: THREE.Group, making: Product['making'], limit = LIM
     // seven dots to the finest limit, at the smallest size
     const box = art.userData.box as THREE.Box2, px = Math.min(limit.line, limit.gap) / 10 / least / 7, dots = (mm: number) => mm / 10 / least / px
     const pad = Math.ceil(dots(limit.gap)) * 2 // open cloth all round, or the picture's own edge would look like a gap
-    const { data, w, h } = print(strokes, box, px, pad)
+    const printed = print(strokes, box, px, pad), { data, w, h } = printed, hidden = merged(printed)
     const thin = narrow(w, h, i => data[i]! > 0, dots(limit.line)), shut = narrow(w, h, i => !data[i], dots(limit.gap))
     let sewn = 0, laid = 0
     const bad = [0, 0, 0, 0]
@@ -167,8 +184,8 @@ export function measure(art: THREE.Group, making: Product['making'], limit = LIM
         first = s
     }
     // the whole design is printed first, so where thread stops short the print carries the shape
-    const printed = made.includes('print'), layers = share(bad[3]!)
-    const detail = (fine: boolean, say: string): Finding => fine || !printed ? judge(fine, say, 'Make it bigger, or write it again') : { verdict: 'ask', say: `${say}. The print underneath shows it: have the strokes sewn a little narrow` }
+    const under = made.includes('print'), layers = share(bad[3]!)
+    const detail = (fine: boolean, say: string): Finding => fine || !under ? judge(fine, say, 'Make it bigger, or write it again') : { verdict: 'ask', say: `${say}. The print underneath shows it: have the strokes sewn a little narrow` }
     const layered: Finding = layers <= SLACK
         ? { verdict: 'ok', say: `${pct(bad[3]!)} is three layers deep or more` }
         : { verdict: 'ask', say: `${pct(bad[3]!)} is three layers deep or more. The stitch file has to leave out what is hidden underneath` }
@@ -180,6 +197,8 @@ export function measure(art: THREE.Group, making: Product['making'], limit = LIM
         layered,
         judge(spare >= 0, spare >= 0 ? `Clear of every seam and edge by ${((spare + clear) * 10).toFixed(0)} mm${small}` : `Comes ${(-spare * 10).toFixed(1)} mm too close to a seam or edge${small}`, 'Make it smaller, or move it'),
     ]
+    const lost = `${(hidden * 100).toFixed(0)}% of the strokes' edges lie on other strokes in the same thread`
+    findings.push(hidden <= MERGED ? { verdict: 'ok', say: lost } : { verdict: 'ask', say: `${lost}, so letters can run together. The file from pnpm artwork leaves cloth between them. Ask for that, and judge it on a sewn sample` })
     if (largest) {
         const [w, h] = whole.getSize(new THREE.Vector2()).multiplyScalar(most).toArray(), fits = w <= largest[0] && h <= largest[1]
         findings.push(judge(fits, `${w.toFixed(1)} x ${h.toFixed(1)} cm, the maker takes ${largest.join(' x ')}`, 'Turn it, or make it smaller'))
@@ -189,7 +208,7 @@ export function measure(art: THREE.Group, making: Product['making'], limit = LIM
         findings.push(judge(used <= shades.most, used > 1 ? `Thread, from the outside in: ${spools.join(', ')}` : `Thread: ${spools[0]}, every ring`, `That is ${used}, and the maker takes ${shades.most}`))
     }
     // too fine for a needle is not always too fine for a loom
-    if (cloth === 'twill' && !printed && limit !== LIMITS.woven && findings.slice(0, 3).some(f => f.verdict === 'fix')
+    if (cloth === 'twill' && !under && limit !== LIMITS.woven && findings.slice(0, 3).some(f => f.verdict === 'fix')
         && measure(art, making, LIMITS.woven).findings.slice(0, 3).every(f => f.verdict === 'ok')) findings.push({ verdict: 'ask', say: 'Woven instead of embroidered would hold this detail. It is flat, without raised thread' })
     for (const how of ['print', 'line'] as const) {
         const rings = made.flatMap((m, i) => m === how ? [i] : [])
