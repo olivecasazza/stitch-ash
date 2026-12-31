@@ -147,7 +147,7 @@ onBeforeUnmount(() => {
 }
 
 .gallery__picks button[aria-pressed='true'] {
-    border-color: var(--bone);
+    border-color: var(--grey-200);
 }
 
 .gallery__picks img {

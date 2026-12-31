@@ -4,15 +4,15 @@
   --ink: #000;
   --stitch: #4a4a4a; /* running-stitch rules */
   --quiet: #9a9a9a;
-  --bone: #e8e8e8;
+  --text: #cfcfcf;
   --pad: clamp(20px, 4.5vw, 72px);
   --mark: min(44vw, 90svh);           /* width of the written name */
   --row: clamp(44px, 7.6svh, 68px);   /* never under a 44px touch target */
 }
 * { box-sizing: border-box; margin: 0; }
-html { color: var(--bone); background: var(--ink); }
+html { color: var(--text); background: var(--ink); }
 body { font: 400 13px/1.5 "JetBrains Mono", ui-monospace, monospace; -webkit-font-smoothing: antialiased; }
-::selection { background: var(--bone); color: var(--ink); }
+::selection { background: var(--text); color: var(--ink); }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -24,7 +24,7 @@ a { color: inherit; text-decoration: none; }
 
 nav { position: relative; z-index: 2; display: flex; justify-content: flex-end; gap: 28px; padding-top: 14px; font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
 nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--quiet); }
-nav a:hover { color: #fff; }
+nav a:hover { color: var(--text); }
 
 body > canvas { position: fixed; inset: 0; touch-action: none; }
 
@@ -46,11 +46,11 @@ main { position: relative; z-index: 1; align-self: center; width: var(--mark); }
 h1 .ink { width: 100%; aspect-ratio: 2115 / 661; --src: url(./page/name.png); }
 
 ol { list-style: none; padding: 0; margin-top: clamp(12px, 3svh, 36px); }
-ol a { display: flex; justify-content: space-between; align-items: center; height: var(--row); border-bottom: 1px dashed var(--stitch); font-weight: 500; font-size: clamp(.95rem, .55rem + 1.1svh + .35vw, 1.4rem); letter-spacing: .1em; text-transform: uppercase; color: var(--bone); transition: padding .3s cubic-bezier(.16,1,.3,1), color .2s; }
+ol a { display: flex; justify-content: space-between; align-items: center; height: var(--row); border-bottom: 1px dashed var(--stitch); font-weight: 500; font-size: clamp(.95rem, .55rem + 1.1svh + .35vw, 1.4rem); letter-spacing: .1em; text-transform: uppercase; color: var(--text); transition: padding .3s cubic-bezier(.16,1,.3,1), color .2s; }
 ol li:first-child a { border-top: 1px dashed var(--stitch); }
 ol b { font-weight: 500; letter-spacing: 0; font-variant-numeric: tabular-nums; color: var(--quiet); }
-ol a:hover, ol a:focus-visible { color: #fff; padding-inline: clamp(6px, 1vw, 14px); border-bottom-style: solid; }
-ol a:hover b, ol a:focus-visible b { color: #fff; }
+ol a:hover, ol a:focus-visible { color: var(--text); padding-inline: clamp(6px, 1vw, 14px); border-bottom-style: solid; }
+ol a:hover b, ol a:focus-visible b { color: var(--text); }
 
 @media (max-width: 720px) {
   :root { --mark: 100%; --row: clamp(48px, 7.4svh, 60px); }
@@ -58,10 +58,10 @@ ol a:hover b, ol a:focus-visible b { color: #fff; }
 }
 @media (prefers-reduced-motion: reduce) { ol a { transition: none; } }
 
-.lil-gui { --font-family: "JetBrains Mono", ui-monospace, monospace; --font-size: 11px; --width: 300px; --name-width: 46%; --background-color: #0b0b0b; --widget-color: #262626; --hover-color: #333; --focus-color: #3d3d3d; --number-color: #e8e8e8; --string-color: #e8e8e8; --title-background-color: #000; --widget-border-radius: 0; }
+.lil-gui { --font-family: "JetBrains Mono", ui-monospace, monospace; --font-size: 11px; --width: 300px; --name-width: 46%; --background-color: #0b0b0b; --widget-color: #262626; --hover-color: #333; --focus-color: #3d3d3d; --text-color: var(--text); --title-text-color: var(--text); --number-color: var(--text); --string-color: var(--text); --title-background-color: #000; --widget-border-radius: 0; }
 .lil-gui.lil-root { max-height: 100svh; z-index: 5; }
 
-.verdict { padding: 8px; line-height: 1.5; color: #e8e8e8; }
+.verdict { padding: 8px; line-height: 1.5; color: var(--text); }
 .verdict ul { list-style: none; padding: 0; }
 .verdict li { padding: 3px 0 3px 40px; text-indent: -40px; }
 .verdict li::before { display: inline-block; width: 40px; text-indent: 0; }

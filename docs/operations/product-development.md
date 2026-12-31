@@ -25,13 +25,13 @@ From an idea to something on sale, and off sale again.
 | 8. Small run | The smallest quantity that pays | Sold half in 60 days | Sold under 10% in 60 days with 300 visitors | See pricing |
 | 9. Keep, change or end | Review at day 30 and 90 | | | |
 
-## Where our three are, 2026-12-28
+## Where our three are, 2026-12-31
 
 | | Stage | Next step | In the way |
 | --- | --- | --- | --- |
-| Hoodie | 3 to 4 | Ask Apliiq the questions in [vendors.md](vendors.md), then buy one sample | Six rings, 34 cm wide, 64,000 stitches. $110 leaves $18 to $41, depending on the hoodie |
-| Keychain | 3 to 4 | Ask for a proof of our lettering at 14 cm | Nothing. $15 pays |
-| Patch | 3 | Ask for a sample with print and stitching | Two outer rings stitched, the rest [printed](quality.md#can-it-be-sewn) |
+| Hoodie | 4 to 5 | Buy one sample from Apliiq, about $110 | It meets [their rules](vendors.md#will-they-turn-our-designs-down), just. They do not refund puckering. $125 leaves about $27 |
+| Keychain | 3 to 4 | Olive sends [the message](../../art/keychain-maker/message.md). Start with 20 | Which thread weight they use, and the price at 4.8 cm wide. $20 pays up to about $8.60 each |
+| Patch | 3 | Waits until keychains have paid for it | Needs a maker that prints and stitches, and accepts 4.7 mm letters |
 
 ## From drawing to thread
 

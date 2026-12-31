@@ -85,11 +85,11 @@ A spreadsheet is enough under about 30 orders a month. After that, pay for softw
 
 | | Hoodie, free shipping | Keychain + $8 shipping |
 | --- | --- | --- |
-| Sales | $110.00 | $15.00 |
+| Sales | $125.00 | $20.00 |
 | Shipping charged | $0 | $8.00 |
-| Card fee, 2.9% + 30¢ | -$3.49 | -$0.97 |
-| **Arrives in the bank** | **$106.51** | **$22.03** |
-| Label, taken separately | -$10.50 | -$8.24 |
+| Card fee, 2.9% + 30¢ | -$3.93 | -$1.11 |
+| **Arrives in the bank** | **$121.07** | **$26.89** |
+| Postage, taken separately | -$15.65, by Apliiq | -$8.45 |
 
 New shops can wait [up to 5 business days](https://help.shopify.com/en/manual/payments/shopify-payments/getting-paid-with-shopify-payments/understanding-payout-delays) for the first payouts, and Shopify can [hold some back](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/reserves). Never plan to pay a supplier with this week's sales.
 
@@ -120,18 +120,44 @@ One thing that cost more than expected:
 
 ## Cash before the first sale
 
-Estimates. Change them as quotes arrive.
+### Start with $200 to $400
 
-| | Keychain first | Hoodie first |
+**No bulk order is required** (checked 2026-12-31). The hoodie is made one at a time after someone pays, so it needs no stock at all. Keychains can be bought 20 at a time.
+
+| | Only keychains | Keychains and hoodie |
 | --- | --- | --- |
-| Sample | $110, $75 back on ordering | $200 |
-| First run | $532 (100) | about $1,300 to $2,000 (24) |
-| Mailers, cards | $50 | $60 |
-| Shopify, domain, 3 months | $120 | $120 |
-| Licence, permit, name | $50 to $200 | the same |
-| Accountant hour, copyright | $200 to $350 | the same |
-| Spare, 20% | $210 | $400 |
-| **Money at risk** | **about $1,300 to $1,600** | **about $2,300 to $3,300** |
+| 20 keychains, [$7.99 each](https://4inbandana.com/custom-flight-tags) | $160 | $160 |
+| One sample hoodie from Apliiq | | about $110 |
+| 25 small mailers and cards | $25 | $25 |
+| **Total** | **about $185** | **about $295** |
+
+- **Expect the keychains to cost more.** $7.99 is for a tag 3 cm wide and ours is 4.8. If it scaled with size, 20 would be about $245 and the two totals $270 and $380. It would then cost over $12 each, too much for $20: pay that only as a test, or ask the next maker.
+- **50 keychains are about $200**, only $40 more than 20, and earn far more each. Take 50 if the photo of the first one is good and the budget holds.
+- **The first 20 are the sample.** Ask for a photo of a sewn one before they make the rest. Do not sell any that you would not want.
+- **At $20, selling 13 pays back the first $185.** Selling all 20 leaves about $120, before Shopify.
+- **The hoodie sample is not optional** if the hoodie is for sale. Until it is in your hands, set the hoodie to Draft before the store opens.
+- **The patch waits.** Its first run is the riskiest and the cheapest price needs 100. Pay for it out of keychain sales, starting with 10 from a maker in [vendors.md](vendors.md#the-shortlist). Set it to Draft until then.
+
+Not in the $200 to $400:
+
+| | When | About |
+| --- | --- | --- |
+| Shopify | Already monthly | $39 a month |
+| Licence, permit, business name | Before the first sale. Depends on your state | $50 to $200 |
+| Insurance | From the first hoodie sold to a stranger | $43 a month |
+| Copyright in the lettering | Before sending the final art abroad | $45 to $65 |
+| An hour with an accountant | Before opening, if you can. Before the first tax date at the latest | $150 to $300 |
+| Launch marketing | When there is something to hold | Skip the $290 plan. Post what you make |
+
+### Later, if it sells
+
+| | Costs | Do it when |
+| --- | --- | --- |
+| 50 more keychains | about $200 | A third of the first run is left |
+| First patches | $100 to $200 for 10 to 25. A guess: get the price | Keychains have paid for themselves |
+| 100 patches | about $640 | The first patches sold out in 90 days |
+| Apliiq VIP | $30 a month | Three hoodies a month |
+| Hoodies in bulk | $1,300 to $2,000 for 24 | Over 10 a month for three months |
 
 Rules:
 

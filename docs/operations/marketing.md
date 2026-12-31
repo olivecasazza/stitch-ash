@@ -148,13 +148,13 @@ That last line is [the law](legal.md) and also good manners. One message. No sec
 
 ## Shops
 
-- **Consignment:** they pay when it sells. Of 165 shops that publish their split, the most common gives [60% to the maker](http://joinopenshelf.com/guide/consignment-split-explained). At $15 a keychain that is $9 against about $7 of cost. Fine as advertising, not as income.
+- **Consignment:** they pay when it sells. Of 165 shops that publish their split, the most common gives [60% to the maker](http://joinopenshelf.com/guide/consignment-split-explained). At $20 a keychain that is $12 against about $10 of cost. Fine as advertising, not as income.
 - **Wholesale:** about half the shelf price. Not yet. See [pricing.md](pricing.md).
 - On paper: what you left, the split, paid monthly, who pays if it is stolen, collect after 90 days.
 
 ## Paid ads
 
-No. A keychain at $15 earns about $5. An ad click costs a good part of that, and most clicks buy nothing. Try again when 50 people have bought without ads and a hoodie earns over $40. Then $100, one advert, one week. Stop at $100.
+No. A keychain at $20 earns about $7. An ad click costs a good part of that, and most clicks buy nothing. Try again when 50 people have bought without ads and a hoodie earns over $40. Then $100, one advert, one week. Stop at $100.
 
 ## Count
 
@@ -184,7 +184,7 @@ Give each place its own link: `stitch-ash.com/?utm_source=bar-name`. Mondays, te
 
 ## Budget for the first 12 weeks
 
-Patches to give away $180, cards $25, one table $60, postage for gifts $25. **$290.** Nothing else.
+Patches to give away $180, cards $25, one table $60, postage for gifts $25. **$290.** Nothing else. With [$200 to $400 to start](money-and-tax.md#start-with-200-to-400), skip all of it but the posts.
 
 ## Open questions for Olive
 

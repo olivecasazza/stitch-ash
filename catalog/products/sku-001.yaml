@@ -42,27 +42,27 @@ options:
     values: ["S", "M", "L", "XL", "XXL"]
 variants:
   - sku: sku-001-S
-    price: "110.00"
+    price: "125.00"
     option1: S
     inventoryManagement: SHOPIFY
     inventoryPolicy: CONTINUE
   - sku: sku-001-M
-    price: "110.00"
+    price: "125.00"
     option1: M
     inventoryManagement: SHOPIFY
     inventoryPolicy: CONTINUE
   - sku: sku-001-L
-    price: "110.00"
+    price: "125.00"
     option1: L
     inventoryManagement: SHOPIFY
     inventoryPolicy: CONTINUE
   - sku: sku-001-XL
-    price: "110.00"
+    price: "125.00"
     option1: XL
     inventoryManagement: SHOPIFY
     inventoryPolicy: CONTINUE
   - sku: sku-001-XXL
-    price: "110.00"
+    price: "125.00"
     option1: XXL
     inventoryManagement: SHOPIFY
     inventoryPolicy: CONTINUE

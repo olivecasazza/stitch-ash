@@ -56,6 +56,7 @@ async function onSubmit() {
 
 <template>
   <main class="contact wrap--wide">
+    <Breadcrumbs page="Contact" />
     <h1 class="page-title">Contact</h1>
 
     <form v-if="!success" class="contact__form" novalidate @submit.prevent="onSubmit">
@@ -147,7 +148,7 @@ async function onSubmit() {
   padding: var(--space-sm) var(--space-md);
   border: var(--rule-control);
   background: var(--charcoal);
-  color: var(--bone);
+  color: var(--grey-200);
   font: inherit;
 }
 
@@ -165,7 +166,7 @@ async function onSubmit() {
 
 .contact__error {
   margin: 0;
-  color: var(--bone);
+  color: var(--grey-200);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
@@ -180,7 +181,7 @@ async function onSubmit() {
 }
 
 .contact__orders a {
-  color: var(--bone);
+  color: var(--grey-200);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }

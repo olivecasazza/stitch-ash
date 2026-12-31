@@ -81,8 +81,8 @@ const checkoutReady = computed(() => !loading.value && lines.value.length > 0)
       footer: 'bg-[var(--charcoal)]',
       description: 'sr-only',
       // The slideover title is a control-face label, not a heading: 11px /
-      // 500 / 0.12em / uppercase on bone (14.3:1 on charcoal).
-      title: 'text-[var(--bone)] text-[length:var(--text-base)] font-medium',
+      // 500 / 0.12em / uppercase in grey-200.
+      title: 'text-[var(--grey-200)] text-[length:var(--text-base)] font-medium',
       content: 'cart-panel',
     }"
   >
@@ -122,7 +122,7 @@ const checkoutReady = computed(() => !loading.value && lines.value.length > 0)
                  below supplies the focus outline. -->
             <button
               type="button"
-              class="shrink-0 inline-flex items-center justify-center min-h-11 min-w-11 px-2 text-[var(--bone)] text-[length:var(--text-base)] font-medium underline-offset-4 enabled:hover:underline disabled:text-[var(--grey-400)]"
+              class="shrink-0 inline-flex items-center justify-center min-h-11 min-w-11 px-2 text-[var(--grey-200)] text-[length:var(--text-base)] font-medium underline-offset-4 enabled:hover:underline disabled:text-[var(--grey-400)]"
               :disabled="row.removed.undoing"
               @click="undo(row.id)"
             >

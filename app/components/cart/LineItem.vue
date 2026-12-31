@@ -233,7 +233,7 @@ async function onRemove() {
 }
 
 .line-item__title {
-    color: var(--bone);
+    color: var(--grey-200);
     font-size: var(--text-base);
     font-weight: 500;
     line-height: 1.4;
@@ -268,7 +268,7 @@ async function onRemove() {
     justify-content: center;
     width: 44px;
     height: 44px;
-    color: var(--bone);
+    color: var(--grey-200);
     transition: background var(--transition-fast);
 }
 
@@ -285,7 +285,7 @@ async function onRemove() {
     height: 44px;
     border: none;
     background: transparent;
-    color: var(--bone);
+    color: var(--grey-200);
     font-family: var(--font-body);
     font-size: var(--text-base);
     font-weight: 500;
@@ -317,7 +317,7 @@ async function onRemove() {
 }
 
 .line-item__remove:hover:not(:disabled) {
-    color: var(--bone);
+    color: var(--grey-200);
 }
 
 .line-item__media:focus-visible,

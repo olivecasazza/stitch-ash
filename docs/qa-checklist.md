@@ -560,7 +560,7 @@ before rejecting on a `border-radius > 0` or shadow rule.
 **Colour findings must be resolved against the declaration, not the render.**
 The vision model reported "price text must be grey-200 #CFCFCF, not
 primary #5C5C5C" on `/products`. The live rule is
-`.product-card__price { color: var(--bone) }` = `#E8E8E8` = **17.1:1** on
+(then) `.product-card__price { color: var(--bone) }` = `#E8E8E8` = **17.1:1** on
 ink — higher contrast than the colour it asked for. Same for the
 "pill-shaped" PDP buttons: `.btn-primary` declares no `border-radius`
 at all. Verify the claim in the stylesheet before filing it.

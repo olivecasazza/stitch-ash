@@ -11,14 +11,14 @@ html {
 body {
   margin: 0;
   background: var(--ink-black);
-  color: var(--bone);
+  color: var(--grey-200);
   font: 400 var(--text-lg)/1.55 var(--font-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: var(--bone);
+  background: var(--grey-200);
   color: var(--ink-black);
 }
 

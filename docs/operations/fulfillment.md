@@ -87,12 +87,12 @@ Buy 25 of each mailer to start. Do not print custom packaging in the first year.
 
 ## Post
 
-USPS Ground Advantage, [commercial prices from 14 September 2026](https://www.usps.com/business/prices/2026/s-ground-advantage-com.csv), which Shopify labels use as a base:
+USPS Ground Advantage, commercial prices [from 17 January 2027](https://shopkeepersbrief.com/guides/usps-price-increase-january-2027), with the new 11% fuel surcharge. Shopify labels use them as a base. Until then a small parcel is about 20 to 35¢ less:
 
 | Weight | Near (zone 1) | Middle (zone 5) | Far (zone 8) |
 | --- | --- | --- | --- |
-| Under 1 lb | $7.33 | $8.24 | $8.95 |
-| 2 lb | $8.39 | $10.50 | $13.42 |
+| Under 1 lb | $7.66 | $8.45 | $9.18 |
+| 2 lb | $9.15 | $10.87 | $13.63 |
 
 **The cheap way for a single patch.** A large envelope starts at [$1.69](https://www.usps.com/ship/first-class-mail.htm). [Any mailable item may go First-Class](https://pe.usps.com/text/dmm300/133.htm), but the envelope must be rectangular, [bend, and be even in thickness to within 1/4 inch](https://pe.usps.com/text/dmm300/101.htm). A flat patch taped to thin card should pass. A keychain with a ring will not. There is no tracking, so there is no proof of delivery either.
 
@@ -102,7 +102,7 @@ Compare UPS in Shopify for hoodies going far. Get a scan at the counter, or prin
 
 ## Insurance
 
-- Ground Advantage includes [$100 of cover](https://www.usps.com/ship/ground-advantage.htm). A $110 hoodie costs you less than that to replace, so it is covered.
+- Ground Advantage includes [$100 of cover](https://www.usps.com/ship/ground-advantage.htm). A $125 hoodie costs you about $87 to replace with postage, so it is covered. Apliiq posts its own parcels: ask them how a lost one is handled.
 - Shopify's own free $200 cover [starts at the Grow plan](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/shipping-labels/shipping-insurance). We are on Basic.
 - Buying extra is worth it only for orders over about $200.
 - Lost: [claim between day 15 and day 60](https://www.usps.com/help/claims.htm). Damaged: claim straight away, day 60 at the latest. Keep the packaging and photos.

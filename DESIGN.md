@@ -8,7 +8,6 @@ colors:
   grey-950: "#1A1A1A"
   grey-400: "#9A9A9A"
   grey-200: "#CFCFCF"
-  bone: "#E8E8E8"
   white: "#FFFFFF"
   border-rule: "#2A2A2A"
   outline: "#5F5F5F"
@@ -81,19 +80,19 @@ components:
     rounded: "{rounded.none}"
     padding: "12px 16px"
   button-secondary:
-    textColor:        "{colors.bone}"
+    textColor:        "{colors.grey-200}"
     typography:       "{typography.label}"
     rounded:          "{rounded.none}"
     padding:          "12px 16px"
   card:
     backgroundColor: "{colors.charcoal}"
-    textColor:        "{colors.bone}"
+    textColor:        "{colors.grey-200}"
     typography:       "{typography.body}"
     rounded:          "{rounded.none}"
     padding:          "16px"
   input:
     backgroundColor: "{colors.charcoal}"
-    textColor:        "{colors.bone}"
+    textColor:        "{colors.grey-200}"
     typography:       "{typography.body}"
     rounded:          "{rounded.none}"
     padding:          "8px 12px"
@@ -137,7 +136,7 @@ components:
   # `numeric` size; the box follows it.
   cart-pill-count:
     backgroundColor: "{colors.ink}"
-    textColor:       "{colors.bone}"
+    textColor:       "{colors.grey-200}"
     typography:      "{typography.numeric}"
     rounded:         "{rounded.none}"
   # ── Hairline rules (STI-446) ────────────────────────────────────────────────
@@ -175,10 +174,9 @@ contrast shifts, shadow, or radius.
 
 ## Colors
 
-The palette is **fully achromatic on pitch black**. There is one allowed
-warmth — the slight #E8E8E8 of `bone` (replacing the prior warm bone
-#F7F3EC, stripped of its warmth for full neutrality). Every other token sits
-on the grey ramp from #0E0E0E to #FFFFFF.
+The palette is **fully achromatic on pitch black**, a grey ramp from #0E0E0E to
+#FFFFFF. **No text is white** (Olive, 2026-12-31). Text is `grey-200` or
+`grey-400`, or `ink` on a light button.
 
 - **ink (#000000)** — the page ground, header, and product framing.
 - **charcoal (#0E0E0E)** — elevated surface for cards and modals;
@@ -200,12 +198,9 @@ on the grey ramp from #0E0E0E to #FFFFFF.
   low-emphasis interactive elements.
 - **grey-400 (#9A9A9A)** — secondary text, captions, metadata, timestamps,
   microcopy.
-- **grey-200 (#CFCFCF)** — default body-text color for paragraph copy that
-  is not hero or special.
-- **bone (#E8E8E8)** — neutral emphasis text, the only "off-black" tone
-  permitted for inline emphasis.
-- **white (#FFFFFF)** — reserved for max-contrast moments only: primary
-  CTA fill, focus ring. Use sparingly; overuse flattens contrast.
+- **grey-200 (#CFCFCF)** — the brightest text there is: the written name,
+  names, facts, and anything chosen or pointed at.
+- **white (#FFFFFF)** — primary button fill and focus ring only. Never text.
 - **focus (#FFFFFF)** — a 2px solid square focus ring, 4px offset, no
   color tint. Accessibility-first. The 2px ring is stroke geometry and stays
   off-grid; the 4px offset is spacing and snaps to the base unit.
@@ -495,7 +490,7 @@ can be shared and the back button works.
   `app/data/products.ts` and the photographs take over.
 - **Match what ships:** the hoodie is modelled on the blank's own size chart, and
   the hoodie, patch and landing circle use the same lettering settings.
-- **Sizes** are plain letters; the chosen one is white with a dashed underline.
+- **Sizes** are plain letters; the chosen one is `grey-200` with a dashed underline.
 - **Button** reads "Add to cart". Disabled, it reads "Sold out", or "Unavailable"
   when the store cannot be reached. Nothing else.
 - `/shop`, `/products` and `/collections` go to the landing.
@@ -580,9 +575,12 @@ equal the policy file's `lines`, and the static fallback in
 store, so when a refund policy is published in Shopify, compare the two by eye.
 
 ### Navigation
-- One row on every page: the written name on the left, linking home (the
-  landing omits it, since the name is the page); Shop, Contact and Cart on the
-  right in `label`. Not sticky. No footer.
+- One row on every page: the written name on the left, linking home; Shop, Contact
+  and Cart on the right in `label`. The landing omits Shop. The landing and an open
+  piece omit the name, since it is on the page. Not sticky. No footer.
+- **Breadcrumbs** (`Breadcrumbs`) sit above the title on every page but the landing:
+  "Home / Keychain", in `grey-400`, underlined when pointed at. With a piece open,
+  the large written name links home too.
 - The cart shows its count as a number. Every target is at least 44px, and the
   row fits a 320px viewport.
 - The current page is marked by a dashed underline, never a pill.
@@ -607,7 +605,7 @@ store, so when a refund policy is published in Shopify, compare the two by eye.
 
 **Do**
 
-- Use only the twelve named colors. Add a new grey step only when a
+- Use only the named colors. Add a new grey step only when a
   measured contrast pair demands it; never to "liven up" the palette.
 - Run every UI change against `npx @google/design.md lint DESIGN.md` —
   resolve every `error`, every `contrast-ratio` warning, and every
