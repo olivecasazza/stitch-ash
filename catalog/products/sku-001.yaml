@@ -8,6 +8,7 @@ tags:
   - embroidered
   - made-to-order
 bodyHtml: |
+  <p>Heavy black hoodie, made to order. Six rings of blackletter on the back, all reading stitch &amp; ash.</p>
   <h3>Material</h3>
   <ul>
     <li>420 gsm fleece.</li>
@@ -30,12 +31,6 @@ bodyHtml: |
     <li>Cold wash, inside out.</li>
     <li>Tumble dry low or hang.</li>
     <li>Do not dry-clean.</li>
-  </ul>
-  <h3>Shipping &amp; Returns</h3>
-  <ul>
-    <li>Made to order.</li>
-    <li>Tracked shipping.</li>
-    <li>No returns. Faulty or wrong items replaced.</li>
   </ul>
 options:
   - name: Size

@@ -9,6 +9,7 @@ export interface Piece {
   handle: string;
   name: string;
   price: string;
+  about: string;
   details: ProductAccordionSection[];
   sizes: string[];
   pictures: ProductPicture[];

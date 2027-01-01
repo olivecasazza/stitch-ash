@@ -1,9 +1,8 @@
 /**
  * Spec sections from a product description (DESIGN.md "Product copy").
  *
- * The catalog writes `bodyHtml` as repeated `<h3>Label</h3>` + `<ul><li>` pairs,
- * and that is the whole format — the PDP has no description block, so the
- * expander is the only place product facts live. Shopify's plain-text
+ * The catalog writes `bodyHtml` as one `<p>` saying what the piece is, then repeated
+ * `<h3>Label</h3>` + `<ul><li>` pairs. Shopify's plain-text
  * `description` flattens the pairs into a run-on paragraph, so the PDP reads
  * `descriptionHtml` and rebuilds the sections from it. Labels and lines come
  * back as plain text; the template interpolates them, never `v-html`.
@@ -40,6 +39,11 @@ export function specSections(html: string | null | undefined): ProductSpecSectio
         .filter(Boolean),
     }))
     .filter(section => section.label && section.lines.length > 0)
+}
+
+/** The opening paragraph of a description, as plain text. */
+export function specAbout(html: string | null | undefined): string {
+  return toText(html?.match(/^\s*<p[^>]*>([\s\S]*?)<\/p>/i)?.[1] ?? "")
 }
 
 /**

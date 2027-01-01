@@ -479,7 +479,7 @@ There is no separate product page. A piece opens under its row on the landing, a
 pressing the row again closes it. It has its own address, `/product/<handle>`, so it
 can be shared and the back button works.
 
-- **Order:** facts, then sizes and the button on one line. On a phone, sizes and
+- **Order:** one short paragraph saying what it is, the facts, a link to shipping and returns, then sizes and the button on one line. On a phone, sizes and
   button come first. Nothing folds away.
 - **Picture** stands beside the column, in front of the circle, which dims to 40%.
   On a phone it sits between the row and the facts.
@@ -496,16 +496,18 @@ can be shared and the back button works.
 - `/shop`, `/products` and `/collections` go to the landing.
 
 ### Product copy
-Product copy is a spec sheet, not prose. It states what the thing is; it
-does not sell it.
+One short paragraph saying what the piece is, then a spec sheet. It states what the
+thing is; it does not sell it.
 
 - **Format** — the Shopify description (`bodyHtml` in
-  `catalog/products/*.yaml`) is one or more `<h3>Label</h3>` +
-  `<ul><li>line</li>…</ul>` pairs and nothing else. No `<p>`, no prose.
+  `catalog/products/*.yaml`) is one `<p>`, then `<h3>Label</h3>` +
+  `<ul><li>line</li>…</ul>` pairs and nothing else.
+- **Paragraph** — at most 24 words. What you would see if you held it, and what the
+  lettering says. The banned list below applies to it too.
 - **Place** — under the piece's row on the landing, one line per section, all
   of it showing.
 - **Label** — one of Material, Fit, Construction, Embroidery, Size,
-  Application, Care, Shipping & Returns. Nothing else.
+  Application, Care. Nothing else. Shipping and returns are on About.
 - **Limits** — at most 7 sections per product, at most 4 lines per section.
 - **Line** — one fact per line, at most 8 words, ending in `.`.
   Fragments, not sentences: "Dropped shoulder."
@@ -518,65 +520,25 @@ does not sell it.
   labels, limits, line rules and uniqueness, and on any drift between the
   catalog YAML and the static mirror in `app/data/products.ts`.
 
-Example (sku-001), as the lines read:
-
-```
-Material — Heavyweight fleece.
-Fit — Dropped shoulder.
-Embroidery — Black thread on black. / Large circle on the back.
-Care — Cold wash, inside out. / Tumble dry low or hang. / Do not dry-clean.
-Shipping & Returns — Made to order. / Tracked shipping. / [returns lines — see below]
-```
-
 Only state what is true of the piece we actually ship. A fact with no supplier
 behind it (a fibre content, a lead time, who sews it) stays off the page.
 
-**The returns lines are not written here.** STI-681: the store published
-"Returns within 14 days, unworn." on sku-001 and "Final sale." on sku-002 and
-sku-003 simultaneously, and this spec is how the contradiction became durable.
-Commit 79ad80e ("product descriptions are spec lines, not brand prose", #204)
-introduced both strings; before it, no SKU mentioned returns at all. The 14-day
-promise was not carried over from a quote, a supplier, or an operator decision
-— that commit *authored* a quantified, legally-operative commercial commitment
-while removing unverified prose.
+### About (`/about`)
+Who we are in two sentences, then the questions people ask, all showing. Nothing folds
+away. The words are in `app/data/faq.ts`. This is the only page that says "you" and "we".
 
-Because this document transcribes the PDP as the exact current copy, any agent
-re-authoring from it reproduced the invented promise faithfully. That is why
-the returns copy is no longer transcribed here.
-
-**Single source: `catalog/returns/default.yaml`.** That file holds the policy
-and the exact customer-facing lines; `src/catalog/returns.ts` validates and
-loads it, `catalog:validate` reads it, and every SKU's Shipping & Returns
-section must render those lines verbatim.
-
-**The returns direction is NOT an operator decision yet.** It is an unconfirmed
-default: **faulty-only**. No change-of-mind returns window; a faulty or wrong
-item is replaced. So the policy is one line, not a 14-day promise — the line it
-declares is stated once and applied to all three SKUs.
-
-This spec previously said "The operator's decision (STI-681): faulty-only."
-That was false and was corrected on 2026-10-05. As of that date the operator
-had answered nothing — the `ask_user_questions` card on STI-681 was still
-`pending` and the thread held no user comment. The direction is a defensible
-default (it is the direction 2 of 3 SKUs already published, and it fits
-made-to-order embroidered goods), but do not cite it to a customer, a supplier,
-or the KPI report as a ratified policy. If the operator later picks a real
-returns window, it goes here and in the policy file in the same commit that
-records the answer.
-
-The policy is DECLARATION-ONLY, like `catalog/shipping/default.yaml`: nothing
-in it is written to Shopify by `catalog:apply`. Do not restate the line in this
-document, in a SKU, or in `app/data/products.ts` as freehand copy — restate it
-from the policy file, or the drift returns.
-
-`src/catalog/product-copy.test.ts` fails CI unless every SKU's returns lines
-equal the policy file's `lines`, and the static fallback in
-`app/data/products.ts` equals the catalog `bodyHtml`. Nothing checks the live
-store, so when a refund policy is published in Shopify, compare the two by eye.
+- Shipping, returns, sizes and how the patch goes on are explained here **once**. A piece
+  links to `/about#shipping` and does not repeat them.
+- **Returns** come word for word from `catalog/returns/default.yaml`, and the standard
+  shipping price from `catalog/shipping/default.yaml`. CI checks both. Products once carried
+  two opposite returns policies (STI-681), which is why there is one source.
+- **Olive has not chosen the returns policy yet.** Faulty-only is a default. When she picks,
+  change the policy file and `RETURNS` together, and compare with Shopify by eye.
+- No delivery time until a supplier has confirmed one in writing.
 
 ### Navigation
-- One row on every page: the written name on the left, linking home; Shop, Contact
-  and Cart on the right in `label`. The landing omits Shop. The landing and an open
+- One row on every page: the written name on the left, linking home; Shop, About,
+  Contact and Cart on the right in `label`. The landing omits Shop. The landing and an open
   piece omit the name, since it is on the page. Not sticky. No footer.
 - **Breadcrumbs** (`Breadcrumbs`) sit above the title on every page but the landing:
   "Home / Keychain", in `grey-400`, underlined when pointed at. With a piece open,

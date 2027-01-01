@@ -74,6 +74,7 @@ const pieces = computed<Piece[]>(() => {
             handle: p.handle,
             name: p.title,
             price: formatPriceAmount(variants[0]?.price.amount, locale.value),
+            about: known?.about ?? specAbout(p.descriptionHtml),
             // facts are written in this repo; the store's copy lags until the next catalog:apply
             details: known?.details ?? specSections(p.descriptionHtml),
             sizes: resolveSizeValues({ variantTitles: variants.map(v => v.title), staticLabels: known?.sizes.map(s => s.label) ?? [] }),
@@ -108,7 +109,7 @@ function keepInView(el: Element) {
 
 useSeoMeta({
     title: () => piece.value ? `${piece.value.name} — Stitch & Ash` : 'Stitch & Ash',
-    description: () => piece.value?.details.flatMap(s => s.lines).join(' ') || 'Embroidered hoodies, keychains and patches.',
+    description: () => piece.value?.about || 'Embroidered hoodies, keychains and patches.',
 })
 </script>
 

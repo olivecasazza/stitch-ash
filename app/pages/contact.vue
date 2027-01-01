@@ -111,6 +111,7 @@ async function onSubmit() {
     <p v-else class="contact__sent" role="status">Sent.</p>
 
     <p class="contact__orders">
+      Shipping, sizes and returns are on <NuxtLink to="/about">About</NuxtLink>.
       Already ordered? <NuxtLink to="/account">Check the status</NuxtLink>.
     </p>
   </main>

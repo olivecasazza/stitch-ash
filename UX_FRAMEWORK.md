@@ -50,8 +50,7 @@ Required sections:
 3. Featured collection: 3–4 products with strong product cards.
 4. Brand story preview: concise atelier/craft copy with a link to the story page.
 5. No footer. The chrome is a single header row — wordmark left, cart right —
-   and nothing else, so contact lives on the PDP Shipping & Returns panel and
-   on the `/contact` page rather than in a footer.
+   and nothing else, so questions live on `/about` and `/contact` rather than in a footer.
 
 ### 2.2 Product Detail
 

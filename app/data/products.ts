@@ -4,8 +4,8 @@ import type { View } from '../stitch/view'
 /**
  * The three pieces, as the repo knows them. Shopify is the source of truth on
  * the live site for names, prices and facts; this mirror fills in when it returns
- * nothing, and carries the pictures until there are photographs. `details` must match the
- * catalog YAML word for word (src/catalog/product-copy.test.ts).
+ * nothing, and carries the pictures until there are photographs. `about` and `details` must match
+ * the catalog YAML word for word (src/catalog/product-copy.test.ts).
  */
 export interface ProductSize {
     label: string
@@ -31,6 +31,8 @@ export interface StaticProduct {
     /** Shopify handle and URL slug. */
     handle: string
     name: string
+    /** What it is, in a sentence or two. Above the facts. */
+    about: string
     /** Whole US dollars. */
     price: number
     /** One "One size" entry for unsized pieces. */
@@ -46,13 +48,13 @@ export const PRODUCTS: StaticProduct[] = [
     {
         handle: 'sku-001',
         name: 'Hoodie',
+        about: 'Heavy black hoodie, made to order. Six rings of blackletter on the back, all reading stitch & ash.',
         price: 125,
         details: [
             { label: 'Material', lines: ['420 gsm fleece.', '75% cotton, 25% polyester.'] },
             { label: 'Fit', lines: ['Oversized, dropped shoulder.', '65 cm across the chest in L.', 'No drawcord.'] },
             { label: 'Embroidery', lines: ['Dark grey thread on black.', '34 cm circle on the back.', 'The same circle on every size.'] },
             { label: 'Care', lines: ['Cold wash, inside out.', 'Tumble dry low or hang.', 'Do not dry-clean.'] },
-            { label: 'Shipping & Returns', lines: ['Made to order.', 'Tracked shipping.', 'No returns. Faulty or wrong items replaced.'] },
         ],
         sizes: [{ label: 'S', value: 'S' }, { label: 'M', value: 'M' }, { label: 'L', value: 'L' }, { label: 'XL', value: 'XL' }, { label: 'XXL', value: 'XXL' }],
         renders: [
@@ -64,13 +66,13 @@ export const PRODUCTS: StaticProduct[] = [
     {
         handle: 'sku-002',
         name: 'Keychain',
+        about: 'Flight tag with a row of bare winter trees. The gaps between the branches read stitch & ash.',
         price: 20,
         details: [
             { label: 'Material', lines: ['Black twill.', 'Corded edge.', 'Metal split ring.'] },
             { label: 'Size', lines: ['14 × 4.8 cm.'] },
             { label: 'Embroidery', lines: ['Black thread on black.'] },
             { label: 'Care', lines: ['Spot clean only.'] },
-            { label: 'Shipping & Returns', lines: ['Tracked shipping.', 'No returns. Faulty or wrong items replaced.'] },
         ],
         sizes: [{ label: 'One size', value: 'one-size' }],
         renders: [
@@ -82,14 +84,14 @@ export const PRODUCTS: StaticProduct[] = [
     {
         handle: 'sku-003',
         name: 'Patch',
+        about: 'The circle from the hoodie, small enough for a jacket or a bag. Two rings stitched, the rest printed.',
         price: 17,
         details: [
             { label: 'Material', lines: ['Black twill.', 'Corded edge.'] },
             { label: 'Size', lines: ['Round, 9 cm across.'] },
-            { label: 'Embroidery', lines: ['Dark grey thread on black.', 'The inner rings are printed.'] },
+            { label: 'Embroidery', lines: ['Dark grey thread on black.'] },
             { label: 'Application', lines: ['Adhesive back, or sew on.'] },
             { label: 'Care', lines: ['Sewn on: cold wash, inside out.'] },
-            { label: 'Shipping & Returns', lines: ['Tracked shipping.', 'No returns. Faulty or wrong items replaced.'] },
         ],
         sizes: [{ label: 'One size', value: 'one-size' }],
         renders: [

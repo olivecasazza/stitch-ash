@@ -2,6 +2,8 @@
 /** One piece, opened under its row on the landing. */
 const props = defineProps<{ piece: Piece }>()
 
+const localePath = useLocalePath()
+
 const sized = computed(() => props.piece.sizes.length > 1)
 const size = ref(props.piece.sizes[0] ?? '')
 
@@ -32,6 +34,12 @@ async function buy() {
             :model="piece.model"
             class="piece__pictures"
         />
+        <p
+            v-if="piece.about"
+            class="piece__about"
+        >
+            {{ piece.about }}
+        </p>
         <dl class="piece__facts">
             <div
                 v-for="d in piece.details"
@@ -39,6 +47,10 @@ async function buy() {
             >
                 <dt>{{ d.label }}</dt>
                 <dd>{{ d.lines.join(' ') }}</dd>
+            </div>
+            <div>
+                <dt>Shipping &amp; Returns</dt>
+                <dd><NuxtLink :to="localePath('/about#shipping')">Details on About</NuxtLink></dd>
             </div>
         </dl>
         <div class="piece__buy">
@@ -60,6 +72,13 @@ async function buy() {
 </template>
 
 <style scoped>
+.piece__about {
+    margin: 0;
+    padding-block: var(--space-xs) var(--space-lg);
+    font-size: var(--text-base);
+    line-height: 1.55;
+}
+
 .piece__facts {
     display: grid;
     grid-template-columns: max-content 1fr;
@@ -81,6 +100,15 @@ async function buy() {
 
 .piece__facts dd {
     margin: 0;
+}
+
+/* A 44px target that takes only its line of the table. */
+.piece__facts a {
+    display: inline-block;
+    margin-block: -13px;
+    padding-block: 13px;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
 }
 
 .piece__buy {
@@ -115,6 +143,7 @@ async function buy() {
         flex-direction: column;
     }
 
+    .piece__about,
     .piece__facts {
         order: 1;
     }

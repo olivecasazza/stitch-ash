@@ -31,29 +31,21 @@
 #
 # `lines` is the exact customer-facing copy. `src/catalog/returns.ts` validates
 # it, `catalog:validate` loads it, and `src/catalog/product-copy.test.ts` pins
-# every SKU's Shipping & Returns section to these strings, so a future edit to
-# one product cannot re-create the split.
+# the About page (app/data/faq.ts) to these strings. Products link there.
 
 id: stitch-ash.returns.default
 policyName: STITCH AND ASH faulty-only returns (UNCONFIRMED - pending STI-681)
 
 # Which of the two coherent directions this policy takes. `final_sale` is the
-# direction every SKU's returns line states: a customer may not send the item back on a
+# direction the returns line states: a customer may not send the item back on a
 # change of mind.
 #
 # UNCONFIRMED DEFAULT - see the PROVENANCE block above. Not operator-ratified.
 direction: final_sale
 
-# Rendered verbatim on every product, in the Shipping & Returns section.
+# Rendered verbatim on the About page, /about#returns.
 #
 # UNCONFIRMED DEFAULT - see the PROVENANCE block above. If the operator picks
-# option 2 or 3 on STI-681 this line changes, and all three SKUs change with it.
-#
-# One line, not two, because DESIGN.md caps a section at 4 lines and sku-001
-# already spends three on shipping facts ("Made to order.",
-# "Ships in 2-3 weeks.", "Tracked shipping."). Splitting the direction and the
-# faulty exception into two lines would force sku-001 to either drop a shipping
-# fact or exceed the limit. The two facts are one policy statement, so they are
-# one line.
+# option 2 or 3 on STI-681 this line changes, and RETURNS in app/data/faq.ts changes with it.
 lines:
   - "No returns. Faulty or wrong items replaced."
