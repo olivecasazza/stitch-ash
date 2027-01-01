@@ -34,4 +34,4 @@ variants:
     price: "20.00"
     option1: "Default Title"
     inventoryManagement: SHOPIFY
-    inventoryPolicy: CONTINUE
+    inventoryPolicy: DENY
