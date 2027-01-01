@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { CartLineFieldsFragment } from '#shopify/storefront'
 
-import { renderOf } from '~/data/products'
+import { renderOf } from '~/data/pictures'
 
 const props = defineProps<{
     line: CartLineFieldsFragment

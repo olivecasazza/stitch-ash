@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { renderOf } from '~/data/products'
+import { renderOf } from '~/data/pictures'
 
 const props = defineProps<{
     handle: string

@@ -149,6 +149,10 @@
             type = "app";
             program = "${catalogRunner "validate"}/bin/shopify-catalog-validate";
           };
+          catalog-pull = {
+            type = "app";
+            program = "${catalogRunner "pull"}/bin/shopify-catalog-pull";
+          };
           catalog-plan = {
             type = "app";
             program = "${catalogRunner "plan"}/bin/shopify-catalog-plan";

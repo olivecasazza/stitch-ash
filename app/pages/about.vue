@@ -24,10 +24,13 @@ useSeoMeta({ title: 'About — Stitch & Ash', description: ABOUT[0] })
             :key="q.id"
         >
             <h3>{{ q.ask }}</h3>
-            <p>
-                {{ q.answer }}
+            <p
+                v-for="(line, i) in q.answer"
+                :key="line"
+            >
+                {{ line }}
                 <NuxtLink
-                    v-if="q.link"
+                    v-if="q.link && i === q.answer.length - 1"
                     :to="localePath(q.link.to)"
                 >{{ q.link.name }}</NuxtLink>
             </p>

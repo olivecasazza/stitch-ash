@@ -1,7 +1,7 @@
 # Declarative STITCH AND ASH business stack
 
-This repo is the bot-editable source of truth for the customer-facing storefront
-and the Shopify business objects that are safe to reconcile automatically.
+Shopify is the record for products. This repo holds the storefront, and a checked copy of the
+products that bots pull, edit and propose changes through.
 
 ## Current declarative surface
 

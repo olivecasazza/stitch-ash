@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { PRODUCTS } from "../../app/data/products.ts";
 import { QUESTIONS, RETURNS } from "../../app/data/faq.ts";
 import { specAbout, specSections } from "../../app/utils/product-specs.ts";
 import { loadCatalogDirectory } from "./load.ts";
@@ -15,6 +14,7 @@ import { loadShippingPolicies } from "./shipping.ts";
  * matters when everything else fails — these won't."
  */
 const MAX_WORDS = 8;
+const MAX_SIZE_WORDS = 12; // room for five sizes
 const MAX_LINES_PER_SECTION = 4;
 const MAX_SECTIONS = 7;
 const LABELS: Record<string, true> = {
@@ -35,18 +35,18 @@ const BANNED: [RegExp, string][] = [
   [/\bbuilt (for|to)\b|\bthe kind of\b|\bthe point\b|\bdesigned for\b/i, "selling, not stating"],
 ];
 
-function lineProblems(line: string): string[] {
+function lineProblems(line: string, max = MAX_WORDS): string[] {
   const problems: string[] = [];
   const words = line.split(/\s+/).filter(Boolean).length;
-  if (words > MAX_WORDS) problems.push(`${words} words (max ${MAX_WORDS})`);
+  if (words > max) problems.push(`${words} words (max ${max})`);
   if (!line.endsWith(".")) problems.push("not a fragment ending in '.'");
   for (const [re, why] of BANNED) if (re.test(line)) problems.push(why);
   return problems;
 }
 
-function assertLines(where: string, lines: string[]) {
+function assertLines(where: string, lines: string[], max?: number) {
   const bad = lines
-    .map(line => ({ line, problems: lineProblems(line) }))
+    .map(line => ({ line, problems: lineProblems(line, max) }))
     .filter(r => r.problems.length);
   assert.deepEqual(bad, [], `${where}: copy breaks DESIGN.md "Product copy"`);
 }
@@ -71,7 +71,7 @@ for (const product of catalog) {
         section.lines.length <= MAX_LINES_PER_SECTION,
         `${section.label}: ${section.lines.length} lines (max ${MAX_LINES_PER_SECTION})`,
       );
-      assertLines(`${product.handle} ${section.label}`, section.lines);
+      assertLines(`${product.handle} ${section.label}`, section.lines, section.label === "Size" ? MAX_SIZE_WORDS : undefined);
     }
 
     const lines = sections.flatMap(s => s.lines).map(l => l.toLowerCase());
@@ -80,28 +80,12 @@ for (const product of catalog) {
   });
 }
 
-for (const product of PRODUCTS) {
-  test(`${product.handle}: static details mirror the catalog sections`, () => {
-    const live = catalog.find(p => p.handle === product.handle);
-    assert.ok(live, `no catalog YAML for ${product.handle}`);
-    assert.equal(product.about, specAbout(live.bodyHtml));
-    assert.deepEqual(
-      product.details,
-      specSections(live.bodyHtml),
-      "static details must mirror the catalog sections",
-    );
-    for (const section of product.details) {
-      assertLines(`${product.handle} ${section.label}`, section.lines);
-    }
-  });
-}
-
 test("the returns policy is stated once, on the About page, as declared", async () => {
   // STI-681: three products once carried two opposite policies. Products now link to the one answer.
   const [policy, ...extra] = await loadReturnsPolicies("catalog/returns");
   assert.equal(extra.length, 0, "declare exactly one returns policy");
-  assert.deepEqual([RETURNS], policy.lines);
-  assert.ok(QUESTIONS.find(q => q.id === "returns")?.answer.includes(RETURNS));
+  assert.deepEqual(RETURNS, policy!.lines);
+  assert.deepEqual(QUESTIONS.find(q => q.id === "returns")?.answer.slice(0, RETURNS.length), RETURNS);
   for (const product of catalog) assert.doesNotMatch(product.bodyHtml ?? "", /return|final sale/i, product.handle);
 });
 

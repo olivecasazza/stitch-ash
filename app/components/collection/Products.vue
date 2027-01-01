@@ -54,7 +54,7 @@ const { data: collection, status } = await useStorefrontData(key, `#graphql
     })),
     transform: data => data?.collection,
     watch: [params],
-    cache: 'long',
+    cache: 'short',
 })
 
 useSeoMeta({

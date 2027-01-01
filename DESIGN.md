@@ -457,7 +457,8 @@ The stitched circle turns behind it.
 
 - Rows are links, `clamp(44px, 7.6svh, 68px)` tall (48px floor on a phone),
   separated by `rule-stitch`.
-- There is no tagline, no statement and no copy other than names and prices.
+- There is no tagline, no statement and no copy other than names and prices. If Shopify
+  does not answer, one line says so, with "Try again".
 
 ### Written name (`WrittenName`)
 The name as drawn by the pen in `studio/pen`, traced to `app/assets/name.svg`.
@@ -486,8 +487,8 @@ can be shared and the back button works.
 - **Pictures** are drawn live from the same models and presets as Studio, and the page
   says "Rendering" beneath them. One lamp lights them, dimming with distance. The pointer
   draws it part of the way over; until then it rests where Studio left it, and under `prefers-reduced-motion` it stays there. The files
-  in `public/renders/` show first, and are all there is without WebGL. When a piece has photographs in Shopify, delete its `renders` in
-  `app/data/products.ts` and the photographs take over.
+  in `public/renders/` show first, and are all there is without WebGL. When a piece has photographs in Shopify, delete its entry in
+  `app/data/pictures.ts` and the photographs take over.
 - **Match what ships:** the hoodie is modelled on the blank's own size chart, and
   the hoodie, patch and landing circle use the same lettering settings.
 - **Sizes** are plain letters; the chosen one is `grey-200` with a dashed underline.
@@ -499,8 +500,9 @@ can be shared and the back button works.
 One short paragraph saying what the piece is, then a spec sheet. It states what the
 thing is; it does not sell it.
 
-- **Format** — the Shopify description (`bodyHtml` in
-  `catalog/products/*.yaml`) is one `<p>`, then `<h3>Label</h3>` +
+- **Record** — Shopify. The page shows what the store says and nothing else, so a
+  change made there is live. `catalog/products/*.yaml` is a checked copy: `pnpm catalog:pull`.
+- **Format** — the Shopify description is one `<p>`, then `<h3>Label</h3>` +
   `<ul><li>line</li>…</ul>` pairs and nothing else.
 - **Paragraph** — at most 24 words. What you would see if you held it, and what the
   lettering says. The banned list below applies to it too.
@@ -509,7 +511,7 @@ thing is; it does not sell it.
 - **Label** — one of Material, Fit, Construction, Embroidery, Size,
   Application, Care. Nothing else. Shipping and returns are on About.
 - **Limits** — at most 7 sections per product, at most 4 lines per section.
-- **Line** — one fact per line, at most 8 words, ending in `.`.
+- **Line** — one fact per line, at most 8 words (12 for Size), ending in `.`.
   Fragments, not sentences: "Dropped shoulder."
 - **Banned** — adjectives of judgement (premium, precise, intentional,
   substantial), claims about the buyer ("built for people who…"),
@@ -517,8 +519,7 @@ thing is; it does not sell it.
   a detail matters ("that's the point").
 - **Uniqueness** — a fact appears once per product.
 - **Enforced** — `src/catalog/product-copy.test.ts` fails CI on structure,
-  labels, limits, line rules and uniqueness, and on any drift between the
-  catalog YAML and the static mirror in `app/data/products.ts`.
+  labels, limits, line rules and uniqueness in the catalog files.
 
 Only state what is true of the piece we actually ship. A fact with no supplier
 behind it (a fibre content, a lead time, who sews it) stays off the page.
@@ -527,13 +528,13 @@ behind it (a fibre content, a lead time, who sews it) stays off the page.
 Who we are in two sentences, then the questions people ask, all showing. Nothing folds
 away. The words are in `app/data/faq.ts`. This is the only page that says "you" and "we".
 
-- Shipping, returns, sizes and how the patch goes on are explained here **once**. A piece
+- Shipping, returns, how to choose a size and how the patch goes on are explained here **once**. A piece
   links to `/about#shipping` and does not repeat them.
 - **Returns** come word for word from `catalog/returns/default.yaml`, and the standard
   shipping price from `catalog/shipping/default.yaml`. CI checks both. Products once carried
   two opposite returns policies (STI-681), which is why there is one source.
-- **Olive has not chosen the returns policy yet.** Faulty-only is a default. When she picks,
-  change the policy file and `RETURNS` together, and compare with Shopify by eye.
+- **Returns policy** was chosen by Olive on 2027-01-01. Change the policy file and `RETURNS`
+  together, and the refund policy in Shopify's settings by hand.
 - No delivery time until a supplier has confirmed one in writing.
 
 ### Navigation

@@ -59,7 +59,7 @@ Not counted anywhere, because they depend on you or are not known yet:
 - Photographs, and patches given away.
 - Stock that never sells.
 - Apliiq's extra charge for XXL. They do not publish it.
-- Changed-mind returns, which the policy does not accept.
+- Changed-mind returns on keychains and patches. Each costs about $2 in postage and card fees we do not get back, plus the item if it cannot be resold.
 
 ## The five ways to price, and which to use when
 
@@ -229,7 +229,7 @@ Then:
 2. Run `pnpm pricing`.
 3. Moving up by 10% or less: do it at the next restock. More than 10%: one step, once, not several small ones.
 4. Honour the old price for orders already placed.
-5. Ask Olive. Then change `catalog/products/*.yaml` and `app/data/products.ts` in one pull request, and publish it by [store.md](store.md).
+5. Ask Olive. Then change it in Shopify or through the files, by [store.md](store.md).
 6. Add a line to the log below.
 
 Judging whether a price is wrong takes numbers. With under 100 product-page visitors, no sales means nothing. **Suggested:** at 300 visitors and no sale, look at the pictures and the shipping cost first, then the price. Never test two prices on the same day for the same item.

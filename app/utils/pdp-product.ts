@@ -2,15 +2,16 @@
  * What an open piece shows and which variant it sells, kept out of the page so it
  * can be tested without a browser.
  */
-import type { ProductAccordionSection, ProductPicture } from '../data/products'
+import type { ProductPicture } from '../data/pictures'
 import type { Model } from '../stitch/products'
+import type { ProductSpecSection } from './product-specs'
 
 export interface Piece {
   handle: string;
   name: string;
   price: string;
   about: string;
-  details: ProductAccordionSection[];
+  details: ProductSpecSection[];
   sizes: string[];
   pictures: ProductPicture[];
   /** The pictures are Studio renderings, and the page has to say so. */
@@ -26,34 +27,13 @@ export interface PdpVariant {
   availableForSale?: boolean | null;
 }
 
-export interface ResolveSizeValuesInput {
-  /** Variant titles as returned by the Storefront API, in store order. */
-  variantTitles: string[];
-  /** Labels from the static array's `sizes`, e.g. `["S","M","L"]`. */
-  staticLabels: string[];
-}
-
 /**
- * The size options a piece offers.
- *
- * Shopify's titles are authoritative when there is a real choice to make.
- * "Default Title" is Shopify's placeholder for a single-variant product and is
- * never a size, so it is filtered out before the multi-option test — otherwise
- * a one-variant product reads as two options and shows a size picker it does
- * not have. The static list is the pre-launch fallback; "One size" is the
- * honest last resort.
+ * The size options a piece offers, from Shopify's variant titles in store order.
+ * "Default Title" is Shopify's placeholder for a product with one variant, never a size.
  */
-export function resolveSizeValues(input: ResolveSizeValuesInput): string[] {
-  const variantTitles = input.variantTitles
-    .map(title => (title ?? "").trim())
-    .filter(title => title !== "" && title !== "Default Title");
-
-  if (variantTitles.length > 1) return variantTitles;
-
-  const staticLabels = input.staticLabels.map(label => (label ?? "").trim()).filter(label => label !== "");
-  if (staticLabels.length > 0) return staticLabels;
-
-  return variantTitles.length === 1 ? variantTitles : ["One size"];
+export function resolveSizeValues(variantTitles: string[]): string[] {
+  const titles = variantTitles.map(title => title.trim()).filter(title => title !== "" && title !== "Default Title");
+  return titles.length ? titles : ["One size"];
 }
 
 export interface ResolveVariantIdInput {

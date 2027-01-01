@@ -14,14 +14,14 @@ metadata:
 
 ## Overview
 
-This repository is the bot-editable source of truth for safe Shopify operations:
+Shopify is the record for products: names, prices, sizes, descriptions and stock. The storefront shows what Shopify says. This repository is where bots propose changes:
 
-- Catalog products live in `catalog/products/*.yaml`.
+- `catalog/products/*.yaml` is a checked copy of the products. Run `pnpm catalog:pull` before editing it.
 - Shipping and fulfillment policy lives in `catalog/shipping/*.yaml`.
 - The storefront is code-owned and deployed through Cloudflare Pages.
 - Shopify Admin writes happen only through explicit plan/apply commands.
 
-Bots should make structured PRs against Git, not click around in Shopify Admin as the source of truth.
+Bots make structured PRs against Git, not clicks in Shopify Admin. Olive may edit Shopify directly at any time, and her edit wins.
 
 ## Required Safety Model
 
@@ -118,7 +118,7 @@ The reconciler writes Shopify identity as metafield `stitch_ash.catalog_id` and 
 2. Putting Shopify Admin tokens in commits or chat. Report only prefix/length when debugging.
 3. Using the stale Cloudflare Pages project name. The active Pages project is `stitch-ash-web`.
 4. Treating tracking as Git state. Tracking is runtime order fulfillment and must not be committed.
-5. Using Shopify Admin as source of truth for bot-edited products. If Admin differs, update YAML or reconcile intentionally.
+5. Applying without pulling first. Apply overwrites Shopify with the files, so a stale file undoes an edit made in Admin.
 
 ## Verification Checklist
 

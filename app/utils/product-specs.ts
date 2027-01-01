@@ -41,9 +41,9 @@ export function specSections(html: string | null | undefined): ProductSpecSectio
     .filter(section => section.label && section.lines.length > 0)
 }
 
-/** The opening paragraph of a description, as plain text. */
+/** What a description says before its first section, as plain text. */
 export function specAbout(html: string | null | undefined): string {
-  return toText(html?.match(/^\s*<p[^>]*>([\s\S]*?)<\/p>/i)?.[1] ?? "")
+  return toText((html ?? "").split(/<h3/i)[0]!)
 }
 
 /**

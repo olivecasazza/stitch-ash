@@ -4,26 +4,22 @@ import test from "node:test";
 import { resolveSizeValues, resolveVariantId } from "../../app/utils/pdp-product";
 
 test("size values come from Shopify variants when there is a real choice", () => {
-  assert.deepEqual(resolveSizeValues({ variantTitles: ["S", "M", "L"], staticLabels: ["STALE"] }), ["S", "M", "L"]);
+  assert.deepEqual(resolveSizeValues(["S", "M", "L"]), ["S", "M", "L"]);
 });
 
 test("a single \"Default Title\" variant is not a size choice", () => {
   // Shopify's placeholder for a single-variant product. Counting it would give
   // a one-variant product two "sizes" and render a size picker it does not
   // have.
-  assert.deepEqual(resolveSizeValues({ variantTitles: ["Default Title"], staticLabels: [] }), ["One size"]);
+  assert.deepEqual(resolveSizeValues(["Default Title"]), ["One size"]);
 });
 
 test("a real single size is preserved rather than flattened", () => {
-  assert.deepEqual(resolveSizeValues({ variantTitles: ["One size"], staticLabels: [] }), ["One size"]);
-});
-
-test("static labels remain the fallback when Shopify exposes no titles", () => {
-  assert.deepEqual(resolveSizeValues({ variantTitles: [], staticLabels: ["S", "M"] }), ["S", "M"]);
+  assert.deepEqual(resolveSizeValues(["One size"]), ["One size"]);
 });
 
 test("an unreadable size falls back rather than rendering an empty picker", () => {
-  assert.deepEqual(resolveSizeValues({ variantTitles: ["  "], staticLabels: [] }), ["One size"]);
+  assert.deepEqual(resolveSizeValues(["  "]), ["One size"]);
 });
 
 const SIZED = [
