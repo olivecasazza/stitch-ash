@@ -1,0 +1,20 @@
+# Keeps what people write on the contact page, and mails it to the shop.
+# Deployed by .github/workflows/deploy.yml before the site, which calls it as MESSAGES.
+name = "stitch-ash-messages"
+main = "index.ts"
+compatibility_date = "2024-12-01"
+# no public address: only the site can reach it
+workers_dev = false
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "INBOX"
+class_name = "Inbox"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Inbox"]
+
+# Sends only to addresses confirmed in Cloudflare. Who gets it is the secret MAIL_TO; without it nothing is mailed.
+[[send_email]]
+name = "MAIL"

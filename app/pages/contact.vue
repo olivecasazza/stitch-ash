@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// Posts to /api/bug-report, which saves the message in the STITCH_BUG_REPORTS
-// KV namespace and fails if it could not.
+// Posts to /api/bug-report, which saves the message (workers/messages)
+// and fails if it could not.
 
 definePageMeta({ circle: true })
 
@@ -89,6 +89,7 @@ async function onSubmit() {
           v-model="message"
           name="message"
           rows="5"
+          maxlength="5000"
           class="contact__input contact__input--area"
           :aria-describedby="errorMsg ? 'contact-error' : undefined"
           required

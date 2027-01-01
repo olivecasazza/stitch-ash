@@ -51,6 +51,16 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm build
 
+      # first, because the site is published with a link to it
+      - name: Publish the message store
+        if: steps.live.outputs.current != 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '3'
+          command: deploy --config workers/messages/wrangler.toml
+
       - name: Publish to Cloudflare Pages
         if: steps.live.outputs.current != 'true'
         uses: cloudflare/wrangler-action@v3

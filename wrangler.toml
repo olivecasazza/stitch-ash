@@ -27,14 +27,7 @@ pages_build_output_dir = "dist"
 #     This token is PUBLIC (safe to expose to browsers); do NOT confuse it
 #     with the Admin API token (SHOPIFY_ADMIN_TOKEN) used in the nixlab IaC.
 #
-# KV namespace — set via: Cloudflare Pages dashboard > Settings > Functions >
-# KV namespace bindings > Add binding.
-#
-#   STITCH_BUG_REPORTS (existing namespace, also used by bug-report function)
-#     Waitlist entries are stored with a "waitlist:" key prefix.
-#     If this binding is absent the waitlist path still returns success (soft fail).
-#     To create a new namespace: Cloudflare dashboard > Workers & Pages > KV >
-#     Create namespace, then bind it here.
-#
-# Do not add placeholder kv_namespaces entries here — Wrangler validates KV
-# namespace IDs at deploy time and will error on dummy values.
+# Where the contact page saves messages: workers/messages.
+[[services]]
+binding = "MESSAGES"
+service = "stitch-ash-messages"

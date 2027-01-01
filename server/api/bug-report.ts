@@ -87,31 +87,16 @@ async function createPaperclipIssue(payload: any, env: any) {
 }
 
 async function storeHumanAdminReport(payload: any, env: any) {
-  if (!env.STITCH_BUG_REPORTS) {
-    throw createError({
-      statusCode: 503,
-      statusMessage: "Messages cannot be saved right now.",
-    });
-  }
-  const id = `${ADMIN_FEEDBACK_PREFIX}${Date.now()}:${crypto.randomUUID()}`;
   const report = {
-    id,
+    id: `${ADMIN_FEEDBACK_PREFIX}${Date.now()}:${crypto.randomUUID()}`,
     kind: "human-admin-feedback",
     description: asString(payload.description),
-    name: asString(payload.contactName),
-    email: asString(payload.email),
-    route: asString(payload.route),
-    diagnostics: payload.diagnostics ?? null,
+    name: asString(payload.contactName).slice(0, 200),
+    email: asString(payload.email).slice(0, 320),
+    route: asString(payload.route).slice(0, 200),
     createdAt: new Date().toISOString(),
   };
-
-  await env.STITCH_BUG_REPORTS.put(id, JSON.stringify(report), {
-    metadata: {
-      route: report.route,
-      email: report.email,
-      kind: report.kind,
-    },
-  });
+  await saveMessage(env, report);
 
   return report;
 }
@@ -134,6 +119,13 @@ export default defineEventHandler(async (event) => {
     throw createError({
       statusCode: 400,
       statusMessage: "Please describe the bug in at least 10 characters.",
+    });
+  }
+
+  if (description.length > 5000) {
+    throw createError({
+      statusCode: 400,
+      statusMessage: "Please keep it under 5000 characters.",
     });
   }
 

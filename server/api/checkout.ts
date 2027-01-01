@@ -55,12 +55,7 @@ async function handleWaitlist(payload: any, event: H3Event, env: any, isJsonRequ
     createdAt: new Date().toISOString(),
   };
 
-  // On Cloudflare Pages, STITCH_BUG_REPORTS KV namespace is reused
-  if (env.STITCH_BUG_REPORTS) {
-    await env.STITCH_BUG_REPORTS.put(id, JSON.stringify(entry), {
-      metadata: { kind: "waitlist", email },
-    });
-  }
+  await saveMessage(env, entry);
 
   if (isJsonRequest) {
     return { ok: true, id };
