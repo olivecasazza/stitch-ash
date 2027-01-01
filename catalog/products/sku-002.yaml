@@ -7,6 +7,7 @@ status: ACTIVE
 tags:
   - embroidered
 bodyHtml: |
+  <p>Flight tag with a row of bare winter trees. The gaps between the branches read stitch &amp; ash.</p>
   <h3>Material</h3>
   <ul>
     <li>Black twill.</li>
@@ -24,11 +25,6 @@ bodyHtml: |
   <h3>Care</h3>
   <ul>
     <li>Spot clean only.</li>
-  </ul>
-  <h3>Shipping &amp; Returns</h3>
-  <ul>
-    <li>Tracked shipping.</li>
-    <li>No returns. Faulty or wrong items replaced.</li>
   </ul>
 options:
   - name: Title

@@ -1,6 +1,6 @@
 # Shopify bot bootstrap
 
-This repository is set up for bot-safe Shopify work: Git-owned YAML is the source of truth, Shopify Admin writes are explicit plan/apply operations, and secrets stay outside the repo.
+This repository is set up for bot-safe Shopify work: Shopify is the record for products, the YAML is a copy refreshed with `pnpm catalog:pull`, Shopify Admin writes are explicit plan/apply operations, and secrets stay outside the repo.
 
 ## What bots may edit
 

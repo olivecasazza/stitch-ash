@@ -28,6 +28,7 @@ const cartLabel = computed(() => `Cart, ${quantity.value ?? 0} items`)
                 v-if="!home"
                 :to="localePath('/')"
             >Shop</NuxtLink>
+            <NuxtLink :to="localePath('/about')">About</NuxtLink>
             <NuxtLink :to="localePath('/contact')">Contact</NuxtLink>
             <NuxtLink
                 :to="localePath('/cart')"
@@ -50,6 +51,7 @@ const cartLabel = computed(() => `Cart, ${quantity.value ?? 0} items`)
     z-index: 2;
     display: flex;
     align-items: center;
+    gap: var(--space-md);
     min-height: 72px;
 }
 
@@ -61,12 +63,12 @@ const cartLabel = computed(() => `Cart, ${quantity.value ?? 0} items`)
 }
 
 .site-header__name > * {
-    width: clamp(6.5rem, 9vw, 8.5rem);
+    width: clamp(4.25rem, 27vw - 1.25rem, 8.5rem);
 }
 
 .site-header__nav {
     display: flex;
-    gap: clamp(1rem, 2vw, 1.75rem);
+    gap: clamp(0.5rem, 2vw, 1.75rem);
     margin-inline-start: auto;
     font-size: var(--text-base);
 }

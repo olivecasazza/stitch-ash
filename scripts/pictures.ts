@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { text } from "node:stream/consumers";
 import { build } from "esbuild";
-import { PRODUCTS } from "../app/data/products.ts";
+import { RENDERED } from "../app/data/pictures.ts";
 import { NEUTRAL } from "../app/stitch/settings.ts";
 import type { Job, Shot } from "./pictures/page.ts";
 
@@ -19,7 +19,7 @@ const LEAST = 0.4;
 const save = !process.argv.includes("--check");
 
 const jobs: Job[] = [];
-for (const { model, renders } of PRODUCTS) {
+for (const { model, renders } of Object.values(RENDERED)) {
   const preset = JSON.parse(await readFile(`studio/presets/${model}.json`, "utf8"));
   for (const { src, view } of renders) jobs.push({ name: src.match(/([\w-]+)\.webp$/)![1]!, model, settings: { ...NEUTRAL, ...preset, ...view }, close: !!view, save });
 }

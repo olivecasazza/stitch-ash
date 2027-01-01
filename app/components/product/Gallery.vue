@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ProductPicture } from '~/data/products'
+import type { ProductPicture } from '~/data/pictures'
 import type { Model } from '~/stitch/products'
 
 const props = defineProps<{

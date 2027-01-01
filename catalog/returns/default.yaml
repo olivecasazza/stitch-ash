@@ -1,59 +1,12 @@
-# STI-681: the returns policy, declared ONCE.
+# The returns policy. Olive chose it on 2027-01-01: returns on what we stock, none on what is made
+# to order, and no size exchanges, because a hoodie we cannot resell costs more than it earns.
 #
-# Precedent is catalog/shipping/default.yaml, and the posture is the same:
-# DECLARATION-ONLY. Nothing here is written to Shopify by `catalog:apply`; there
-# is no Admin API returns-policy object, and this file does not claim to be one.
-# It is the source the product copy is restated from, so the policy can be
-# stated once and cannot drift between SKUs.
-#
-# Before this file, the store told one customer two opposite things at once:
-# "Returns within 14 days, unworn." on sku-001 and "Final sale." on sku-002 and
-# sku-003. That split was authored in 79ad80e (#204) and made durable by
-# DESIGN.md transcribing it.
-#
-# PROVENANCE — READ BEFORE CITING THIS FILE AS A DECISION.
-#
-# This file previously asserted: "The operator's decision (STI-681):
-# FAULTY-ONLY." That attribution was false. As of 2026-10-05 the operator had
-# answered nothing: the `ask_user_questions` card on STI-681 (interaction
-# 3b14fb8e) was still `pending`, and no user comment existed on the thread.
-# Every STI-681 comment was authored by the agent that filed it.
-#
-# So the direction below is an UNCONFIRMED DEFAULT chosen by merch-lead to make
-# the store self-consistent, not an approved commercial policy. It is labelled
-# as such everywhere it is restated. It is defensible on its own terms - it is
-# the direction 2 of the 3 SKUs already published, and it is the honest reading
-# of made-to-order embroidered goods - but it is NOT a decision the operator has
-# ratified, and it must not be cited as one in the KPI report or to a supplier.
-#
-# When the operator answers STI-681, change `direction` and `lines` here in the
-# same commit that records the answer.
-#
-# `lines` is the exact customer-facing copy. `src/catalog/returns.ts` validates
-# it, `catalog:validate` loads it, and `src/catalog/product-copy.test.ts` pins
-# every SKU's Shipping & Returns section to these strings, so a future edit to
-# one product cannot re-create the split.
-
+# Nothing here is sent to Shopify. The About page shows `lines` word for word (app/data/faq.ts),
+# and src/catalog/product-copy.test.ts fails if the two differ. The refund policy in Shopify's
+# settings has to be changed by hand to match.
 id: stitch-ash.returns.default
-policyName: STITCH AND ASH faulty-only returns (UNCONFIRMED - pending STI-681)
-
-# Which of the two coherent directions this policy takes. `final_sale` is the
-# direction every SKU's returns line states: a customer may not send the item back on a
-# change of mind.
-#
-# UNCONFIRMED DEFAULT - see the PROVENANCE block above. Not operator-ratified.
-direction: final_sale
-
-# Rendered verbatim on every product, in the Shipping & Returns section.
-#
-# UNCONFIRMED DEFAULT - see the PROVENANCE block above. If the operator picks
-# option 2 or 3 on STI-681 this line changes, and all three SKUs change with it.
-#
-# One line, not two, because DESIGN.md caps a section at 4 lines and sku-001
-# already spends three on shipping facts ("Made to order.",
-# "Ships in 2-3 weeks.", "Tracked shipping."). Splitting the direction and the
-# faulty exception into two lines would force sku-001 to either drop a shipping
-# fact or exceed the limit. The two facts are one policy statement, so they are
-# one line.
+policyName: Stitch & Ash returns
 lines:
-  - "No returns. Faulty or wrong items replaced."
+  - "Keychains and patches: send them back unused within 30 days for a refund. You pay the postage. A patch that has been peeled cannot come back."
+  - "Hoodies: made for you, so no returns or exchanges."
+  - "Faulty or wrong: we replace it, whatever it is."

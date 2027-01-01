@@ -18,6 +18,7 @@
     "artwork": "tsx scripts/artwork.ts",
     "pictures": "tsx scripts/pictures.ts",
     "design:drift": "tsx scripts/design-drift.ts",
+    "catalog:pull": "tsx scripts/catalog.ts pull",
     "catalog:plan": "tsx scripts/catalog.ts plan",
     "catalog:apply": "tsx scripts/catalog.ts apply",
     "shopify:env": "tsx scripts/shopify-env.ts env-template",

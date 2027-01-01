@@ -7,36 +7,24 @@ Answering customers, giving money back, and handling card disputes.
 - Answer within one working day, even if the answer is "I am looking into it".
 - Faulty, wrong or missing is always our fault and our cost. No forms, no arguing.
 - One generous refund costs less than one card dispute. A dispute costs the sale, the goods and $15.
-- The current policy, "No returns. Faulty or wrong items replaced.", was never decided by Olive. Choose one below.
+- The policy is below. Olive chose it on 2027-01-01.
 - Customer names, addresses and messages stay in Shopify and email. Not in git, not in issues, not in AI chats.
 
-## Pick a policy
+## The policy
 
-| Policy | Costs | Good for |
-| --- | --- | --- |
-| A. No returns except faulty | Least money, most lost sales. People will not buy a $125 hoodie from a stranger if they cannot send it back | Made one at a time to order |
-| B. Exchange or refund within 30 days, unworn, buyer pays postage back | Some returns. Item can usually be resold | Stock |
-| C. Free returns, 30 days | Most. Big shops do this | Not us |
+| | |
+| --- | --- |
+| Keychains and patches | Refund within 30 days, unused. The buyer pays the postage back. Not a patch that has been peeled |
+| Hoodies | Made after the order, so no returns and no exchanges |
+| Faulty or wrong, anything | Replaced, and we pay |
+
+**Why no size exchange** (Olive, 2027-01-01): a second hoodie costs about $85 with postage, and an order earns about $30. One exchange would use up the profit of about three hoodies, and the one sent back is hard to resell. The cost of that choice is some lost sales, so the sizes have to be right and easy to find.
 
 US online shops expect [about 19% of sales back](https://nrf.com/research/2025-retail-returns-landscape), and apparel on Shopify [14.5%](https://forthroute.io/blog/ecommerce-return-rate-benchmarks-2026). Two thirds of those are [size, or not looking as expected](https://recustomer.me/en/blog/ecommerce-returns-data-2026). Good measurements and honest photos prevent more than any policy.
 
-**Recommended: B for everything held in stock. A for a hoodie made after it is ordered, with one free size exchange in the first year.** The exchange costs about a postage and buys trust when nobody knows the shop.
+The words customers see are in `catalog/returns/default.yaml` and on the site's About page. **Still to do by hand:** put the same words in Shopify, under Settings, Policies, so checkout shows them.
 
-### Draft policy text
-
-> DRAFT. Not published until Olive approves it.
->
-> **Something wrong with it?** Write within 30 days of getting it, with a photo. I will replace it or refund you, whichever you prefer, and pay all postage.
->
-> **Changed your mind, or wrong size?** Send it back within 30 days, unworn and unwashed, and I will refund the item. You pay the postage back. Patches that have been peeled cannot come back.
->
-> **Made to order:** if the page says an item is made for you after you order, I cannot take it back because you changed your mind. You can cancel for a full refund until I start making it. If the size is wrong, write to me and I will sort out one exchange.
->
-> **Refunds** go back to the card you used, within 7 working days.
->
-> Write to: [email]
-
-### Rules that apply whatever you choose
+### Rules that apply whatever the policy
 
 - Goods must be [fit to sell](https://www.law.cornell.edu/ucc/2/2-314). "No returns" does not cover a faulty hoodie.
 - **Say the policy before people pay.** New York makes [online shops show it](https://www.nysenate.gov/legislation/laws/GBS/218-A) near the item or before billing. California makes shops [display any policy stricter](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1723.) than refunds or exchanges within 7 days. A link in the footer, on the product page and at checkout does it.
@@ -48,7 +36,7 @@ US online shops expect [about 19% of sales back](https://nrf.com/research/2025-r
 | --- | --- | --- |
 | It is faulty | Photo. Replacement or refund the same day. Ask for it back only if it helps a supplier claim | Us |
 | Wrong item | The same, and let them keep it if it is under $20 | Us |
-| Wrong size | Measure theirs against the chart together. Exchange or refund by the policy | Buyer sends back, we send out |
+| Wrong size | No exchange. Check it against the listed size: more than 2 cm off is faulty, so replace it. Otherwise offer to help them resell it | Buyer, or us if it is off |
 | Changed my mind | By the policy | Buyer |
 | Cancel, not started | Full refund, now | Us (card fee) |
 | Cancel, being made | Explain. Offer to resell it first, then refund | Judgement |
@@ -151,9 +139,8 @@ Private sheet: date, order, reason, cost, what would have prevented it. Monthly:
 
 ## Open questions for Olive
 
-1. **Which policy?** Recommended: B, with A for made-to-order plus one size exchange.
-2. **Which email address?** Recommended: `hello@stitch-ash.com`.
-3. **Sign as Olive or as the shop?** Recommended: Olive. It is true, and people are kinder to a person.
+1. **Which email address?** Recommended: `hello@stitch-ash.com`.
+2. **Sign as Olive or as the shop?** Recommended: Olive. It is true, and people are kinder to a person.
 
 ## Sources checked
 

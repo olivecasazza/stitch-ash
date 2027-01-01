@@ -34,7 +34,7 @@ const { data: collection, error } = await useStorefrontData(key, `#graphql
         handle: handle.value,
     })),
     transform: data => data?.collection,
-    cache: 'long',
+    cache: 'short',
 })
 
 if (!collection.value || error.value) {

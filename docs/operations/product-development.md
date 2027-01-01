@@ -77,7 +77,7 @@ Also: is the black the same black in every size? Buy an S and an XXL and look.
 
 ## Real photographs
 
-Renderings stay labelled until these exist. Then delete `renders` in `app/data/products.ts`.
+Renderings stay labelled until these exist. Then delete its entry in `app/data/pictures.ts`.
 
 1. Front, flat, on black or dark grey
 2. Back, flat

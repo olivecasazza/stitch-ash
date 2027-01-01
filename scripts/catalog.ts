@@ -1,6 +1,9 @@
 #!/usr/bin/env tsx
+import { readdir, readFile, writeFile } from "node:fs/promises";
 import * as path from "node:path";
+import { parse } from "yaml";
 import { loadCatalogDirectory, loadCollectionDirectory } from "../src/catalog/load.ts";
+import { pullProduct } from "../src/catalog/pull.ts";
 import { diffInventory } from "../src/catalog/inventory.ts";
 import { diffShipping, loadShippingPolicies } from "../src/catalog/shipping.ts";
 import { loadReturnsPolicies } from "../src/catalog/returns.ts";
@@ -50,11 +53,26 @@ const shippingDir = path.join(root, "catalog", "shipping");
 const returnsDir = path.join(root, "catalog", "returns");
 
 function printUsage(): never {
-  console.error(`Usage: pnpm catalog <validate|plan|apply>`);
+  console.error(`Usage: pnpm catalog <validate|pull|plan|apply>`);
   process.exit(2);
 }
 
+/** Bring the catalog files up to date with Shopify, which is the record. */
+async function pull() {
+  const client = await createShopifyAdminClient();
+  for (const name of (await readdir(catalogDir)).filter(f => f.endsWith(".yaml"))) {
+    const file = path.join(catalogDir, name), before = await readFile(file, "utf8");
+    const { handle } = parse(before) as { handle: string };
+    const remote = await getProductByHandle(client, handle);
+    if (!remote) throw new Error(`${handle} is not in Shopify`);
+    const after = pullProduct(before, remote);
+    if (after !== before) await writeFile(file, after);
+    console.log(`${handle}: ${after === before ? "already the same" : "updated from Shopify"}`);
+  }
+}
+
 async function main() {
+  if (command === "pull") return pull();
   if (!["validate", "plan", "apply"].includes(command)) printUsage();
 
   const products = await loadCatalogDirectory(catalogDir);

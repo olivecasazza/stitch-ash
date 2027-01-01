@@ -4,7 +4,8 @@ How to change what the store says and sells, publish it, undo it, open it, and w
 
 ## Read this first
 
-- The files in `catalog/` are the truth. Shopify is a copy. A change made by hand in Shopify's admin gets overwritten.
+- **Shopify is the truth for products**: names, prices, sizes, descriptions and stock (Olive, 2027-01-01). The site shows what Shopify says. The files in `catalog/products/` are a copy, used for checking and for working out profit.
+- **Always pull before you apply.** Apply writes the files over Shopify, so an old file would undo a change made by hand.
 - There are two separate things to update: **Shopify** (prices, names, checkout) and **the site** (pages, pictures). They can disagree.
 - Always look at the plan before applying it.
 - Olive approves: prices, opening or closing the store, shipping charges, policies, deleting anything.
@@ -12,12 +13,16 @@ How to change what the store says and sells, publish it, undo it, open it, and w
 
 ## Change a product or price
 
-1. Edit `catalog/products/sku-00X.yaml`. For names, prices and facts, change `app/data/products.ts` to match. It is what the site shows if Shopify cannot be reached.
-2. For a price, run `pnpm pricing` first. See [pricing.md](pricing.md).
+**By hand:** change it in Shopify's admin. The site follows. Keep the description's shape: one paragraph, then a heading and a list for each fact. For a price, run `pnpm pricing sku-001=130` first. See [pricing.md](pricing.md). Then `nix run .#catalog-pull` and open a pull request with what changed, so the copy and the profit numbers stay right.
+
+**From the files**, for a bigger change or when an AI agent does it:
+
+1. `nix run .#catalog-pull`, so you start from what Shopify says now.
+2. Edit `catalog/products/sku-00X.yaml`. For a price, run `pnpm pricing` first.
 3. Every claim needs proof from the supplier: material, size, origin, care, lead time.
 4. `pnpm catalog:validate && pnpm catalog:test`
 5. Open a pull request. It merges itself once the checks pass if the title starts with `feat:` or `fix:`.
-6. Save what the store says now, plan, read the plan, apply:
+6. Plan, read the plan, apply:
 
 ```sh
 nix run .#catalog-plan

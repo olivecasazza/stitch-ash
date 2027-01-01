@@ -1,21 +1,20 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { PRODUCTS } from "../../app/data/products.ts";
-import { specSections } from "../../app/utils/product-specs.ts";
+import { QUESTIONS, RETURNS } from "../../app/data/faq.ts";
+import { specAbout, specSections } from "../../app/utils/product-specs.ts";
 import { loadCatalogDirectory } from "./load.ts";
 import { loadReturnsPolicies } from "./returns.ts";
+import { loadShippingPolicies } from "./shipping.ts";
 
 /**
- * DESIGN.md "Product copy": product copy is a spec sheet, not prose, and the
- * PDP has no description block — every fact lives in the details expander. So
- * `bodyHtml` is repeated `<h3>Label</h3>` + `<ul><li>` pairs and nothing else.
- * These checks fail CI on copy that drifts back into branding — the 2026-10-03
- * sku-001 description ran five paragraphs, one of them "The kind of
- * construction detail that only matters when everything else fails — these
- * won't."
+ * DESIGN.md "Product copy": one short paragraph saying what the piece is, then a spec sheet.
+ * These checks fail CI on copy that drifts back into branding: the 2026-10-03 sku-001
+ * description ran five paragraphs, one of them "The kind of construction detail that only
+ * matters when everything else fails — these won't."
  */
 const MAX_WORDS = 8;
+const MAX_SIZE_WORDS = 12; // room for five sizes
 const MAX_LINES_PER_SECTION = 4;
 const MAX_SECTIONS = 7;
 const LABELS: Record<string, true> = {
@@ -26,9 +25,9 @@ const LABELS: Record<string, true> = {
   Size: true,
   Application: true,
   Care: true,
-  "Shipping & Returns": true,
 };
-const BODY_STRUCTURE = /^(<h3>[^<]+<\/h3><ul>(<li>[^<]+<\/li>)+<\/ul>)+$/;
+const MAX_ABOUT_WORDS = 24;
+const BODY_STRUCTURE = /^<p>[^<]+<\/p>(<h3>[^<]+<\/h3><ul>(<li>[^<]+<\/li>)+<\/ul>)+$/;
 const BANNED: [RegExp, string][] = [
   [/—/, "em-dash aside"],
   [/\b(you|your|yours|we|our|us)\b/i, "second person / we"],
@@ -36,18 +35,18 @@ const BANNED: [RegExp, string][] = [
   [/\bbuilt (for|to)\b|\bthe kind of\b|\bthe point\b|\bdesigned for\b/i, "selling, not stating"],
 ];
 
-function lineProblems(line: string): string[] {
+function lineProblems(line: string, max = MAX_WORDS): string[] {
   const problems: string[] = [];
   const words = line.split(/\s+/).filter(Boolean).length;
-  if (words > MAX_WORDS) problems.push(`${words} words (max ${MAX_WORDS})`);
+  if (words > max) problems.push(`${words} words (max ${max})`);
   if (!line.endsWith(".")) problems.push("not a fragment ending in '.'");
   for (const [re, why] of BANNED) if (re.test(line)) problems.push(why);
   return problems;
 }
 
-function assertLines(where: string, lines: string[]) {
+function assertLines(where: string, lines: string[], max?: number) {
   const bad = lines
-    .map(line => ({ line, problems: lineProblems(line) }))
+    .map(line => ({ line, problems: lineProblems(line, max) }))
     .filter(r => r.problems.length);
   assert.deepEqual(bad, [], `${where}: copy breaks DESIGN.md "Product copy"`);
 }
@@ -58,7 +57,11 @@ const catalog = await loadCatalogDirectory("catalog/products");
 for (const product of catalog) {
   test(`${product.handle}: catalog bodyHtml is labelled spec sections`, () => {
     const html = (product.bodyHtml ?? "").trim().replace(/\s+/g, "");
-    assert.match(html, BODY_STRUCTURE, "bodyHtml must be <h3>Label</h3><ul><li>line</li></ul> pairs and nothing else");
+    assert.match(html, BODY_STRUCTURE, "bodyHtml must be <p>about</p>, then <h3>Label</h3><ul><li>line</li></ul> pairs and nothing else");
+
+    const about = specAbout(product.bodyHtml);
+    assert.ok(about.split(/\s+/).length <= MAX_ABOUT_WORDS, `about: over ${MAX_ABOUT_WORDS} words`);
+    for (const [re, why] of BANNED) assert.doesNotMatch(about, re, `about: ${why}`);
 
     const sections = specSections(product.bodyHtml);
     assert.ok(sections.length <= MAX_SECTIONS, `${sections.length} sections (max ${MAX_SECTIONS})`);
@@ -68,7 +71,7 @@ for (const product of catalog) {
         section.lines.length <= MAX_LINES_PER_SECTION,
         `${section.label}: ${section.lines.length} lines (max ${MAX_LINES_PER_SECTION})`,
       );
-      assertLines(`${product.handle} ${section.label}`, section.lines);
+      assertLines(`${product.handle} ${section.label}`, section.lines, section.label === "Size" ? MAX_SIZE_WORDS : undefined);
     }
 
     const lines = sections.flatMap(s => s.lines).map(l => l.toLowerCase());
@@ -77,56 +80,20 @@ for (const product of catalog) {
   });
 }
 
-for (const product of PRODUCTS) {
-  test(`${product.handle}: static details mirror the catalog sections`, () => {
-    const live = catalog.find(p => p.handle === product.handle);
-    assert.ok(live, `no catalog YAML for ${product.handle}`);
-    assert.deepEqual(
-      product.details,
-      specSections(live.bodyHtml),
-      "static details must mirror the catalog sections",
-    );
-    for (const section of product.details) {
-      assertLines(`${product.handle} ${section.label}`, section.lines);
-    }
-  });
-}
-
-test("every SKU's returns lines are the declared policy, identically", async () => {
-  // STI-681. Before this, sku-001 said "Returns within 14 days, unworn."
-  // while sku-002 and sku-003 said "Final sale." — one store, two opposite
-  // promises, authored in 79ad80e (#204). The invariant is not "the copy is
-  // legal" (every individual string was); it is that no SKU's returns lines
-  // may be authored independently of the others at all.
+test("the returns policy is stated once, on the About page, as declared", async () => {
+  // STI-681: three products once carried two opposite policies. Products now link to the one answer.
   const [policy, ...extra] = await loadReturnsPolicies("catalog/returns");
   assert.equal(extra.length, 0, "declare exactly one returns policy");
-  const declared = policy.lines;
+  assert.deepEqual(RETURNS, policy!.lines);
+  assert.deepEqual(QUESTIONS.find(q => q.id === "returns")?.answer.slice(0, RETURNS.length), RETURNS);
+  for (const product of catalog) assert.doesNotMatch(product.bodyHtml ?? "", /return|final sale/i, product.handle);
+});
 
-  // The policy direction is the store's decision, not this test's. What the
-  // test pins is that every product renders that decision word for word.
-  for (const product of catalog) {
-    const section = specSections(product.bodyHtml).find(s => s.label === "Shipping & Returns");
-    assert.ok(section, `${product.handle}: no Shipping & Returns section`);
-    const returns = section.lines.filter(l => l.includes("returns") || l.includes("return"));
-    assert.deepEqual(
-      returns,
-      declared,
-      `${product.handle}: returns lines must equal catalog/returns/default.yaml`,
-    );
-  }
-
-  // The static fallback renders when Shopify has no description, so it is the
-  // same invariant on the other code path.
-  for (const product of PRODUCTS) {
-    const section = product.details.find(s => s.label === "Shipping & Returns");
-    assert.ok(section, `${product.handle}: no Shipping & Returns section`);
-    const returns = section.lines.filter(l => l.includes("return"));
-    assert.deepEqual(returns, declared, `${product.handle}: fallback returns lines`);
-  }
-
-  // The policy line itself must stay within the copy rules, or declaring it
-  // once would launder an illegal line into every SKU.
-  assertLines("catalog/returns/default.yaml", declared);
+test("the shipping prices on the About page are the declared ones", async () => {
+  const [policy] = await loadShippingPolicies("catalog/shipping");
+  const us = policy!.rules.find(r => r.destination === "US")!;
+  const standard = QUESTIONS.find(q => q.id === "shipping")?.figures?.[0]?.[1];
+  assert.equal(standard, `$${Number(us.price)}, free from $${Number(us.rateRange!.minOrderSubtotal)}`);
 });
 
 test("the gate rejects the copy it was written against", () => {

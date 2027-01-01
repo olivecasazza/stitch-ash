@@ -102,7 +102,7 @@ Compare UPS in Shopify for hoodies going far. Get a scan at the counter, or prin
 
 ## Insurance
 
-- Ground Advantage includes [$100 of cover](https://www.usps.com/ship/ground-advantage.htm). A $125 hoodie costs you about $87 to replace with postage, so it is covered. Apliiq posts its own parcels: ask them how a lost one is handled.
+- Ground Advantage includes [$100 of cover](https://www.usps.com/ship/ground-advantage.htm). A $125 hoodie costs you about $85 to replace with postage, so it is covered. Apliiq posts its own parcels: ask them how a lost one is handled.
 - Shopify's own free $200 cover [starts at the Grow plan](https://help.shopify.com/en/manual/fulfillment/fulfilling-orders/shipping-labels/shipping-insurance). We are on Basic.
 - Buying extra is worth it only for orders over about $200.
 - Lost: [claim between day 15 and day 60](https://www.usps.com/help/claims.htm). Damaged: claim straight away, day 60 at the latest. Keep the packaging and photos.

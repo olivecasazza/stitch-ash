@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PRODUCTS } from '~/data/products'
+import { RENDERED } from '~/data/pictures'
 import { resolveNotFoundCopy } from '~/utils/not-found'
 
 definePageMeta({
@@ -16,7 +16,7 @@ const localePath = useLocalePath()
 /** The piece that is open, from /product/<handle>. */
 const open = computed(() => route.params.handle as string | undefined)
 
-const { data: connection } = await useStorefrontData(computed(() => `home-products-${locale.value}`), `#graphql
+const { data: connection, refresh, status } = await useStorefrontData(computed(() => `home-products-${locale.value}`), `#graphql
   query FetchHomeProducts(
       $first: Int,
       $sortKey: ProductSortKeys,
@@ -58,33 +58,26 @@ const { data: connection } = await useStorefrontData(computed(() => `home-produc
 `, {
     // The root `products` field has no COLLECTION_DEFAULT order (src/catalog/root-product-sort-keys.test.ts).
     variables: computed(() => productListInputSchema.parse({ first: 20, sortKey: 'TITLE', reverse: false })),
+    // never cached: a change in Shopify shows at once, and a failed answer is not remembered
     transform: data => data?.products,
-    cache: 'long',
 })
 
-/** Shopify first. The repo's copy only stands in while the store cannot be reached. */
-const pieces = computed<Piece[]>(() => {
-    const live = flattenConnection(connection.value)
-    if (!live.length) {
-        return PRODUCTS.map(p => ({ ...p, price: String(p.price), sizes: p.sizes.map(s => s.label), pictures: p.renders, rendered: true, variants: [] }))
+/** Everything said about a piece is Shopify's. Only the renderings are ours, until there are photographs. */
+const pieces = computed<Piece[]>(() => flattenConnection(connection.value).map((p) => {
+    const ours = RENDERED[p.handle], variants = flattenConnection(p.variants)
+    return {
+        handle: p.handle,
+        name: p.title,
+        price: formatPriceAmount(variants[0]?.price.amount, locale.value),
+        about: specAbout(p.descriptionHtml),
+        details: specSections(p.descriptionHtml),
+        sizes: resolveSizeValues(variants.map(v => v.title)),
+        pictures: ours?.renders ?? flattenConnection(p.images).map(i => ({ src: i.url as string, alt: i.altText ?? p.title })),
+        rendered: !!ours,
+        model: ours?.model,
+        variants,
     }
-    return live.map((p) => {
-        const known = PRODUCTS.find(k => k.handle === p.handle), variants = flattenConnection(p.variants), renders = known?.renders ?? []
-        return {
-            handle: p.handle,
-            name: p.title,
-            price: formatPriceAmount(variants[0]?.price.amount, locale.value),
-            // facts are written in this repo; the store's copy lags until the next catalog:apply
-            details: known?.details ?? specSections(p.descriptionHtml),
-            sizes: resolveSizeValues({ variantTitles: variants.map(v => v.title), staticLabels: known?.sizes.map(s => s.label) ?? [] }),
-            // the Studio renderings, until app/data/products.ts drops them for photographs
-            pictures: renders.length ? renders : flattenConnection(p.images).map(i => ({ src: i.url as string, alt: i.altText ?? p.title })),
-            rendered: renders.length > 0,
-            model: renders.length ? known?.model : undefined,
-            variants,
-        }
-    })
-})
+}))
 
 const piece = computed(() => pieces.value.find(p => p.handle === open.value))
 
@@ -92,13 +85,15 @@ const missing = () => {
     const { statusText } = resolveNotFoundCopy({ resource: 'product', translate: t })
     return createError({ statusCode: 404, statusMessage: statusText, message: statusText })
 }
-if (open.value && !piece.value) throw missing()
-watch(open, handle => handle && !piece.value && showError(missing()))
+// a piece is only missing if Shopify answered without it
+if (connection.value && open.value && !piece.value) throw missing()
+watch([open, connection], () => connection.value && open.value && !piece.value && showError(missing()))
+onMounted(() => connection.value || refresh())
 
 // so a picture is there the moment its piece opens
-onMounted(() => pieces.value.forEach((p) => {
+onMounted(() => watch(pieces, all => all.forEach((p) => {
     if (p.pictures[0]) new Image().src = p.pictures[0].src
-}))
+}), { immediate: true }))
 
 /** Closing a tall piece above can pull the one just opened off the top of a phone. */
 function keepInView(el: Element) {
@@ -108,7 +103,7 @@ function keepInView(el: Element) {
 
 useSeoMeta({
     title: () => piece.value ? `${piece.value.name} — Stitch & Ash` : 'Stitch & Ash',
-    description: () => piece.value?.details.flatMap(s => s.lines).join(' ') || 'Embroidered hoodies, keychains and patches.',
+    description: () => piece.value?.about || 'Embroidered hoodies, keychains and patches.',
 })
 </script>
 
@@ -126,7 +121,22 @@ useSeoMeta({
                 ><WrittenName /></NuxtLink>
                 <WrittenName v-else />
             </h1>
+            <p
+                v-if="!connection"
+                class="home__closed"
+                role="status"
+            >
+                The shop did not load.
+                <button
+                    type="button"
+                    :disabled="status === 'pending'"
+                    @click="refresh()"
+                >
+                    Try again
+                </button>
+            </p>
             <ul
+                v-else
                 class="home__rows"
                 aria-label="Shop"
             >
@@ -183,6 +193,18 @@ h1 {
     margin: clamp(12px, 3svh, 36px) 0 0;
     padding: 0;
     list-style: none;
+}
+
+.home__closed {
+    margin: clamp(12px, 3svh, 36px) 0 0;
+    color: var(--grey-400);
+}
+
+.home__closed button {
+    min-height: 44px;
+    color: var(--grey-200);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
 }
 
 .home__rows li {
