@@ -243,9 +243,9 @@ Judging whether a price is wrong takes numbers. With under 100 product-page visi
 | 2026-12-26 | Patch | $15 | $6 | Same mistake | Replaced the next day |
 | 2026-12-27 | Keychain | $10 | $15 | $10 made $0.63 an order. $15 makes 56% on cost | A real quote |
 | 2026-12-27 | Patch | $6 | $12 | $6 lost $1.71 an order. $12 makes 50% on cost | A real quote, or patches going by envelope |
-| 2026-12-31 | Keychain | $15 | $20 | Wider than it was priced at, and bought 20 at a time. **Waiting for Olive's yes** | A quote for 14 x 4.8 cm |
-| 2026-12-31 | Patch | $12 | $17 | Printing and stitching costs about $5.53, not $3.63. **Waiting for Olive's yes** | A quote for print and stitching |
-| 2026-12-31 | Hoodie | $110 | $125 | We pay for hoodies that stitch badly. At $110 a bad stretch loses about $10 each. **Waiting for Olive's yes** | The sample, and Apliiq's real stitch count |
+| 2026-12-31 | Keychain | $15 | $20 | Wider than it was priced at, and bought 20 at a time. Olive said yes on 2027-01-01 | A quote for 14 x 4.8 cm |
+| 2026-12-31 | Patch | $12 | $17 | Printing and stitching costs about $5.53, not $3.63. Olive said yes on 2027-01-01 | A quote for print and stitching |
+| 2026-12-31 | Hoodie | $110 | $125 | We pay for hoodies that stitch badly. At $110 a bad stretch loses about $10 each. Olive said yes on 2027-01-01 | The sample, and Apliiq's real stitch count |
 
 ## Open questions for Olive
 
