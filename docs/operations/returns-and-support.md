@@ -18,7 +18,7 @@ Answering customers, giving money back, and handling card disputes.
 | Hoodies | Made after the order, so no returns and no exchanges |
 | Faulty or wrong, anything | Replaced, and we pay |
 
-**Why no size exchange** (Olive, 2027-01-01): a second hoodie costs about $87 with postage, and an order earns about $27. One exchange would use up the profit of about three hoodies, and the one sent back is hard to resell. The cost of that choice is some lost sales, so the sizes have to be right and easy to find.
+**Why no size exchange** (Olive, 2027-01-01): a second hoodie costs about $85 with postage, and an order earns about $30. One exchange would use up the profit of about three hoodies, and the one sent back is hard to resell. The cost of that choice is some lost sales, so the sizes have to be right and easy to find.
 
 US online shops expect [about 19% of sales back](https://nrf.com/research/2025-retail-returns-landscape), and apparel on Shopify [14.5%](https://forthroute.io/blog/ecommerce-return-rate-benchmarks-2026). Two thirds of those are [size, or not looking as expected](https://recustomer.me/en/blog/ecommerce-returns-data-2026). Good measurements and honest photos prevent more than any policy.
 
