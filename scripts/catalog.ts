@@ -6,6 +6,7 @@ import { loadCatalogDirectory, loadCollectionDirectory } from "../src/catalog/lo
 import { pullProduct } from "../src/catalog/pull.ts";
 import { diffInventory } from "../src/catalog/inventory.ts";
 import { diffShipping, loadShippingPolicies } from "../src/catalog/shipping.ts";
+import { applyRefundPolicy, getRefundPolicy, refundPolicyBody } from "../src/catalog/policies.ts";
 import { loadReturnsPolicies } from "../src/catalog/returns.ts";
 import {
   applyCollection,
@@ -146,6 +147,11 @@ async function main() {
     console.log(`${diff.collection.id}:`);
     for (const action of diff.actions) console.log(`  - ${action}`);
   }
+
+  const refundPolicy = refundPolicyBody(returnsPolicies[0]!), liveRefundPolicy = await getRefundPolicy(client);
+  const policyChanged = refundPolicy !== liveRefundPolicy;
+  if (policyChanged) changeCount++;
+  console.log(policyChanged ? `refund policy:\n  - set to:\n${refundPolicy}\n  - was:\n${liveRefundPolicy || "(none)"}` : "refund policy: no changes");
 
   // STI-605: stock is REPORTED, never planned — the same shape shipping already
   // uses, and for the same reason.
@@ -360,6 +366,11 @@ async function main() {
     if (diff.actions.length === 0) continue;
     const collectionId = await applyCollection(client, diff.collection, diff.remote, productIdsByHandle);
     console.log(`${diff.collection.id}: applied ${collectionId}`);
+  }
+
+  if (policyChanged) {
+    await applyRefundPolicy(client, refundPolicy);
+    console.log("refund policy: applied");
   }
 
   console.log("catalog: apply complete");

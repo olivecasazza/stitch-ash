@@ -537,7 +537,7 @@ away. The words are in `app/data/faq.ts`. This is the only page that says "you" 
   shipping price from `catalog/shipping/default.yaml`. CI checks both. Products once carried
   two opposite returns policies (STI-681), which is why there is one source.
 - **Returns policy** was chosen by Olive on 2027-01-01. Change the policy file and `RETURNS`
-  together, and the refund policy in Shopify's settings by hand.
+  together. `catalog:apply` updates Shopify.
 - A delivery time needs a supplier behind it.
 - A question about one piece shows only while Shopify has that piece for sale.
 

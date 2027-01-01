@@ -22,7 +22,7 @@ Answering customers, giving money back, and handling card disputes.
 
 US online shops expect [about 19% of sales back](https://nrf.com/research/2025-retail-returns-landscape), and apparel on Shopify [14.5%](https://forthroute.io/blog/ecommerce-return-rate-benchmarks-2026). Two thirds of those are [size, or not looking as expected](https://recustomer.me/en/blog/ecommerce-returns-data-2026). Good measurements and honest photos prevent more than any policy.
 
-The words customers see are in `catalog/returns/default.yaml` and on the site's About page. The same words are in Shopify under Settings, Policies, as the refund policy (2027-01-01). Change all three together.
+The words customers see are in `catalog/returns/default.yaml` and on the site's About page. `catalog:apply` puts the same words in Shopify as the refund policy. Never edit that one by hand.
 
 ### Rules that apply whatever the policy
 

@@ -85,7 +85,7 @@ test("the returns policy is stated once, on the About page, as declared", async 
   const [policy, ...extra] = await loadReturnsPolicies("catalog/returns");
   assert.equal(extra.length, 0, "declare exactly one returns policy");
   assert.deepEqual(RETURNS, policy!.lines);
-  assert.deepEqual(QUESTIONS.find(q => q.id === "returns")?.answer.slice(0, RETURNS.length), RETURNS);
+  assert.deepEqual(QUESTIONS.find(q => q.id === "returns")?.answer, RETURNS);
   for (const product of catalog) assert.doesNotMatch(product.bodyHtml ?? "", /return|final sale/i, product.handle);
 });
 

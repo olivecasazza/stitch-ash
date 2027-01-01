@@ -5,6 +5,7 @@ How to change what the store says and sells, publish it, undo it, open it, and w
 ## Read this first
 
 - **Shopify is the truth for products**: names, prices, sizes, descriptions and stock (Olive, 2027-01-01). The site shows what Shopify says. The files in `catalog/products/` are a copy, used for checking and for working out profit.
+- **Settings are declared in code**, never edited by hand: the refund policy (`catalog/returns/`), the collections (`catalog/collections/`), and whether an item sells at zero stock (`inventoryPolicy`). `plan` shows any difference and `apply` fixes it. Shipping rates are declared in `catalog/shipping/` and compared, but Shopify's own page still sets them.
 - **Always pull before you apply.** Apply writes the files over Shopify, so an old file would undo a change made by hand.
 - There are two separate things to update: **Shopify** (prices, names, checkout) and **the site** (pages, pictures). They can disagree.
 - Always look at the plan before applying it.
