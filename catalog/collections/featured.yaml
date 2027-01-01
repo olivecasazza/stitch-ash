@@ -9,6 +9,7 @@
 id: stitch-ash.collection.featured
 title: Featured
 handle: featured
+descriptionHtml: "<p>Embroidered pieces in black.</p>"
 products:
   - sku-001
   - sku-002

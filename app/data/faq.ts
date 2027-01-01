@@ -9,6 +9,7 @@ export const RETURNS = [
     'Keychains and patches: send them back unused within 30 days for a refund. You pay the postage. A patch that has been peeled cannot come back.',
     'Hoodies: made for you, so no returns or exchanges.',
     'Faulty or wrong: we replace it, whatever it is.',
+    'For any of these, send us a message first.',
 ]
 
 export const ABOUT = [
@@ -39,7 +40,7 @@ export const QUESTIONS: Question[] = [
     { id: 'delivery', ask: 'When will it arrive?', answer: ['We post within a week of your order. Standard shipping then takes 3 to 7 days.'] },
     // Apliiq: about a week to make, 1 to 5 days in the post. https://help.apliiq.com/portal/en/kb/articles/how-long-does-it-take-to-get-my-order
     { id: 'made-to-order', ask: 'How long does a hoodie take?', answer: ['It is made after you order it. Allow up to three weeks.'], about: 'sku-001' },
-    { id: 'returns', ask: 'Can I return it?', answer: [...RETURNS, 'For any of these, send us a message first.'], link: { to: '/contact', name: 'Contact' } },
+    { id: 'returns', ask: 'Can I return it?', answer: RETURNS, link: { to: '/contact', name: 'Contact' } },
     {
         id: 'sizes',
         ask: 'Which hoodie size do I need?',

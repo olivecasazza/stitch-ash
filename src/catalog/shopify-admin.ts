@@ -88,7 +88,7 @@ export async function createShopifyAdminClient(): Promise<AdminClient> {
   return cachedAdminClient;
 }
 
-async function shopifyAdminFetch(client: AdminClient, query: string, variables?: Record<string, unknown>) {
+export async function shopifyAdminFetch(client: AdminClient, query: string, variables?: Record<string, unknown>) {
   const response = await fetch(`https://${client.domain}/admin/api/2026-04/graphql.json`, {
     method: "POST",
     headers: {
@@ -586,6 +586,7 @@ export async function getCollectionByHandle(client: AdminClient, handle: string)
           id
           title
           handle
+          descriptionHtml
           products(first: 100) { nodes { handle } }
         }
       }
@@ -594,7 +595,7 @@ export async function getCollectionByHandle(client: AdminClient, handle: string)
 
   const data = await shopifyAdminFetch(client, query, { query: `handle:${handle}` }) as {
     collections: {
-      nodes: { id: string; title: string; handle: string; products: { nodes: { handle: string }[] } }[];
+      nodes: { id: string; title: string; handle: string; descriptionHtml: string; products: { nodes: { handle: string }[] } }[];
     };
   };
 
@@ -605,6 +606,7 @@ export async function getCollectionByHandle(client: AdminClient, handle: string)
     id: node.id,
     title: node.title,
     handle: node.handle,
+    descriptionHtml: node.descriptionHtml,
     // Sorted because Shopify returns collection membership in curator order and
     // a positional compare would report drift on every manual reorder.
     productHandles: node.products.nodes.map(p => p.handle).sort(),
@@ -621,6 +623,8 @@ export function diffCollection(collection: CatalogCollection, remote: ShopifyCol
   }
 
   if (collection.title !== remote.title) actions.push(`set title: "${remote.title}" -> "${collection.title}"`);
+
+  if (collection.descriptionHtml !== remote.descriptionHtml) actions.push(`set description: "${remote.descriptionHtml}" -> "${collection.descriptionHtml}"`);
 
   const wanted = [...collection.products].sort();
   const have = remote.productHandles;
@@ -665,6 +669,7 @@ export async function applyCollection(
   const input: Record<string, unknown> = {
     title: collection.title,
     handle: collection.handle,
+    descriptionHtml: collection.descriptionHtml,
   };
   if (remote) input.id = remote.id;
   else input.products = wantedIds;

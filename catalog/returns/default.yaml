@@ -1,12 +1,12 @@
 # The returns policy. Olive chose it on 2027-01-01: returns on what we stock, none on what is made
 # to order, and no size exchanges, because a hoodie we cannot resell costs more than it earns.
 #
-# Nothing here is sent to Shopify. The About page shows `lines` word for word (app/data/faq.ts),
-# and src/catalog/product-copy.test.ts fails if the two differ. The refund policy in Shopify's
-# settings has to be changed by hand to match.
+# `pnpm catalog:apply` makes `lines` the refund policy in Shopify. The About page shows the same
+# words (app/data/faq.ts), and src/catalog/product-copy.test.ts fails if the two differ.
 id: stitch-ash.returns.default
 policyName: Stitch & Ash returns
 lines:
   - "Keychains and patches: send them back unused within 30 days for a refund. You pay the postage. A patch that has been peeled cannot come back."
   - "Hoodies: made for you, so no returns or exchanges."
   - "Faulty or wrong: we replace it, whatever it is."
+  - "For any of these, send us a message first."

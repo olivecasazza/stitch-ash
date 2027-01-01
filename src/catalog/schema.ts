@@ -93,6 +93,7 @@ export const CatalogCollectionSchema = z.object({
   id: z.string(),
   title: z.string(),
   handle: z.string(),
+  descriptionHtml: z.string(),
   sortOrder: z.array(z.string()).optional(),
   products: z.array(z.string()),
 });
@@ -207,9 +208,7 @@ export type ShippingPolicy = z.infer<typeof ShippingPolicySchema>;
 
 /**
  * STI-681: the returns policy, declared once and rendered on the About page.
- * DECLARATION-ONLY, like `ShippingPolicySchema` — no Admin API call reads or
- * writes it; it exists so the copy can be restated from a single source
- * instead of being authored per SKU.
+ * `catalog:apply` writes it to Shopify as the refund policy (policies.ts).
  */
 export const ReturnsPolicySchema = z.object({
   id: z.string(),
@@ -341,6 +340,7 @@ export interface ShopifyCollection {
   id: string;
   title: string;
   handle: string;
+  descriptionHtml: string;
   productHandles: string[];
 }
 

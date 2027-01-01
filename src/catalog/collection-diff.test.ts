@@ -8,6 +8,7 @@ function catalog(partial: Partial<CatalogCollection> = {}): CatalogCollection {
     id: "stitch-ash.collection.featured",
     title: "Featured",
     handle: "featured",
+    descriptionHtml: "<p>Black.</p>",
     products: ["sku-001", "sku-002", "sku-003"],
     ...partial,
   };
@@ -18,12 +19,17 @@ function remote(partial: Partial<ShopifyCollection> = {}): ShopifyCollection {
     id: "gid://shopify/Collection/1",
     title: "Featured",
     handle: "featured",
+    descriptionHtml: "<p>Black.</p>",
     productHandles: ["sku-001", "sku-002", "sku-003"],
     ...partial,
   };
 }
 
 describe("diffCollection membership (STI-471)", () => {
+  it("reports a description edited by hand", () => {
+    assert.deepEqual(diffCollection(catalog(), remote({ descriptionHtml: "<p>Old.</p>" })).actions, ['set description: "<p>Old.</p>" -> "<p>Black.</p>"']);
+  });
+
   it("reports no actions when membership already matches", () => {
     assert.deepEqual(diffCollection(catalog(), remote()).actions, []);
   });
