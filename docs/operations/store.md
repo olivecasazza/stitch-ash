@@ -73,6 +73,10 @@ The two commit numbers must match. A green run is not proof. See [the QA checkli
 
 A deploy goes through while Shopify's "Opening soon" password is on, so the preview keeps up before launch. Nobody can check out until you turn that password off, which is on the opening-day list below.
 
+## Not for sale yet
+
+The hoodie and the patch are **Draft** in Shopify (Olive, 2027-01-01), so the site does not show them. Set each one to Active when its sample is in your hands and has passed [quality.md](quality.md). The questions about it on the About page come back by themselves.
+
 ## Opening day
 
 Do these in order. Each one is a yes or no.
@@ -86,7 +90,7 @@ Do these in order. Each one is a yes or no.
 
 **Store**
 
-- [ ] Refund, shipping, privacy, terms and contact pages are published in Shopify. None are today
+- [ ] Shipping, terms and contact pages are published in Shopify. Refund and privacy are (2027-01-01)
 - [ ] An email address on the domain sends and receives
 - [ ] A test message from the contact page arrives somewhere you read. On 2026-12-25 the live form could not save messages, because Cloudflare had no storage attached (`STITCH_BUG_REPORTS`)
 - [ ] Shopify Payments is on, with a bank account

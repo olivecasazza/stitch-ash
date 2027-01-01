@@ -538,7 +538,8 @@ away. The words are in `app/data/faq.ts`. This is the only page that says "you" 
   two opposite returns policies (STI-681), which is why there is one source.
 - **Returns policy** was chosen by Olive on 2027-01-01. Change the policy file and `RETURNS`
   together, and the refund policy in Shopify's settings by hand.
-- No delivery time until a supplier has confirmed one in writing.
+- A delivery time needs a supplier behind it.
+- A question about one piece shows only while Shopify has that piece for sale.
 
 ### Navigation
 - One row on every page: the written name on the left, linking home; Shop, About,
