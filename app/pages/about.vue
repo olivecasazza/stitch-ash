@@ -3,6 +3,21 @@ import { ABOUT, QUESTIONS } from '~/data/faq'
 
 const localePath = useLocalePath()
 
+// a question about a piece goes when the piece is not for sale
+const { data: handles } = await useStorefrontData('about-products', `#graphql
+  query FetchAboutProducts($first: Int) {
+    products(first: $first) {
+      nodes {
+        handle
+      }
+    }
+  }
+`, {
+    variables: { first: 50 },
+    transform: data => data?.products?.nodes.map(p => p.handle),
+})
+const questions = computed(() => QUESTIONS.filter(q => !q.about || handles.value?.includes(q.about)))
+
 useSeoMeta({ title: 'About — Stitch & Ash', description: ABOUT[0] })
 </script>
 
@@ -19,7 +34,7 @@ useSeoMeta({ title: 'About — Stitch & Ash', description: ABOUT[0] })
 
         <h2>Questions</h2>
         <section
-            v-for="q in QUESTIONS"
+            v-for="q in questions"
             :id="q.id"
             :key="q.id"
         >

@@ -3,8 +3,9 @@ policyName: STITCH AND ASH pilot shipping
 originCountryCode: US
 currencyCode: USD
 processingTime:
-  madeToOrderMinDays: 14
-  madeToOrderMaxDays: 35
+  # Apliiq: about a week, two at most. https://help.apliiq.com/portal/en/kb/articles/how-long-does-it-take-to-get-my-order
+  madeToOrderMinDays: 7
+  madeToOrderMaxDays: 14
 tracking:
   required: true
   notifyCustomer: true

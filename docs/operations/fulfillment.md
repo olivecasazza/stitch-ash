@@ -47,7 +47,10 @@ This is [federal law](https://www.ecfr.gov/current/title-16/chapter-I/subchapter
 >
 > Sorry. Olive
 
-The catalog file says 14 to 35 days for made-to-order. The page gives no time, so the law gives you 30. **Fix that before opening**: state a time a supplier has confirmed, on the page.
+The About page promises two things (Olive, 2027-01-01):
+
+- **Keychains and patches are posted within a week**, and take 3 to 7 days. So only sell them when they are on your shelf.
+- **A hoodie arrives within three weeks.** [Apliiq says](https://help.apliiq.com/portal/en/kb/articles/how-long-does-it-take-to-get-my-order) about a week to make and 1 to 5 days in the post. The first order of a design also waits for an artist to check it, and a hoodie that is out of stock waits longer. Time the sample: if it takes more than two weeks, change the page.
 
 ## Stock
 
