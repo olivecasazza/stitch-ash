@@ -43,6 +43,7 @@ const hasLines = computed(() => lines.value.length > 0)
 
 <template>
     <main class="cart wrap--wide">
+        <Breadcrumbs :page="$t('cart.title')" />
         <h1 class="page-title">
             {{ $t('cart.title') }}
         </h1>
@@ -209,7 +210,7 @@ const hasLines = computed(() => lines.value.length > 0)
 }
 
 .cart__totals-amount {
-  color: var(--bone);
+  color: var(--grey-200);
   font-size: var(--text-lg);
 }
 

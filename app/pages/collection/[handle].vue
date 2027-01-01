@@ -71,12 +71,7 @@ useSeoMeta({
 
 <template>
   <main class="wrap" style="padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 8vw, 6rem);">
-    <!-- Breadcrumb -->
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <NuxtLink to="/" class="breadcrumb__link">Home</NuxtLink>
-      <span class="breadcrumb__sep" aria-hidden="true">/</span>
-      <span class="breadcrumb__current">{{ collection?.title }}</span>
-    </nav>
+    <Breadcrumbs :page="collection?.title ?? ''" />
 
     <h1 class="collection-title">{{ collection?.title }}</h1>
 
@@ -89,44 +84,11 @@ useSeoMeta({
 </template>
 
 <style scoped>
-.breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-block-end: var(--space-2xl);
-  font-size: var(--text-xs);
-  color: var(--grey-400);
-}
-
-.breadcrumb__link {
-  color: var(--grey-400);
-  text-decoration: none;
-  transition: color var(--transition-base);
-}
-
-.breadcrumb__link:hover,
-.breadcrumb__link:focus-visible {
-  color: var(--bone);
-  /* components.focus-ring — 2px stroke, 4px offset (STI-578). This control
-     carried `outline: none` on :focus-visible, leaving a colour shift as its
-     whole focus affordance; same defect STI-608 and STI-614 ruled on. */
-  outline: 2px solid var(--focus);
-  outline-offset: 4px;
-}
-
-.breadcrumb__sep {
-  color: var(--border-rule);
-}
-
-.breadcrumb__current {
-  color: var(--grey-400);
-}
-
 .collection-title {
   margin: 0 0 var(--space-xl);
   font-weight: 500;
   font-size: clamp(2rem, 4vw, 3rem);
-  color: var(--bone);
+  color: var(--grey-200);
   line-height: 1.05;
 }
 

@@ -39,7 +39,7 @@ options:
     values: ["Default Title"]
 variants:
   - sku: sku-003
-    price: "12.00"
+    price: "17.00"
     option1: "Default Title"
     inventoryManagement: SHOPIFY
     inventoryPolicy: CONTINUE

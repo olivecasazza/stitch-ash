@@ -56,14 +56,10 @@ useSeoMeta({
 
 <template>
   <main class="wrap" style="padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 8vw, 6rem);">
-    <!-- Breadcrumb -->
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <NuxtLink to="/" class="breadcrumb__link">Home</NuxtLink>
-      <span class="breadcrumb__sep" aria-hidden="true">/</span>
-      <NuxtLink :to="localePath(`/blog/${handle}`)" class="breadcrumb__link">{{ blog?.title }}</NuxtLink>
-      <span class="breadcrumb__sep" aria-hidden="true">/</span>
-      <span class="breadcrumb__current">{{ articleData?.title }}</span>
-    </nav>
+    <Breadcrumbs
+      :page="articleData?.title ?? ''"
+      :between="[{ name: blog?.title ?? '', to: `/blog/${handle}` }]"
+    />
 
     <article class="article-content measure stack-lg">
       <h1 class="article-title">{{ articleData?.title }}</h1>
@@ -77,45 +73,11 @@ useSeoMeta({
 </template>
 
 <style scoped>
-.breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-block-end: var(--space-2xl);
-  font-size: var(--text-xs);
-  color: var(--grey-400);
-  flex-wrap: wrap;
-}
-
-.breadcrumb__link {
-  color: var(--grey-400);
-  text-decoration: none;
-  transition: color var(--transition-base);
-}
-
-.breadcrumb__link:hover,
-.breadcrumb__link:focus-visible {
-  color: var(--bone);
-  /* components.focus-ring — 2px stroke, 4px offset (STI-578). This control
-     carried `outline: none` on :focus-visible, leaving a colour shift as its
-     whole focus affordance; same defect STI-608 and STI-614 ruled on. */
-  outline: 2px solid var(--focus);
-  outline-offset: 4px;
-}
-
-.breadcrumb__sep {
-  color: var(--border-rule);
-}
-
-.breadcrumb__current {
-  color: var(--grey-400);
-}
-
 .article-title {
   margin: 0;
   font-weight: 500;
   font-size: clamp(2rem, 4vw, 3rem);
-  color: var(--bone);
+  color: var(--grey-200);
   line-height: 1.05;
 }
 
@@ -134,7 +96,7 @@ useSeoMeta({
 .article-body :deep(h3),
 .article-body :deep(h4) {
   font-weight: 500;
-  color: var(--bone);
+  color: var(--grey-200);
   margin-block: var(--space-2xl) var(--space-lg);
 }
 
@@ -151,7 +113,7 @@ useSeoMeta({
 }
 
 .article-body :deep(a) {
-  color: var(--bone);
+  color: var(--grey-200);
   text-decoration: underline;
   text-underline-offset: 2px;
 }

@@ -84,7 +84,7 @@ It measures the stitching itself. The hoodie design is one size on every hoodie,
 
 - **FIX** means it is not ready. Up to 2% of the lettering may break a limit, because pen strokes end in points. That 2% is our choice too.
 - **ask** means only the supplier can say. Put it in the message.
-- When a supplier gives their own limits, put them in `app/stitch/sewable.ts` and run it again.
+- When a supplier gives their own limits, put them in `app/stitch/sewable.ts` and run it again. What our makers publish, and how each design measures up, is in [vendors.md](vendors.md#will-they-turn-our-designs-down). None of them names a thread weight.
 - **It cannot tell you** how black thread looks on black cloth, how much the cloth pulls, or whether a join shows. Only a sewn sample can.
 
 **Rings too small to fill with stitches** keep their size and shape and are made another way. The check says which rings, and the pictures draw them that way. Each product's choice is `small` in `app/stitch/products/`.
@@ -150,7 +150,7 @@ Buildbot runs the check on every pull request, so a picture like that cannot rea
 
 "2.5%" does not mean 2.5% bad is fine. It is the [worst average you would put up with](https://qualityinspection.org/what-is-the-aql/) over many deliveries. Critical faults are always zero.
 
-Hoodies: check every one, always. There will never be so many that a $110 item is worth guessing about.
+Hoodies: check every one, always. There will never be so many that a $125 item is worth guessing about.
 
 ## Wear it and wash it
 
@@ -166,7 +166,7 @@ Do this once per blank and per design, before selling.
 | Shrinking | Over 5% in either direction |
 | Puckering round the design | Worse than the sample and it does not press out |
 | Thread colour on a damp white cloth | Any |
-| Pilling | You would be annoyed at $110 |
+| Pilling | You would be annoyed at $125 |
 | Backing on bare skin | Scratches |
 | Patch on fleece, washed | Comes off. Then the page must say "sew on for washing" |
 

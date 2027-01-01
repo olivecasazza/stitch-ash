@@ -41,10 +41,10 @@ fixed:
   monthly:
     - { name: Shopify Basic paid monthly, cost: 39.00, status: published }
     - { name: Domain, cost: 1.25, status: estimate }
+    - { name: "Insurance, from the first hoodie sold", cost: 43.00, status: estimate } # https://www.insureon.com/retail-business-insurance/clothing-stores/cost
   once:
-    - { name: Hoodie samples, cost: 200.00, status: estimate }
-    - { name: Keychain sample and tape, cost: 110.00, status: published } # https://aefemblem.com, $75 back on ordering
-    - { name: Patch sample run, cost: 60.00, status: estimate }
+    # $68.55 of goods, $1 fee, $11 digitizing, $15.65 postage, and some room: they charge more for a sample and do not say how much
+    - { name: Hoodie sample, cost: 110.00, status: estimate }
 
 products:
   sku-001:
@@ -54,7 +54,7 @@ products:
     routes:
       contract:
         title: Chosen blank, six rings at 37 cm, stitched by a US embroiderer
-        postage: { cost: 10.50, status: published } # USPS Ground Advantage, 2 lb, zone 5
+        postage: { cost: 10.87, status: published } # USPS Ground Advantage, 2 lb, zone 5, from 2027-01-17, fuel surcharge included
         supplierCoversFaults: false
         costs:
           - { name: Blank HYKL0008, cost: 20.30, status: published }
@@ -70,52 +70,66 @@ products:
       apliiq:
         title: Apliiq on demand, 12.5 oz Independent IND420XD, dropped shoulder, six rings at 34 cm
         postage: { cost: 15.65, status: estimate } # their 32 to 47.9 oz band. Under 32 oz it is 11.80: weigh the sample
-        supplierCoversFaults: true # their mistakes, reported within 30 days. Not sizing, and not fine detail that sews badly
+        supplierCoversFaults: false # they fix their own mistakes, but not puckering or detail that sews badly, which is what is likely here: https://help.apliiq.com/portal/en/kb/articles/how-to-prepare-artwork-for-custom-embroidery
         costs:
           - { name: Hoodie IND420XD, cost: 38.95, status: published }
           - { name: "Stitching, 64,000", cost: 29.60, status: estimate } # $10 for 15,000, then $0.40 per 1,000
           - { name: Fulfilment fee, cost: 1.00, status: published }
           - { name: "Digitizing, $11 over 10", cost: 1.10, status: published }
+          - { name: "California tax, on the orders sent there", cost: 0.80, status: estimate } # 9.5% of goods on about 1 in 8, unless they accept a resale certificate
       apliiqten: # its back takes 33 x 33 cm at most
         title: The same at 33 cm on the 10 oz Independent IND4000
         postage: { cost: 11.80, status: estimate }
-        supplierCoversFaults: true
+        supplierCoversFaults: false
         costs:
           - { name: Hoodie IND4000, cost: 29.45, status: published }
           - { name: "Stitching, 61,000", cost: 28.40, status: estimate }
           - { name: Fulfilment fee, cost: 1.00, status: published }
           - { name: "Digitizing, $11 over 10", cost: 1.10, status: published }
+          - { name: "California tax, on the orders sent there", cost: 0.80, status: estimate } # 9.5% of goods on about 1 in 8, unless they accept a resale certificate
       apliiqmid:
         title: The same on the 8.5 oz Independent SS4500
         postage: { cost: 11.80, status: estimate }
-        supplierCoversFaults: true
+        supplierCoversFaults: false
         costs:
           - { name: Hoodie SS4500, cost: 19.40, status: published }
           - { name: "Stitching, 64,000", cost: 29.60, status: estimate }
           - { name: Fulfilment fee, cost: 1.00, status: published }
           - { name: "Digitizing, $11 over 10", cost: 1.10, status: published }
+          - { name: "California tax, on the orders sent there", cost: 0.80, status: estimate } # 9.5% of goods on about 1 in 8, unless they accept a resale certificate
   sku-002:
-    current: aef
+    current: small
     routes:
-      aef:
-        title: AEF Emblem, 100 pieces
-        postage: { cost: 8.24, status: published } # USPS Ground Advantage, under 1 lb, zone 5
+      small:
+        title: 4inBandana, 20 pieces
+        postage: { cost: 8.45, status: published } # USPS Ground Advantage, under 1 lb, zone 5, from 2027-01-17, fuel surcharge included: https://shopkeepersbrief.com/guides/usps-price-increase-january-2027
         supplierCoversFaults: false
         costs:
-          - { name: Keychain with ring, cost: 5.32, status: published } # https://aefemblem.com/aef-keytags-keychains/aef-embroidered-remove-before-flight-key-tags/
+          # Published for 140 x 30 mm. Ours is 48 mm wide, so ask. 50 pieces are $3.99 each. Freight is free
+          - { name: Keychain with ring, cost: 7.99, status: estimate } # https://4inbandana.com/custom-flight-tags
+          - { name: Inspecting and packing, cost: 1.00, status: estimate } # 3 minutes at $20 an hour
+          - { name: Mailer and card, cost: 0.60, status: estimate }
+      aef:
+        title: AEF Emblem, 100 pieces
+        postage: { cost: 8.45, status: published }
+        supplierCoversFaults: false
+        costs:
+          # $5.32 is for 1 1/4 in wide. Ours is 1 7/8 in, so this is their next size up. It could be $8
+          - { name: Keychain with ring, cost: 6.38, status: estimate } # https://aefemblem.com/aef-keytags-keychains/aef-embroidered-remove-before-flight-key-tags/
           - { name: Freight in, cost: 0.25, status: estimate }
           - { name: Inspecting and packing, cost: 1.00, status: estimate } # 3 minutes at $20 an hour
           - { name: Mailer and card, cost: 0.60, status: estimate }
   sku-003:
-    current: patches247
+    current: combo
     routes:
-      patches247:
-        title: 247Patches, 100 pieces
-        postage: { cost: 8.24, status: published }
+      # Print and stitching on one patch. 247Patches is cheaper but lists no such patch
+      combo:
+        title: Patches.co, 100 pieces, printed and stitched
+        postage: { cost: 8.45, status: published }
         supplierCoversFaults: false
         costs:
-          - { name: 9 cm bills as 4 in, cost: 3.63, status: published } # https://247patches.com/patch-borders/merrowed/
-          - { name: Adhesive back at 15%, cost: 0.54, status: published }
+          - { name: 9 cm bills as 4 in, cost: 5.53, status: published } # https://www.patches.co/us/info/patch-pricing
+          - { name: Adhesive back, cost: 0.83, status: estimate } # 15%, as others charge
           - { name: Inspecting and packing, cost: 1.00, status: estimate }
           - { name: Mailer and card, cost: 0.60, status: estimate }
       envelope:
@@ -124,8 +138,8 @@ products:
         postage: { cost: 1.69, status: published } # 1 oz: https://www.usps.com/ship/first-class-mail.htm
         supplierCoversFaults: false
         costs:
-          - { name: 9 cm bills as 4 in, cost: 3.63, status: published }
-          - { name: Adhesive back at 15%, cost: 0.54, status: published }
+          - { name: 9 cm bills as 4 in, cost: 5.53, status: published }
+          - { name: Adhesive back, cost: 0.83, status: estimate }
           - { name: Inspecting and packing, cost: 1.00, status: estimate }
           - { name: Card and envelope, cost: 0.40, status: estimate }
           - { name: Extra losses without tracking, cost: 0.30, status: estimate }

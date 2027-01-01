@@ -10,6 +10,7 @@ useSeoMeta({ title: 'Orders — Stitch & Ash' })
 
 <template>
   <main class="account wrap--wide">
+    <Breadcrumbs page="Orders" />
     <h1 class="page-title">Orders</h1>
     <p>Sign in with the email from checkout to see status and tracking.</p>
     <a :href="CUSTOMER_ACCOUNT_URL" class="btn-primary">Open orders</a>
@@ -35,7 +36,7 @@ useSeoMeta({ title: 'Orders — Stitch & Ash' })
 }
 
 .account__help a {
-  color: var(--bone);
+  color: var(--grey-200);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }

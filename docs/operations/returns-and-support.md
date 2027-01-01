@@ -14,7 +14,7 @@ Answering customers, giving money back, and handling card disputes.
 
 | Policy | Costs | Good for |
 | --- | --- | --- |
-| A. No returns except faulty | Least money, most lost sales. People will not buy a $110 hoodie from a stranger if they cannot send it back | Made one at a time to order |
+| A. No returns except faulty | Least money, most lost sales. People will not buy a $125 hoodie from a stranger if they cannot send it back | Made one at a time to order |
 | B. Exchange or refund within 30 days, unworn, buyer pays postage back | Some returns. Item can usually be resold | Stock |
 | C. Free returns, 30 days | Most. Big shops do this | Not us |
 

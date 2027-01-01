@@ -41,11 +41,11 @@ const name = useId()
 
 .sizes label:hover span,
 .sizes input:checked + span {
-  color: var(--white);
+  color: var(--grey-200);
 }
 
 .sizes input:checked + span {
-  border-color: var(--bone);
+  border-color: var(--grey-200);
 }
 
 .sizes input:focus-visible + span {

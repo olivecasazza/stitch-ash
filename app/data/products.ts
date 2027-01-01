@@ -46,7 +46,7 @@ export const PRODUCTS: StaticProduct[] = [
     {
         handle: 'sku-001',
         name: 'Hoodie',
-        price: 110,
+        price: 125,
         details: [
             { label: 'Material', lines: ['420 gsm fleece.', '75% cotton, 25% polyester.'] },
             { label: 'Fit', lines: ['Oversized, dropped shoulder.', '65 cm across the chest in L.', 'No drawcord.'] },
@@ -64,7 +64,7 @@ export const PRODUCTS: StaticProduct[] = [
     {
         handle: 'sku-002',
         name: 'Keychain',
-        price: 15,
+        price: 20,
         details: [
             { label: 'Material', lines: ['Black twill.', 'Corded edge.', 'Metal split ring.'] },
             { label: 'Size', lines: ['14 × 4.8 cm.'] },
@@ -82,7 +82,7 @@ export const PRODUCTS: StaticProduct[] = [
     {
         handle: 'sku-003',
         name: 'Patch',
-        price: 12,
+        price: 17,
         details: [
             { label: 'Material', lines: ['Black twill.', 'Corded edge.'] },
             { label: 'Size', lines: ['Round, 9 cm across.'] },

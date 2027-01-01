@@ -5,7 +5,8 @@ Finding suppliers, comparing quotes, ordering safely, and what to do when one le
 ## Read this first
 
 - Nobody has been contacted yet. Olive approves every first message, every sample and every order.
-- Never order stock without holding a sample made by the same people, on the same item, with the same thread.
+- Never order stock without holding a sample made by the same people, on the same item, with the same thread. The one exception: a run of 25 or fewer is the sample, if you can afford to lose all of it and have seen a photo of the first one.
+- No bulk order is needed to start. See [the $200 to $400 start](money-and-tax.md#start-with-200-to-400).
 - Compare suppliers on cost per piece you can sell, landed in your hands. Not on the price they quote.
 - Goods from China now pay duty from the first dollar, and your blank may pay about half its price again.
 - First order is always money you can afford to lose.
@@ -17,7 +18,7 @@ Finding suppliers, comparing quotes, ordering safely, and what to do when one le
 | Print on demand (Apliiq, Printful) | One hoodie at a time, no stock, they replace faults | Their blanks, and only the spots they stitch |
 | Contract embroiderer | Your blanks, better stitching, any thread | Who pays when they ruin one |
 | Factory that does both | 50 or more of the same thing, cheapest each | Duty, freight, weeks of waiting, hard to return |
-| Patch and keychain makers | 100 pieces at a time | Their minimums and size steps |
+| Patch and keychain makers | 10 to 100 pieces at a time | Their minimums and size steps |
 
 | Orders a month | Hoodie route |
 | --- | --- |
@@ -33,10 +34,31 @@ Finding suppliers, comparing quotes, ordering safely, and what to do when one le
 | Print Press Co, Illinois | Stitching on your blanks | About $1 per 1,000 stitches, no minimum, $40 digitizing, free from 24 | Largest hoop, who pays for ruined blanks |
 | French Press Custom, California | The same | 24 minimum, hoops to about 12 x 14 in | Whether they take your blanks |
 | US Colorworks, North Carolina | The same, larger runs | 6 minimum, published stitch prices | Largest size |
-| [Apliiq](https://www.apliiq.com/custom/embroidery), made in the US | On demand, stitched on the back | Up to 34 x 35 cm on the back, 33 x 33 on the IND4000: each hoodie's page has a table. $10 up to 15,000 stitches, then $0.40 per 1,000. Hoodies $19 to $39, $1 a piece, $11 digitizing. Connects to Shopify. Nothing smaller than 2 mm | Which hoodies take a design this big, extra cost for XXL. Postage is $15.65 over 2 lb. [One help page](https://help.apliiq.com/portal/en/kb/articles/i-can-t-expand-my-artwork-to-it-s-full-size) still says 4 x 4 inches |
+| [Apliiq](https://www.apliiq.com/custom/embroidery), made in the US | On demand, stitched on the back | Up to 34 x 35 cm on the back, 33 x 33 on the IND4000: each hoodie's page has a table. $10 up to 15,000 stitches, then $0.40 per 1,000. Hoodies $19 to $39, $1 a piece, $11 digitizing. Connects to Shopify. Nothing smaller than 2 mm, and [what they refuse](#will-they-turn-our-designs-down) | Which hoodies take a design this big, extra cost for XXL. Postage is $15.65 over 2 lb. [One help page](https://help.apliiq.com/portal/en/kb/articles/i-can-t-expand-my-artwork-to-it-s-full-size) still says 4 x 4 inches |
 | Printful | On demand, chest and front only | No minimum, replaces faults reported in 30 days. Up to 10 x 6 in on the front. It does not stitch hoodie backs | |
-| [AEF Emblem](https://aefemblem.com/aef-keytags-keychains/aef-embroidered-remove-before-flight-key-tags/) | Keychain | $5.32 at 100, no set-up fee, both sides stitched, 12 to 14 days | Whether our lettering is too fine |
-| [247Patches](https://247patches.com/patch-borders/merrowed/) | Patch | 4 in size $3.63 at 100, plus 15% for adhesive, free proof and freight | The same |
+| **[4inBandana](https://4inbandana.com/custom-flight-tags)** | Keychain, first run | 20 for $7.99 each, 50 for $3.99, free freight and design help. Standard tag is 140 x 30 mm, other shapes made | Price at 48 mm wide, how fine they can stitch, where they are made |
+| [Custom Patch Guy](https://custompatchguy.com/custom-keychains/), Nashville | Keychain, small runs | 25 minimum, sometimes fewer. Makes one for approval first | Every price |
+| [Super Label Store](https://superlabelstore.com/products/embroidered-keychains) | Keychain, smallest run | 10 for $118, at 127 x 25 mm. Other shapes made | Price at our size |
+| [AEF Emblem](https://aefemblem.com/aef-keytags-keychains/aef-embroidered-remove-before-flight-key-tags/) | Keychain, once it sells | 100 minimum. $5.32 at 1 1/4 in wide, other sizes on request. No set-up fee, both sides stitched, 12 to 14 days. Sample $35 plus $75, the $75 back on ordering | Price at our 1 7/8 in |
+| [Patches.co](https://www.patches.co/us/info/patch-pricing) | Patch, print and stitching | 4 in size $5.53 at 100, $4.53 at 3 1/2 in | Fewer than 100, adhesive, corded edge |
+| [Custom Patches Factory](https://custompatchesfactory.com/product/embroidery-printed-patch/) | Patch, print and stitching, small runs | 10 minimum, corded edge, peel and stick 50¢, free physical proof | Price, which only their calculator shows |
+| [247Patches](https://247patches.com/patch-borders/merrowed/) | Not our patch | 4 in size $3.63 at 100. Lists no patch that is both printed and stitched | |
+
+## Will they turn our designs down?
+
+Checked 2026-12-31 against what each maker publishes. A "yes" here is not a promise: only a sewn sample is.
+
+| | Ours | Their rule | Risk |
+| --- | --- | --- | --- |
+| **Hoodie**, Apliiq | Lines: 0.3% under 2 mm. Smallest letters 9.3 mm. 33.5 x 34.8 cm. One colour. About 64,100 stitches | [Nothing under 2 mm. Letters 1/4 in at least, 1/2 in recommended. 5 colours](https://help.apliiq.com/portal/en/kb/articles/how-to-prepare-artwork-for-custom-embroidery). 34.2 x 34.9 cm on this hoodie | **Low to medium.** It fits by 1 mm. 4.2% of it is gaps under 2 mm, and tightly packed, decorated letters are what they warn about |
+| **Keychain** | Satin 1 mm and up, and 17% of it is under 1.27 mm. Twigs 0.5 mm. Gaps 0.7 mm | None published by these makers. Others say satin needs [about 1 mm](https://www.embrizo.com/guides/satin-stitch-width) | **Medium.** Drawn for 60-weight thread. In 40-weight the trunks are at the limit, and twigs may be thickened or dropped |
+| **Patch** | Stitched letters 5.5 and 4.7 mm. Lines 1 mm. Rings 3 to 6 printed, 3.5 to 2.1 mm | 247Patches advises [letters about 6 mm](https://247patches.com/guides/how-to-design-a-custom-patch) and [lines 1 mm](https://247patches.com/logo-patches/) | **High.** Needs a maker that prints and stitches one patch, and one that accepts small letters because the print underneath carries the shape |
+
+**Thread weight:** none of these makers states one on the pages read. Ordinary embroidery is 40-weight. The hoodie is drawn for that. The keychain and the patch are drawn for 60-weight, which is finer. Ask before anything else, and if the answer is 40, ask for their thinnest line and smallest gap.
+
+**What Apliiq will not pay for:** stitching that does not "run cleanly", [puckering](https://help.apliiq.com/portal/en/kb/articles/how-to-reduce-puckering-or-pulling-for-custom-embroidery), or wrong artwork. [They may cancel, hold or change](https://help.apliiq.com/portal/en/kb/articles/artwork-requirements-your-responsibilities-1-2-2024) an order that breaks their rules. Order a **sample**, not a dropship order: [only samples and bulk orders always get an artist's check](https://help.apliiq.com/portal/en/kb/articles/why-is-sample-price-higher-than-dropshipping-price).
+
+**The files to send** for the keychain are in [art/keychain-maker](../../art/keychain-maker/): the message, the spec, and the drawing at real size.
 
 ## Check them before you ask for money details
 
@@ -177,10 +199,10 @@ Leaving a supplier: pay what is owed, collect the stitch files and leftover blan
 
 ## Open questions for Olive
 
-1. **When do we start asking for quotes?** Not yet (Olive, 2026-12-27). Nobody writes to a supplier until she says so. Then: the factory behind your blank, Print Press Co, and one embroiderer near you.
+1. **When do we start asking for quotes?** The keychain message is written and Olive sends it herself (2026-12-30). Nobody else writes to a supplier. The hoodie and patch come after.
 2. **Is a polyester-rich hoodie all right?** Recommended: decide after touching a sample. It pills more and sounds cheaper on the page, and cotton-rich pays less duty.
 3. **Is there a local embroiderer you could visit?** Worth more than any review.
 
 ## Sources checked
 
-Read 2026-12-26: CBP on [de minimis](https://www.cbp.gov/trade/basic-import-export/e-commerce/faqs), [purchases under $2,500](https://www.cbp.gov/trade/basic-import-export/internet-purchases) and [forced labour](https://www.cbp.gov/trade/forced-labor/UFLPA), [record keeping](https://www.ecfr.gov/current/title-19/chapter-I/part-163), [Incoterms](https://www.trade.gov/know-your-incoterms), [China holidays 2027](https://www.timeanddate.com/holidays/china/2027), AEF and 247Patches price pages. Embroiderer and Printful details come from research on 2026-12-24 and were not reopened. Payment splits, tolerances and scorecard limits are suggestions, not standards.
+Read 2026-12-26: CBP on [de minimis](https://www.cbp.gov/trade/basic-import-export/e-commerce/faqs), [purchases under $2,500](https://www.cbp.gov/trade/basic-import-export/internet-purchases) and [forced labour](https://www.cbp.gov/trade/forced-labor/UFLPA), [record keeping](https://www.ecfr.gov/current/title-19/chapter-I/part-163), [Incoterms](https://www.trade.gov/know-your-incoterms), [China holidays 2027](https://www.timeanddate.com/holidays/china/2027), AEF and 247Patches price pages. Read 2026-12-31: every page linked in the shortlist above except the hoodie rows, and in "Will they turn our designs down?". Embroiderer and Printful details come from research on 2026-12-24 and were not reopened. Payment splits, tolerances and scorecard limits are suggestions, not standards.

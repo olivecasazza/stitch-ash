@@ -44,7 +44,7 @@ const amount = computed(() => formatPriceAmount(props.price, locale.value))
 .product-card {
     display: grid;
     align-content: start;
-    color: var(--bone);
+    color: var(--grey-200);
 }
 
 .product-card img {
@@ -70,6 +70,6 @@ const amount = computed(() => formatPriceAmount(props.price, locale.value))
 
 .product-card:is(:hover, :focus-visible) .product-card__line {
     padding-inline: var(--space-sm);
-    color: var(--white);
+    color: var(--grey-200);
 }
 </style>

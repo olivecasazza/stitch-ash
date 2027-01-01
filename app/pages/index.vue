@@ -115,7 +115,17 @@ useSeoMeta({
 <template>
     <main class="home wrap--wide">
         <div class="home__column">
-            <h1><WrittenName /></h1>
+            <Breadcrumbs
+                v-if="piece"
+                :page="piece.name"
+            />
+            <h1>
+                <NuxtLink
+                    v-if="piece"
+                    :to="localePath('/')"
+                ><WrittenName /></NuxtLink>
+                <WrittenName v-else />
+            </h1>
             <ul
                 class="home__rows"
                 aria-label="Shop"
@@ -198,7 +208,7 @@ h1 {
 
 .home__row:is(:hover, :focus-visible, [aria-expanded='true']),
 .home__row:is(:hover, :focus-visible, [aria-expanded='true']) span {
-    color: var(--white);
+    color: var(--grey-200);
 }
 
 .home__row:is(:hover, :focus-visible):not([aria-expanded='true']) {

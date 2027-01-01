@@ -3,7 +3,9 @@ const { quantity } = useCart()
 const localePath = useLocalePath()
 const route = useRoute()
 
-const home = computed(() => route.meta.landing === true)
+/** The landing, with or without a piece open. */
+const landing = computed(() => route.meta.landing === true)
+const home = computed(() => landing.value && !route.params.handle)
 const cartLabel = computed(() => `Cart, ${quantity.value ?? 0} items`)
 </script>
 
@@ -11,7 +13,7 @@ const cartLabel = computed(() => `Cart, ${quantity.value ?? 0} items`)
     <header class="site-header wrap--wide">
         <!-- The landing carries the name at full size, so the header leaves it out there. -->
         <NuxtLink
-            v-if="!home"
+            v-if="!landing"
             :to="localePath('/')"
             class="site-header__name"
         >
@@ -55,15 +57,11 @@ const cartLabel = computed(() => `Cart, ${quantity.value ?? 0} items`)
     display: flex;
     align-items: center;
     min-height: 44px;
-    color: var(--bone);
+    color: var(--grey-200);
 }
 
 .site-header__name > * {
     width: clamp(6.5rem, 9vw, 8.5rem);
-}
-
-.site-header__name:hover {
-    color: var(--white);
 }
 
 .site-header__nav {
@@ -84,11 +82,11 @@ const cartLabel = computed(() => `Cart, ${quantity.value ?? 0} items`)
 }
 
 .site-header__nav a:hover {
-    color: var(--white);
+    color: var(--grey-200);
 }
 
 .site-header__nav a[aria-current='page'] {
-    color: var(--bone);
+    color: var(--grey-200);
     text-decoration: underline dashed;
 }
 

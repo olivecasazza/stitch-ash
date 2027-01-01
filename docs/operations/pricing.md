@@ -11,39 +11,55 @@ How to set, check and change a price here. The arithmetic is done by `pnpm prici
 - On a small item the supplier's price is only about a third of the real cost. Postage is the biggest part.
 - Nobody changes a live price without Olive saying yes to the number.
 
-## Where prices stand, 2026-12-28
+## Where prices stand, 2026-12-31
 
 ```sh
 pnpm pricing                          # every product at its catalog price
 pnpm pricing sku-002=18 sku-003=14    # try other prices without changing anything
 ```
 
-| Product | Price | Profit per order | On cost | Price for 50% | Price for 100% |
-| --- | --- | --- | --- | --- | --- |
-| Hoodie, six rings at 34 cm, Apliiq, 12.5 oz, dropped shoulder | $110 | $17.87 | 19% | $140 | $192 |
-| The same at 33 cm on a 10 oz hoodie | $110 | $32.42 | 42% | $117 | $160 |
-| The same at 34 cm on an 8.5 oz hoodie | $110 | $41.27 | 60% | $103 | $141 |
-| Keychain | $15 | $5.38 | 56% | $15 | $20 |
-| Patch, tracked parcel | $12 | $3.99 | 50% | $12 | $17 |
-| Patch, plain envelope | $12 | $5.03 | 72% | $11 | $15 |
+| Product | Price | Profit per order | On cost | In a bad stretch | Price for 50% | Price for 100% |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Keychain, 20 at a time** | **$20** | $7.39 | 59% | $2.41 | $19 | $26 |
+| Keychain, 100 at a time from AEF | $20 | $8.81 | 79% | $4.15 | $17 | $23 |
+| **Patch, printed and stitched, 100 at a time, tracked** | **$17** | $6.24 | 58% | $1.72 | $17 | $22 |
+| The same in a plain envelope, $2 postage | $17 | $7.49 | 79% | $4.67 | $14 | $20 |
+| **Hoodie, 12.5 oz, made to order by Apliiq** | **$125** | $27.41 | 28% | $4.07 | $148 | $203 |
+| The same on a 10 oz hoodie, 33 cm | $125 | $42.62 | 52% | $22.69 | $124 | $169 |
+| The same on an 8.5 oz hoodie | $125 | $51.86 | 71% | $34.01 | $109 | $149 |
 
 These use published prices and labelled guesses, not quotes. The command prints which lines are still guesses. Rerun it rather than trusting this table.
 
 What it says:
 
-1. **Keychain and patch reach the target, just.** A bad stretch takes nearly all of the profit on a patch.
-2. **The hoodie works at $110 only if it costs $54 or less**, finished, packed and landed. Made on demand it costs $51 to $71, depending on the hoodie. Olive finds $110 too expensive (2026-12-28).
+1. **The old prices, $110, $15 and $12, all lost money in a bad stretch** once the costs were put right (2026-12-31). Postage rises on 17 January, the keychain is wider than the size it was priced at, the patch is printed as well as stitched, and Apliiq does not replace a hoodie because its stitching puckered.
+2. **Say yes to a keychain quote up to about $8.60 each** at $20. Above that it misses 50%, and above about $9.70 a bad stretch loses money.
+3. **The hoodie stays under 50%**, as Olive allowed, and still earns the most per order. $120 would lose about 60¢ in a bad stretch.
+4. **[Apliiq VIP](https://www.apliiq.com/print-on-demand/join-apliiq-very-important-partner)** costs $29.99 a month and takes 20% off goods and stitching, about $14 a hoodie. It pays from the third hoodie in a month. With it, $115 earns about $32.
+5. **Printful cannot make our back design.** It embroiders the chest, a large front and the wrists of its hoodies, not the back.
 
-   Profit here is after the goods, postage, packing, card fees and expected losses. It is before the monthly bills (about $40), samples (about $370 once), advertising, income tax and your own time. What each saving does at $110:
+Profit here is after the goods, postage, packing, card fees and expected losses. It is before everything in the next section.
 
-   | Hoodie | As it is | Customer pays $8 shipping | [Apliiq VIP](https://www.apliiq.com/print-on-demand/join-apliiq-very-important-partner), 20% off | Both | Price for 50% with both |
-   | --- | --- | --- | --- | --- | --- |
-   | 12.5 oz | $18 | $25 | $32 | $39 | $106 |
-   | 10 oz | $32 | $40 | $44 | $52 | $86 |
-   | 8.5 oz | $41 | $49 | $51 | $59 | $75 |
+## What the business costs to run
 
-   VIP costs about $30 to $40 a month, so it needs 3 or 4 hoodies a month to pay.
-3. **Printful cannot make our back design.** It embroiders the chest, a large front and the wrists of its hoodies, not the back. An earlier version of this page said otherwise. See [what to ask a supplier for](#work-backwards-from-the-price).
+| Every month | | |
+| --- | --- | --- |
+| Shopify Basic | $39 | $29 if paid yearly |
+| Domain | $1.25 | |
+| Insurance | $43 | Estimate. From the first hoodie sold to a stranger |
+| **Bills** | **about $83** | 12 keychain orders pay them, or 4 hoodies |
+| Your time, about 21 hours at $20 | $420 | 10 minutes each weekday, 30 on Mondays, an hour at month end, 3 hours of marketing a week. Packing is counted in each item |
+
+If two in five orders are a keychain, two in five a patch and one in five a hoodie, an order earns about $10.90. **Eight orders a month pay the bills. About 46 also pay you $20 an hour.** Under that you are working for less, which is normal at the start. Know the number.
+
+Not counted anywhere, because they depend on you or are not known yet:
+
+- Income tax. Put 30% of profit aside. See [money-and-tax.md](money-and-tax.md).
+- A yearly LLC fee, and city or county business tax.
+- Photographs, and patches given away.
+- Stock that never sells.
+- Apliiq's extra charge for XXL. They do not publish it.
+- Changed-mind returns, which the policy does not accept.
 
 ## The five ways to price, and which to use when
 
@@ -99,7 +115,7 @@ Most pricing mistakes are a missing line, not bad arithmetic. The first version 
 
 **In every order**
 
-- [ ] Postage at the real weight to a middle distance. [USPS Ground Advantage, commercial, zone 5](https://www.usps.com/business/prices/2026/s-ground-advantage-com.csv): $8.24 under 1 lb, $10.50 at 2 lb (prices from 14 September 2026).
+- [ ] Postage at the real weight to a middle distance. USPS Ground Advantage, commercial, zone 5: $8.45 under 1 lb, $10.87 at 2 lb, [from 17 January 2027](https://shopkeepersbrief.com/guides/usps-price-increase-january-2027), with the new 11% fuel surcharge.
 - [ ] Card fee. [Shopify Basic](https://www.shopify.com/pricing) takes 2.9% + 30¢ on standard cards and 3.5% + 30¢ on premium ones, on the whole amount including shipping and sales tax.
 - [ ] Losses, below.
 
@@ -109,10 +125,10 @@ Most pricing mistakes are a missing line, not bad arithmetic. The first version 
 
 ## Shipping is part of the price
 
-- We charge $8 under $70 and nothing from $70. A small parcel costs about $8.24 to post, so the $8 covers the stamp and nothing else.
-- To the buyer, a $12 patch is a $20 patch. Judge small items by that total.
+- We charge $8 under $70 and nothing from $70. A small parcel costs about $8.45 to post, so the $8 does not quite cover the stamp.
+- To the buyer, a $17 patch is a $25 patch. Judge small items by that total.
 - An item added to an order that ships anyway is worth much more. The calculator prints both. That is why sets beat single patches.
-- **A patch can go in an envelope.** Flat, untracked, $1.69 of postage. At $11 plus $2 for mail the buyer pays $13 instead of $20, and it still reaches 50%. The rules for the envelope are in [fulfillment.md](fulfillment.md). It needs its own shipping option in Shopify.
+- **A patch can go in an envelope.** Flat, untracked, $1.69 of postage. At $14 plus $2 for mail the buyer pays $16 instead of $25, and it still reaches 50%. The rules for the envelope are in [fulfillment.md](fulfillment.md). It needs its own shipping option in Shopify.
 - At $70 the postage becomes ours. An order of $69 earns more than one of $70, so no price or bundle should sit between $70 and about $80.
 - Do not hide a higher shipping charge to rescue a low price. Raise the price.
 
@@ -143,30 +159,30 @@ Under 50 orders, one bad parcel looks like a trend. Keep the assumed rate unless
 
 Suppliers answer "what do you want to pay?" better than "how much is it?". The calculator prints the most the goods may cost at a price.
 
-At $110 and 50% profit, the finished hoodie may cost **$54.10** landed and packed. For the chosen blank from China:
+At $125 and 50% profit, the finished hoodie may cost **$62.59** landed and packed. For the chosen blank from China:
 
 ```
-  54.10  all goods
+  62.59  all goods
 -  3.20  inspecting, packing, mailer
 -  6.00  freight (guess)
-= 44.90  for the hoodie and duty
+= 53.39  for the hoodie and duty
 /  1.52  duty at 52% (guess, to be confirmed by a broker)
-= 29.54  most to pay the factory, stitched
+= 35.13  most to pay the factory, stitched
 - 20.30  blank
-=  9.24  most to pay for the embroidery, each
+= 14.83  most to pay for the embroidery, each
 ```
 
-So the question for that factory is: "Can you stitch this back design for $9 or less each at 50 pieces, and at what size?" If not, the choices are a smaller or lighter design, a higher price, or another blank. Fewer stitches is the strongest lever: US embroiderers charge from about [$0.40](https://uscolorworks.com/embroidery-pricing) to [$1 per 1,000 stitches](https://printpressco.com/pages/embroidery-quote), and a ring that is mostly gaps costs far less than a filled one.
+So the question for that factory is: "Can you stitch this back design for $14 or less each at 50 pieces, and at what size?" If not, the choices are a smaller or lighter design, a higher price, or another blank. Fewer stitches is the strongest lever: US embroiderers charge from about [$0.40](https://uscolorworks.com/embroidery-pricing) to [$1 per 1,000 stitches](https://printpressco.com/pages/embroidery-quote), and a ring that is mostly gaps costs far less than a filled one.
 
 ## Quantity: cheaper each, more to lose
 
-| Keychains | Each | Order total | Sold before profit, at $15 |
-| --- | --- | --- | --- |
-| 100 | $5.32 | $532 | about 50 |
-| 250 | $3.64 | $910 | about 85 |
-| 500 | $2.90 | $1,450 | about 135 |
+| Keychains | From | Each | Order total | Sold before profit, at $20 |
+| --- | --- | --- | --- | --- |
+| **20** | [4inBandana](https://4inbandana.com/custom-flight-tags) | $7.99 | **$160** | 11 |
+| 50 | the same | $3.99 | $200 | 14 |
+| 100 | [AEF Emblem](https://aefemblem.com/aef-keytags-keychains/aef-embroidered-remove-before-flight-key-tags/) | about $6.38 | $638 | 42 |
 
-[AEF Emblem prices](https://aefemblem.com/aef-keytags-keychains/aef-embroidered-remove-before-flight-key-tags/). The last column is the order total divided by what is left of each $15 sale after everything except the keychain itself, about $10.70.
+All three are for a narrower tag than ours, so expect more. The last column is the order total divided by what is left of each $20 sale after everything except the keychain itself, about $15.
 
 Rules:
 
@@ -184,7 +200,7 @@ Rules:
 | 33% | nothing |
 
 - No sales in the first 90 days. There is no "usual" price to discount from yet, and a fake one breaks [federal rules on former-price comparisons](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-233). See [legal.md](legal.md).
-- Give something extra instead of money off. A patch costs under $6 and feels like more.
+- Give something extra instead of money off. A patch costs about $8 and feels like more.
 - Any code needs an end date, a limit on uses, and a run through the calculator at the reduced price.
 - Never below the "no profit" price, except to clear seconds or a retired design.
 - Friends and family: cost plus postage. Decide once, write it down.
@@ -193,7 +209,7 @@ Rules:
 
 Shops usually expect to pay about half the shelf price, because [keystone](https://www.shopify.com/blog/what-is-keystone-pricing) means doubling what they paid.
 
-- An item can be sold wholesale only if half its price still covers goods and freight. At $15 the keychain sells to a shop at $7.50 against $7.17 of goods. That is not a business. At the 250-piece price it starts to be.
+- An item can be sold wholesale only if half its price still covers goods and freight. At $20 the keychain sells to a shop at $10 against $9.59 of goods. That is not a business. At 50 pieces or more it starts to be.
 - Say no to wholesale until the item earns 100% on cost at retail.
 - Consignment (the shop pays after it sells) suits one or two friendly shops. Terms are in [marketing.md](marketing.md).
 
@@ -227,15 +243,20 @@ Judging whether a price is wrong takes numbers. With under 100 product-page visi
 | 2026-12-26 | Patch | $15 | $6 | Same mistake | Replaced the next day |
 | 2026-12-27 | Keychain | $10 | $15 | $10 made $0.63 an order. $15 makes 56% on cost | A real quote |
 | 2026-12-27 | Patch | $6 | $12 | $6 lost $1.71 an order. $12 makes 50% on cost | A real quote, or patches going by envelope |
+| 2026-12-31 | Keychain | $15 | $20 | Wider than it was priced at, and bought 20 at a time. Olive said yes on 2027-01-01 | A quote for 14 x 4.8 cm |
+| 2026-12-31 | Patch | $12 | $17 | Printing and stitching costs about $5.53, not $3.63. Olive said yes on 2027-01-01 | A quote for print and stitching |
+| 2026-12-31 | Hoodie | $110 | $125 | We pay for hoodies that stitch badly. At $110 a bad stretch loses about $10 each. Olive said yes on 2027-01-01 | The sample, and Apliiq's real stitch count |
 
 ## Open questions for Olive
 
-1. **Send patches by envelope?** Then $11 plus $2 postage reaches 50%. Making the patch 8.8 cm instead of 9 also drops it to the supplier's next size down and saves about 50¢ each.
-2. **What does the hoodie cost?** It is the 12.5 oz from Apliiq (Olive, 2026-12-30). At $110 it makes 19% on cost, against 50% and more on the small things, which fits the rule above. Below about $108 a bad stretch loses money, unless the customer pays the postage or VIP takes 20% off.
+1. **Send patches by envelope?** Then $14 plus $2 postage reaches 50%. Making the patch 8.8 cm instead of 9 also drops it to the supplier's next size down and saves $1 each, but makes letters that are already small smaller.
+2. **What does the hoodie cost?** It is the 12.5 oz from Apliiq (Olive, 2026-12-30). At $125 it makes 28% on cost, against 58% and more on the small things, which fits the rule above. Below about $121 a bad stretch loses money, unless the customer pays the postage or VIP takes 20% off. Olive found $110 too expensive on 2026-12-28, so the other way out is the 10 oz or 8.5 oz hoodie.
 3. **How big is the back design?** 34 cm wide on every size (Olive, 2026-12-29), unless a cheaper way to go bigger turns up.
 4. **What is an hour of your time worth?** $20 is assumed.
 
 ## Sources checked
+
+Read 2026-12-31: 4inBandana, AEF Emblem and Patches.co prices, [Apliiq prices](https://help.apliiq.com/portal/en/kb/articles/understanding-apliiq-dropship-product-pricing) and [artwork rules](https://help.apliiq.com/portal/en/kb/articles/how-to-prepare-artwork-for-custom-embroidery), Shopify plans, and postage from 17 January. USPS has not put its own 2027 price list where the 2026 one was, so that comes from two articles that agree.
 
 Read 2026-12-26: [Shopify, pricing products for profit](https://help.shopify.com/en/manual/products/details/product-pricing/determine-pricing), [Shopify, keystone pricing](https://www.shopify.com/blog/what-is-keystone-pricing), [Shopify plans and card rates](https://www.shopify.com/pricing), [Shopify, chargebacks](https://help.shopify.com/en/manual/payments/chargebacks/chargeback-process), [Shopify, refunds](https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders), [USPS Ground Advantage commercial prices](https://www.usps.com/business/prices/2026/s-ground-advantage-com.csv), [247Patches prices](https://247patches.com/patch-borders/merrowed/), [AEF Emblem prices](https://aefemblem.com/aef-keytags-keychains/aef-embroidered-remove-before-flight-key-tags/), [Recustomer returns data](https://recustomer.me/en/blog/ecommerce-returns-data-2026), [Return rates by category](https://forthroute.io/blog/ecommerce-return-rate-benchmarks-2026), [Shipping insurance break-even](https://ecommopsindex.com/learn/ship-self-insure-breakeven/).
 
