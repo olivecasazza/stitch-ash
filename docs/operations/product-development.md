@@ -25,11 +25,11 @@ From an idea to something on sale, and off sale again.
 | 8. Small run | The smallest quantity that pays | Sold half in 60 days | Sold under 10% in 60 days with 300 visitors | See pricing |
 | 9. Keep, change or end | Review at day 30 and 90 | | | |
 
-## Where our three are, 2026-12-31
+## Where our three are, 2027-01-01
 
 | | Stage | Next step | In the way |
 | --- | --- | --- | --- |
-| Hoodie | 4 to 5 | Buy one sample from Apliiq, about $110 | It meets [their rules](vendors.md#will-they-turn-our-designs-down), just. They do not refund puckering. $125 leaves about $27 |
+| Hoodie | 4 to 5 | Buy one sample from Apliiq, about $110 | It meets [their rules](vendors.md#will-they-turn-our-designs-down), just. They do not refund puckering. $125 leaves about $30 |
 | Keychain | 3 to 4 | Olive sends [the message](../../art/keychain-maker/message.md). Start with 20 | Which thread weight they use, and the price at 4.8 cm wide. $20 pays up to about $8.60 each |
 | Patch | 3 | Waits until keychains have paid for it | Needs a maker that prints and stitches, and accepts 4.7 mm letters |
 
@@ -48,9 +48,9 @@ From an idea to something on sale, and off sale again.
 | 52 cm, six rings | 94,000 | $41 | 2 to 4 |
 | 52 cm, five rings | 84,000 | $37 | 2 to 4 |
 | 37 cm, six rings | 67,000 | $30 | 1, and 2 on XL and XXL |
-| **34 cm wide, six rings, at Apliiq** | 64,000 | $30 | 1 |
+| **34 cm wide, five open rings, at Apliiq** | 59,000 | $28 | 1 |
 
-**Six rings** (Olive asked for five to seven, 2026-12-29). Every ring on the hoodie is filled with stitches, and the smallest printed letters on the patch are 2.1 mm, which can still be read. A seventh would be 1.7 mm.
+**Five rings on the hoodie** (Olive, 2027-01-01), wider apart than before, so the words start to show in one thread. Every ring is filled with stitches. **Six on the patch** (she asked for five to seven, 2026-12-29). The smallest printed letters on the patch are 2.1 mm, which can still be read. A seventh would be 1.7 mm.
 
 **Bigger than one hoop** means two or more placements that must line up. It costs more, fails more, and can show a join. Two ways round it: a shop with a larger machine, or a factory that stitches the back before sewing the hoodie together. Ask for a sample before believing any of them.
 

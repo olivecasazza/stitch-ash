@@ -43,7 +43,7 @@ fixed:
     - { name: Domain, cost: 1.25, status: estimate }
     - { name: "Insurance, from the first hoodie sold", cost: 43.00, status: estimate } # https://www.insureon.com/retail-business-insurance/clothing-stores/cost
   once:
-    # $68.55 of goods, $1 fee, $11 digitizing, $15.65 postage, and some room: they charge more for a sample and do not say how much
+    # $66.55 of goods, $1 fee, $11 digitizing, $15.65 postage, and some room: they charge more for a sample and do not say how much
     - { name: Hoodie sample, cost: 110.00, status: estimate }
 
 products:
@@ -53,7 +53,7 @@ products:
     current: apliiq
     routes:
       contract:
-        title: Chosen blank, six rings at 37 cm, stitched by a US embroiderer
+        title: Chosen blank, five rings at 37 cm, stitched by a US embroiderer
         postage: { cost: 10.87, status: published } # USPS Ground Advantage, 2 lb, zone 5, from 2027-01-17, fuel surcharge included
         supplierCoversFaults: false
         costs:
@@ -61,19 +61,19 @@ products:
           - { name: Import duty at 52%, cost: 10.56, status: estimate }
           - { name: Freight from China, cost: 6.00, status: estimate }
           - { name: Freight to and from the embroiderer, cost: 3.00, status: estimate }
-          - { name: "Stitching, 67,000 at the 24-piece rate", cost: 29.78, status: estimate } # https://uscolorworks.com/embroidery-pricing: $5.84 for 10,000, then $0.42 per 1,000. Moving the hoop may cost more
+          - { name: "Stitching, 63,000 at the 24-piece rate", cost: 28.10, status: estimate } # https://uscolorworks.com/embroidery-pricing: $5.84 for 10,000, then $0.42 per 1,000. Moving the hoop may cost more
           - { name: Inspecting and packing, cost: 1.70, status: estimate } # 5 minutes at $20 an hour
           - { name: Mailer and card, cost: 1.50, status: estimate }
       # One at a time, no stock, up to 5 thread shades online: https://www.apliiq.com/custom/embroidery
       # Prices: https://help.apliiq.com/portal/en/kb/articles/understanding-apliiq-dropship-product-pricing
       # XXL costs more, they do not say how much. VIP takes 20% off goods and stitching for about $30 to $40 a month
       apliiq:
-        title: Apliiq on demand, 12.5 oz Independent IND420XD, dropped shoulder, six rings at 34 cm
+        title: Apliiq on demand, 12.5 oz Independent IND420XD, dropped shoulder, five rings at 34 cm
         postage: { cost: 15.65, status: estimate } # their 32 to 47.9 oz band. Under 32 oz it is 11.80: weigh the sample
         supplierCoversFaults: false # they fix their own mistakes, but not puckering or detail that sews badly, which is what is likely here: https://help.apliiq.com/portal/en/kb/articles/how-to-prepare-artwork-for-custom-embroidery
         costs:
           - { name: Hoodie IND420XD, cost: 38.95, status: published }
-          - { name: "Stitching, 64,000", cost: 29.60, status: estimate } # $10 for 15,000, then $0.40 per 1,000
+          - { name: "Stitching, 59,000", cost: 27.60, status: estimate } # $10 for 15,000, then $0.40 per 1,000
           - { name: Fulfilment fee, cost: 1.00, status: published }
           - { name: "Digitizing, $11 over 10", cost: 1.10, status: published }
           - { name: "California tax, on the orders sent there", cost: 0.80, status: estimate } # 9.5% of goods on about 1 in 8, unless they accept a resale certificate
@@ -83,7 +83,7 @@ products:
         supplierCoversFaults: false
         costs:
           - { name: Hoodie IND4000, cost: 29.45, status: published }
-          - { name: "Stitching, 61,000", cost: 28.40, status: estimate }
+          - { name: "Stitching, 56,000", cost: 26.40, status: estimate }
           - { name: Fulfilment fee, cost: 1.00, status: published }
           - { name: "Digitizing, $11 over 10", cost: 1.10, status: published }
           - { name: "California tax, on the orders sent there", cost: 0.80, status: estimate } # 9.5% of goods on about 1 in 8, unless they accept a resale certificate
@@ -93,7 +93,7 @@ products:
         supplierCoversFaults: false
         costs:
           - { name: Hoodie SS4500, cost: 19.40, status: published }
-          - { name: "Stitching, 64,000", cost: 29.60, status: estimate }
+          - { name: "Stitching, 59,000", cost: 27.60, status: estimate }
           - { name: Fulfilment fee, cost: 1.00, status: published }
           - { name: "Digitizing, $11 over 10", cost: 1.10, status: published }
           - { name: "California tax, on the orders sent there", cost: 0.80, status: estimate } # 9.5% of goods on about 1 in 8, unless they accept a resale certificate
