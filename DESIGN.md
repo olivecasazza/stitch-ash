@@ -287,6 +287,9 @@ warm-bone era.
   header, the landing and the inner pages share one left edge.
   Mirrored as `--gutter`. Like `--text-display`, it is a `clamp()` and so
   cannot be a `spacing:` key (dimensions only); it is stated here.
+- **Big screens** — up to 1600px wide, 1rem is 16px. Past that the root font
+  size is `max(100%, min(50% + 0.5vw, 1.7svh))`, so type, pictures and
+  measures grow together, and stop where they would no longer fit the height.
 - **Section spacing** — `section-sm 32px`, `section-md 48px`,
   `section-lg 64px`, `section-xl 96px`. Pick the smallest one that still
   separates the blocks. These are the top of the 4px grid re-expressed under

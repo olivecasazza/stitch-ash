@@ -173,7 +173,9 @@ useSeoMeta({
 /* The whole shop in one screen: the name, and what there is. A piece opens where it stands. */
 .home {
     --row: clamp(44px, 7.2svh, 64px);
-    --picture: min(44vw, 100svh - 9rem);
+    /* just under half the page, which stops growing before a wide screen does */
+    --half: calc((min(100vw, var(--content-wide)) - 2 * var(--gutter)) * 0.48);
+    --picture: min(var(--half), 100svh - 9rem);
 
     position: relative;
     display: grid;
@@ -182,7 +184,7 @@ useSeoMeta({
 }
 
 .home__column {
-    width: min(44vw, 90svh);
+    width: min(var(--half), 90svh);
 }
 
 h1 {
