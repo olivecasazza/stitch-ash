@@ -56,7 +56,7 @@ The About page promises two things (Olive, 2027-01-01):
 
 Start with stock for the keychain and patch, and either stock or made-to-order for the hoodie. Not both for the same item.
 
-Shopify is set to keep selling at zero for everything. That is right only for made-to-order. When keychains and patches are real stock, change `inventoryPolicy` to `DENY` in their files.
+Keychains and patches stop selling at zero and show "Sold out" (2027-01-01). **When a delivery arrives, count it and type the number into Shopify**, under Products, Inventory. They go on sale at once. The hoodie keeps selling at zero, because it is made to order.
 
 **When to reorder:**
 
