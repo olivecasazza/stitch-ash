@@ -4,6 +4,8 @@
 * { box-sizing: border-box; }
 
 html {
+  /* Every size is in rem, so past 1600px the whole page grows with the screen, as long as it still fits the height. */
+  font-size: max(100%, min(50% + 0.5vw, 1.7svh));
   color-scheme: dark;
   background: var(--ink-black);
 }
