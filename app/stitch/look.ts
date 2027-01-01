@@ -12,10 +12,10 @@ import type { NumberKey, Settings } from './settings'
 export const RING: Partial<Record<NumberKey, [label: string, from: number, to: number]>> = {
     phrases: ['names on the outer ring', 7, 7],
     rings: ['rings', 4, 10],
-    pitch: ['ring spacing', 3.25, 3.9],
+    pitch: ['ring spacing', 3.25, 4.8],
     shrink: ['letters shrink inward', 0.83, 0.92],
-    gap: ['letter spacing', -0.91, -0.5],
-    weight: ['stroke weight', 1.39, 1.6],
+    gap: ['letter spacing', -0.91, -0.4],
+    weight: ['stroke weight', 1.25, 1.6],
     tall: ['tall stems', 1.35, 1.6],
 }
 /** The hole or the rim this far from the middle is one you can see: under half a millimetre on a patch. */

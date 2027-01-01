@@ -11,7 +11,7 @@ How to set, check and change a price here. The arithmetic is done by `pnpm prici
 - On a small item the supplier's price is only about a third of the real cost. Postage is the biggest part.
 - Nobody changes a live price without Olive saying yes to the number.
 
-## Where prices stand, 2026-12-31
+## Where prices stand, 2027-01-01
 
 ```sh
 pnpm pricing                          # every product at its catalog price
@@ -24,9 +24,9 @@ pnpm pricing sku-002=18 sku-003=14    # try other prices without changing anythi
 | Keychain, 100 at a time from AEF | $20 | $8.81 | 79% | $4.15 | $17 | $23 |
 | **Patch, printed and stitched, 100 at a time, tracked** | **$17** | $6.24 | 58% | $1.72 | $17 | $22 |
 | The same in a plain envelope, $2 postage | $17 | $7.49 | 79% | $4.67 | $14 | $20 |
-| **Hoodie, 12.5 oz, made to order by Apliiq** | **$125** | $27.41 | 28% | $4.07 | $148 | $203 |
-| The same on a 10 oz hoodie, 33 cm | $125 | $42.62 | 52% | $22.69 | $124 | $169 |
-| The same on an 8.5 oz hoodie | $125 | $51.86 | 71% | $34.01 | $109 | $149 |
+| **Hoodie, 12.5 oz, made to order by Apliiq** | **$125** | $29.50 | 31% | $6.63 | $145 | $198 |
+| The same on a 10 oz hoodie, 33 cm | $125 | $44.71 | 56% | $25.25 | $120 | $165 |
+| The same on an 8.5 oz hoodie | $125 | $53.95 | 76% | $36.57 | $105 | $144 |
 
 These use published prices and labelled guesses, not quotes. The command prints which lines are still guesses. Rerun it rather than trusting this table.
 
@@ -34,8 +34,8 @@ What it says:
 
 1. **The old prices, $110, $15 and $12, all lost money in a bad stretch** once the costs were put right (2026-12-31). Postage rises on 17 January, the keychain is wider than the size it was priced at, the patch is printed as well as stitched, and Apliiq does not replace a hoodie because its stitching puckered.
 2. **Say yes to a keychain quote up to about $8.60 each** at $20. Above that it misses 50%, and above about $9.70 a bad stretch loses money.
-3. **The hoodie stays under 50%**, as Olive allowed, and still earns the most per order. $120 would lose about 60¢ in a bad stretch.
-4. **[Apliiq VIP](https://www.apliiq.com/print-on-demand/join-apliiq-very-important-partner)** costs $29.99 a month and takes 20% off goods and stitching, about $14 a hoodie. It pays from the third hoodie in a month. With it, $115 earns about $32.
+3. **The hoodie stays under 50%**, as Olive allowed, and still earns the most per order. Under $118 it loses money in a bad stretch.
+4. **[Apliiq VIP](https://www.apliiq.com/print-on-demand/join-apliiq-very-important-partner)** costs $29.99 a month and takes 20% off goods and stitching, about $14 a hoodie. It pays from the third hoodie in a month. With it, $115 earns about $34.
 5. **Printful cannot make our back design.** It embroiders the chest, a large front and the wrists of its hoodies, not the back.
 
 Profit here is after the goods, postage, packing, card fees and expected losses. It is before everything in the next section.
@@ -47,10 +47,10 @@ Profit here is after the goods, postage, packing, card fees and expected losses.
 | Shopify Basic | $39 | $29 if paid yearly |
 | Domain | $1.25 | |
 | Insurance | $43 | Estimate. From the first hoodie sold to a stranger |
-| **Bills** | **about $83** | 12 keychain orders pay them, or 4 hoodies |
+| **Bills** | **about $83** | 12 keychain orders pay them, or 3 hoodies |
 | Your time, about 21 hours at $20 | $420 | 10 minutes each weekday, 30 on Mondays, an hour at month end, 3 hours of marketing a week. Packing is counted in each item |
 
-If two in five orders are a keychain, two in five a patch and one in five a hoodie, an order earns about $10.90. **Eight orders a month pay the bills. About 46 also pay you $20 an hour.** Under that you are working for less, which is normal at the start. Know the number.
+If two in five orders are a keychain, two in five a patch and one in five a hoodie, an order earns about $11.35. **Eight orders a month pay the bills. About 45 also pay you $20 an hour.** Under that you are working for less, which is normal at the start. Know the number.
 
 Not counted anywhere, because they depend on you or are not known yet:
 
@@ -250,7 +250,7 @@ Judging whether a price is wrong takes numbers. With under 100 product-page visi
 ## Open questions for Olive
 
 1. **Send patches by envelope?** Then $14 plus $2 postage reaches 50%. Making the patch 8.8 cm instead of 9 also drops it to the supplier's next size down and saves $1 each, but makes letters that are already small smaller.
-2. **What does the hoodie cost?** It is the 12.5 oz from Apliiq (Olive, 2026-12-30). At $125 it makes 28% on cost, against 58% and more on the small things, which fits the rule above. Below about $121 a bad stretch loses money, unless the customer pays the postage or VIP takes 20% off. Olive found $110 too expensive on 2026-12-28, so the other way out is the 10 oz or 8.5 oz hoodie.
+2. **What does the hoodie cost?** It is the 12.5 oz from Apliiq (Olive, 2026-12-30). At $125 it makes 31% on cost, against 58% and more on the small things, which fits the rule above. Below about $118 a bad stretch loses money, unless the customer pays the postage or VIP takes 20% off. Olive found $110 too expensive on 2026-12-28, so the other way out is the 10 oz or 8.5 oz hoodie.
 3. **How big is the back design?** 34 cm wide on every size (Olive, 2026-12-29), unless a cheaper way to go bigger turns up.
 4. **What is an hour of your time worth?** $20 is assumed.
 

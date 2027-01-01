@@ -50,7 +50,7 @@ Checked 2026-12-31 against what each maker publishes. A "yes" here is not a prom
 
 | | Ours | Their rule | Risk |
 | --- | --- | --- | --- |
-| **Hoodie**, Apliiq | Lines: 0.3% under 2 mm. Smallest letters 9.3 mm. 33.5 x 34.8 cm. One colour. About 64,100 stitches | [Nothing under 2 mm. Letters 1/4 in at least, 1/2 in recommended. 5 colours](https://help.apliiq.com/portal/en/kb/articles/how-to-prepare-artwork-for-custom-embroidery). 34.2 x 34.9 cm on this hoodie | **Low to medium.** It fits by 1 mm. 4.2% of it is gaps under 2 mm, and tightly packed, decorated letters are what they warn about |
+| **Hoodie**, Apliiq | Lines: 1% under 2 mm. Smallest letters 9.6 mm. 33.5 x 34.8 cm. One colour. About 59,300 stitches | [Nothing under 2 mm. Letters 1/4 in at least, 1/2 in recommended. 5 colours](https://help.apliiq.com/portal/en/kb/articles/how-to-prepare-artwork-for-custom-embroidery). 34.2 x 34.9 cm on this hoodie | **Low to medium.** It fits by 1 mm. 7.5% of it is gaps under 2 mm, and tightly packed, decorated letters are what they warn about |
 | **Keychain** | Satin 1 mm and up, and 17% of it is under 1.27 mm. Twigs 0.5 mm. Gaps 0.7 mm | None published by these makers. Others say satin needs [about 1 mm](https://www.embrizo.com/guides/satin-stitch-width) | **Medium.** Drawn for 60-weight thread. In 40-weight the trunks are at the limit, and twigs may be thickened or dropped |
 | **Patch** | Stitched letters 5.5 and 4.7 mm. Lines 1 mm. Rings 3 to 6 printed, 3.5 to 2.1 mm | 247Patches advises [letters about 6 mm](https://247patches.com/guides/how-to-design-a-custom-patch) and [lines 1 mm](https://247patches.com/logo-patches/) | **High.** Needs a maker that prints and stitches one patch, and one that accepts small letters because the print underneath carries the shape |
 
@@ -80,7 +80,7 @@ Run [`pnpm sewable`](quality.md#can-it-be-sewn) first. If it says FIX, the desig
 > Hi, I run a small clothing shop and need a quote.
 >
 > - Garment: black pullover hoodie, 400 gsm fleece, 65% polyester 35% cotton. I supply them. / You supply them.
-> - Design: one circle of lettering on the upper back, six rings, one thread colour. File attached at real size.
+> - Design: one circle of lettering on the upper back, five rings, one thread colour. File attached at real size.
 > - Size: 34 cm wide, the same on every size.
 > - Detail: letters [x] mm high, lines no thinner than 1.27 mm, gaps no smaller than 1 mm.
 > - Thread: dark grey, on the black garment, with a shine so it shows when light hits it. Which brand and number would you use? Rayon or polyester?

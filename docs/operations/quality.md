@@ -45,15 +45,16 @@ The settings Olive chose are the design. Nothing below is changed to make someth
 | --- | --- |
 | Names on the outer ring | 7 |
 | Rings | 4 to 10 |
-| Ring spacing | 3.25 to 3.9, so the rings lock into each other |
+| Ring spacing | 3.25 to 4.8. Tighter locks the rings into each other, looser lets the words show |
 | Letters shrink inward | 0.83 to 0.92 |
-| Letter spacing | -0.91 to -0.5, packed tight |
-| Stroke weight | 1.39 to 1.6 |
+| Letter spacing | -0.91 to -0.4, packed tight |
+| Stroke weight | 1.25 to 1.6 |
 | Tall stems | 1.35 to 1.6 |
 | Hole and rim off the middle | At most 0.5% of its width. Every writing is centred on them, not on where the pen started |
 | Longer strokes on one side | At most 2.5%. The two she sent back were 4.5% and 5.6% |
 | Uneven around the ring | At most 8.5%. The one she sent back was 12% |
 
+- **The looser end is the hoodie's.** It is sewn in one thread, so Olive picked a ring whose words start to show (2027-01-01). Overlapping edges went from 46% to 18%.
 - **A line of lettering** is centred by its small letters as much as by its tall ones.
 - **Free to change:** size, place, angle, and *Writing*, which draws the same design by hand again.
 - ***Write it again*** in Studio tries new writings and shows only one that keeps every rule, and can be sewn if any can.
@@ -80,7 +81,7 @@ It measures the stitching itself. The hoodie design is one size on every hoodie,
 | Smallest gap | 0.7 mm | 1 mm | [0.5 to 1 mm](https://www.piworld.com/post/embroidery-digitizing-tips-on-creating-designs-with-letters/all) |
 | Layers of thread in one place | 2 | 2 | Our choice. More breaks needles. Not a fault in the design: whoever makes the stitch file [removes what is hidden underneath](https://docs.wilcom.com/embroiderystudio/27/en/OnlineHelp/Summary/summary_-_special/summary_-_special-23.htm) |
 | Room to seams and edges | 1 mm | 15 mm | A guess. Ask |
-| Edges lying on another stroke in the same thread | 20% | 20% | Our choice. Lettering that reads easily has 5 to 8%. The rings have 35 to 46% |
+| Edges lying on another stroke in the same thread | 20% | 20% | Our choice. Lettering that reads easily has 5 to 8%. The hoodie has 18%, the patch 35% |
 
 - **FIX** means it is not ready. Up to 2% of the lettering may break a limit, because pen strokes end in points. That 2% is our choice too.
 - **ask** means only the supplier can say. Put it in the message.
