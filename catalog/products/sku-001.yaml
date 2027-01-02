@@ -3,7 +3,7 @@ title: Hoodie
 handle: sku-001
 productType: Hoodies
 vendor: STITCH AND ASH
-status: DRAFT
+status: ACTIVE
 tags:
   - embroidered
   - made-to-order
@@ -43,24 +43,24 @@ variants:
     price: "125.00"
     option1: S
     inventoryManagement: SHOPIFY
-    inventoryPolicy: CONTINUE
+    inventoryPolicy: DENY
   - sku: sku-001-M
     price: "125.00"
     option1: M
     inventoryManagement: SHOPIFY
-    inventoryPolicy: CONTINUE
+    inventoryPolicy: DENY
   - sku: sku-001-L
     price: "125.00"
     option1: L
     inventoryManagement: SHOPIFY
-    inventoryPolicy: CONTINUE
+    inventoryPolicy: DENY
   - sku: sku-001-XL
     price: "125.00"
     option1: XL
     inventoryManagement: SHOPIFY
-    inventoryPolicy: CONTINUE
+    inventoryPolicy: DENY
   - sku: sku-001-XXL
     price: "125.00"
     option1: XXL
     inventoryManagement: SHOPIFY
-    inventoryPolicy: CONTINUE
+    inventoryPolicy: DENY

@@ -76,7 +76,14 @@ A deploy goes through while Shopify's "Opening soon" password is on, so the prev
 
 ## Not for sale yet
 
-The hoodie and the patch are **Draft** in Shopify (Olive, 2027-01-01), so the site does not show them. Set each one to Active when its sample is in your hands and has passed [quality.md](quality.md). The questions about it on the About page come back by themselves.
+All three pieces show on the site as **Sold out** (Olive, 2027-01-02). They are Active in Shopify with no stock, and nothing sells at zero.
+
+Put a piece on sale when its sample is in your hands and has passed [quality.md](quality.md):
+
+- **Keychain and patch:** enter the number you have in Shopify.
+- **Hoodie:** it is made after someone pays, so there is no stock to count. Change `inventoryPolicy` to `CONTINUE` on every size in `catalog/products/sku-001.yaml`, then plan and apply.
+
+Setting a piece to Draft hides it, and its link then says "Product not found". Going from Draft to Active, check `inventoryPolicy` first: apply changes the status before the sizes, so `CONTINUE` would put it on sale for a moment.
 
 ## Opening day
 
