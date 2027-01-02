@@ -112,6 +112,12 @@ Do these in order. Each one is a yes or no.
 
 If any of the last seven fail, put the password back and fix it.
 
+## Alerts in Discord
+
+New orders, started checkouts and refunds post to `stitch-ash-shop` in the olivepasta server, without customer details. Shopify has no cart alert for a site like this one: [cart webhooks cover its own themes only](https://shopify.dev/docs/api/admin-graphql/latest/enums/WebhookSubscriptionTopic).
+
+What is sent is in `server/utils/shop-alert.ts`. After changing which events there are, log in as above and run `pnpm webhooks:plan`, then `pnpm webhooks:apply`, with `SHOPIFY_WEBHOOK_KEY` from the secret `stitch-ash-discord` in namespace `apps`. The site holds the same key and the Discord address as Cloudflare Pages secrets.
+
 ## Close or pause the store
 
 Reasons: a safety problem, no stock, illness, a wrong price you cannot fix quickly, holiday.
