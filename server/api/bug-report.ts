@@ -1,7 +1,6 @@
 const PAPERCLIP_COMPANY_ID = "93c330a2-1eb0-4f8e-9fd1-808d7fa772c5";
 const PAPERCLIP_BASE_URL = "https://paperclip.casazza.io";
 const PAPERCLIP_FALLBACK_UI = "https://paperclip.casazza.io/STI/issues";
-const ADMIN_FEEDBACK_PREFIX = "admin-feedback:";
 
 const asString = (value: any) => (typeof value === "string" ? value.trim() : "");
 
@@ -86,36 +85,6 @@ async function createPaperclipIssue(payload: any, env: any) {
   return { ok: true, status: 201, body: result };
 }
 
-async function storeHumanAdminReport(payload: any, env: any) {
-  if (!env.STITCH_BUG_REPORTS) {
-    throw createError({
-      statusCode: 503,
-      statusMessage: "Messages cannot be saved right now.",
-    });
-  }
-  const id = `${ADMIN_FEEDBACK_PREFIX}${Date.now()}:${crypto.randomUUID()}`;
-  const report = {
-    id,
-    kind: "human-admin-feedback",
-    description: asString(payload.description),
-    name: asString(payload.contactName),
-    email: asString(payload.email),
-    route: asString(payload.route),
-    diagnostics: payload.diagnostics ?? null,
-    createdAt: new Date().toISOString(),
-  };
-
-  await env.STITCH_BUG_REPORTS.put(id, JSON.stringify(report), {
-    metadata: {
-      route: report.route,
-      email: report.email,
-      kind: report.kind,
-    },
-  });
-
-  return report;
-}
-
 export default defineEventHandler(async (event) => {
   const env = event.context.cloudflare?.env ?? process.env;
   let payload: any;
@@ -137,28 +106,26 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  if (isAdminSubmission(event, env)) {
-    const result = await createPaperclipIssue(payload, env);
-    if (!result.ok) {
-      throw createError({
-        statusCode: result.status,
-        statusMessage: "Could not create Paperclip issue; report was not sent to engineering.",
-        data: result.body,
-      });
-    }
-
-    const issue = result.body.issue ?? result.body;
-    return {
-      destination: "paperclip-software-development",
-      identifier: issue.identifier,
-      id: issue.id,
-    };
+  if (!isAdminSubmission(event, env)) {
+    throw createError({
+      statusCode: 403,
+      statusMessage: "Not allowed.",
+    });
   }
 
-  const report = await storeHumanAdminReport(payload, env);
-  setResponseStatus(event, 201);
+  const result = await createPaperclipIssue(payload, env);
+  if (!result.ok) {
+    throw createError({
+      statusCode: result.status,
+      statusMessage: "Could not create Paperclip issue; report was not sent to engineering.",
+      data: result.body,
+    });
+  }
+
+  const issue = result.body.issue ?? result.body;
   return {
-    destination: "human-admin-queue",
-    id: report.id,
+    destination: "paperclip-software-development",
+    identifier: issue.identifier,
+    id: issue.id,
   };
 });

@@ -64,6 +64,8 @@ export default defineNuxtConfig({
     routeRules: {
         // Everything for sale is on the landing. These are the addresses people and Shopify's own links use.
         ...Object.fromEntries(['/shop', '/products', '/collections', '/collections/all'].map(path => [path, { redirect: '/' }])),
+        // Shopify's own contact page. It emails each message to the shop.
+        '/contact': { redirect: 'https://www.stitch-ash.com/pages/contact' },
 
         // TEMPORARY: prerender disabled — pre-existing 500 on Cloudflare Pages worker
         // /': { prerender: true },

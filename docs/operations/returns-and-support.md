@@ -78,7 +78,7 @@ Shopify [covers fraud disputes on Shop Pay orders](https://help.shopify.com/en/m
 
 ## The inbox
 
-One address, for example `hello@stitch-ash.com`. It does not exist yet. The contact form saves messages in Cloudflare, and someone has to look. Until email works, check it daily.
+One address, for example `hello@stitch-ash.com`. It does not exist yet. The contact page is Shopify's, and emails each message to the sender address in Shopify admin, Settings, Notifications. Shopify marks suspected spam `[SPAM]` but still sends it.
 
 Once a day, 10 minutes: answer, label anything waiting, note anything asked twice. Asked three times means the page should say it.
 
