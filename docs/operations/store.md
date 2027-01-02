@@ -91,9 +91,8 @@ Do these in order. Each one is a yes or no.
 
 **Store**
 
-- [ ] Shipping, terms and contact pages are published in Shopify. Refund and privacy are (2027-01-01)
+- [ ] Shipping and terms pages are published in Shopify. Refund, privacy and contact are (2027-01-01)
 - [ ] An email address on the domain sends and receives
-- [ ] A test message from the contact page arrives somewhere you read. On 2026-12-25 the live form could not save messages, because Cloudflare had no storage attached (`STITCH_BUG_REPORTS`)
 - [ ] Shopify Payments is on, with a bank account
 - [ ] Sales tax settings match your registrations
 - [ ] Stock numbers are real, or the item says it is made to order with a true lead time
@@ -109,8 +108,9 @@ Do these in order. Each one is a yes or no.
 - [ ] Total, tax and shipping are what you expect
 - [ ] Buy a label, refund the order, see the refund arrive
 - [ ] `www.stitch-ash.com` shows the shop, not a password page
+- [ ] A test message from the contact page reaches your inbox
 
-If any of the last six fail, put the password back and fix it.
+If any of the last seven fail, put the password back and fix it.
 
 ## Close or pause the store
 
