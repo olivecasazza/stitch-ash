@@ -135,8 +135,8 @@ One thing that cost more than expected:
 - **50 keychains are about $200**, only $40 more than 20, and earn far more each. Take 50 if the photo of the first one is good and the budget holds.
 - **The first 20 are the sample.** Ask for a photo of a sewn one before they make the rest. Do not sell any that you would not want.
 - **At $20, selling 13 pays back the first $185.** Selling all 20 leaves about $120, before Shopify.
-- **The hoodie sample is not optional** if the hoodie is for sale. Until it is in your hands, set the hoodie to Draft before the store opens.
-- **The patch waits.** Its first run is the riskiest and the cheapest price needs 100. Pay for it out of keychain sales, starting with 10 from a maker in [vendors.md](vendors.md#the-shortlist). Set it to Draft until then.
+- **The hoodie sample is not optional** if the hoodie is for sale. Until it is in your hands, leave the hoodie sold out: [store.md](store.md#not-for-sale-yet).
+- **The patch waits.** Its first run is the riskiest and the cheapest price needs 100. Pay for it out of keychain sales, starting with 10 from a maker in [vendors.md](vendors.md#the-shortlist). Leave it sold out until then.
 
 Not in the $200 to $400:
 
