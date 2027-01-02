@@ -1,5 +1,3 @@
-import { H3Event } from 'h3';
-
 const STOREFRONT_API_VERSION = "2026-04";
 
 const asString = (value: any) => (typeof value === "string" ? value.trim() : "");
@@ -32,43 +30,6 @@ function isInputShapedGraphQLError(errors: any[]): boolean {
     const text = `${e?.message ?? ""} ${e?.path ?? ""} ${e?.extensions?.code ?? ""}`;
     return /merchandiseId|ProductVariant|lines\b|CartLineInput|Variable/i.test(text);
   });
-}
-
-async function handleWaitlist(payload: any, event: H3Event, env: any, isJsonRequest: boolean) {
-  const email = asString(payload.email);
-  if (!email || !email.includes("@")) {
-    if (isJsonRequest) {
-      throw createError({
-        statusCode: 400,
-        statusMessage: "A valid email address is required.",
-      });
-    }
-    return sendRedirect(event, "/?waitlist=error", 303);
-  }
-
-  const id = `waitlist:${Date.now()}:${crypto.randomUUID()}`;
-  const entry = {
-    id,
-    kind: "waitlist",
-    email,
-    sku: asString(payload.sku) || null,
-    createdAt: new Date().toISOString(),
-  };
-
-  // On Cloudflare Pages, STITCH_BUG_REPORTS KV namespace is reused
-  if (env.STITCH_BUG_REPORTS) {
-    await env.STITCH_BUG_REPORTS.put(id, JSON.stringify(entry), {
-      metadata: { kind: "waitlist", email },
-    });
-  }
-
-  if (isJsonRequest) {
-    return { ok: true, id };
-  }
-
-  // Redirect back
-  const redirectBase = payload.sku ? `/product/${asString(payload.sku)}` : "/";
-  return sendRedirect(event, `${redirectBase}?waitlist=ok`, 303);
 }
 
 const CART_CREATE_MUTATION = `
@@ -210,8 +171,6 @@ async function handleCart(items: any[], env: any) {
 
 export default defineEventHandler(async (event) => {
   const env = event.context.cloudflare?.env ?? process.env;
-  const contentType = getHeader(event, "content-type") || "";
-  const isJsonRequest = contentType.includes("application/json");
 
   let payload: any;
   try {
@@ -230,25 +189,12 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const intent = asString(payload.intent);
-
-  // Explicit waitlist intent
-  if (intent === "waitlist") {
-    return handleWaitlist(payload, event, env, isJsonRequest);
-  }
-
-  // Cart intent
   if (Array.isArray(payload.items)) {
     return handleCart(payload.items, env);
   }
 
-  // Implicit waitlist
-  if (asString(payload.email)) {
-    return handleWaitlist(payload, event, env, isJsonRequest);
-  }
-
   throw createError({
     statusCode: 400,
-    statusMessage: 'Provide either { items: [{variantId, quantity}] } for checkout or { intent: "waitlist", email } for waitlist.',
+    statusMessage: "Provide { items: [{variantId, quantity}] }.",
   });
 });
