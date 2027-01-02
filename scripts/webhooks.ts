@@ -3,7 +3,8 @@
 import { ALERTS } from "../server/utils/shop-alert.ts";
 import { buildAdminClient, shopifyAdminFetch } from "../src/catalog/shopify-admin.ts";
 
-const SITE = "https://preview.stitch-ash.com/api/shopify-webhook";
+// the same site by its Cloudflare name: Shopify refuses to post to the shop's own domains
+const SITE = "https://stitch-ash-web.pages.dev/api/shopify-webhook";
 
 const command = process.argv[2];
 const key = process.env.SHOPIFY_WEBHOOK_KEY;
