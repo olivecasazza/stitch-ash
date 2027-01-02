@@ -52,7 +52,7 @@ const cartLabel = computed(() => `Cart, ${quantity.value ?? 0} items`)
     display: flex;
     align-items: center;
     gap: var(--space-md);
-    min-height: 72px;
+    min-height: var(--header-height);
 }
 
 .site-header__name {
@@ -63,7 +63,7 @@ const cartLabel = computed(() => `Cart, ${quantity.value ?? 0} items`)
 }
 
 .site-header__name > * {
-    width: clamp(4.25rem, 27vw - 1.25rem, 8.5rem);
+    width: clamp(4.25rem, 27vw - 1.25rem, var(--header-name));
 }
 
 .site-header__nav {

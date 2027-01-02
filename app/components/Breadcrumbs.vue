@@ -6,11 +6,13 @@ defineProps<{
 }>()
 
 const localePath = useLocalePath()
+const route = useRoute()
 </script>
 
 <template>
     <nav
         class="crumbs"
+        :class="{ 'crumbs--first': route.meta.landing }"
         aria-label="Breadcrumb"
     >
         <ol>
@@ -62,11 +64,43 @@ const localePath = useLocalePath()
 
 /* the target is wider than the word: line the word up with the page */
 .crumbs li:first-child a {
-    margin-left: calc(4ch - 44px);
+    margin-left: min(0px, 4ch - 44px);
 }
 
 .crumbs a:hover {
     color: var(--grey-200);
     text-decoration: underline dashed;
+}
+
+/* In the header's row, after the written name. A phone has no room there, so they stay above the title. */
+@media (min-width: 721px) {
+    nav.crumbs {
+        --after: calc(var(--header-name) + var(--space-xl));
+
+        position: absolute;
+        inset-block-start: calc(-1 * var(--header-height));
+        inset-inline-start: calc(max(0px, (100% - var(--content-wide)) / 2) + var(--gutter) + var(--after));
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        width: max-content;
+        max-width: 40%;
+        height: var(--header-height);
+    }
+
+    /* an open piece has the written name on the page, not in the header */
+    nav.crumbs--first {
+        --after: 0px;
+    }
+
+    .crumbs ol {
+        flex-wrap: nowrap;
+        min-width: 0;
+        white-space: nowrap;
+    }
+
+    .crumbs li[aria-current] {
+        overflow: hidden;
+    }
 }
 </style>

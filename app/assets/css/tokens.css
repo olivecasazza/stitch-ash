@@ -65,6 +65,8 @@
   --content-max:  68.75rem; /* spacing.content-max — standard page content container */
   --content-wide: 100rem;   /* spacing.content-wide — header and every page */
   --measure:      65ch;     /* spacing.measure — long-form reading column */
+  --header-height: 72px;    /* the header's row, which the breadcrumbs share */
+  --header-name:  8.5rem;   /* the written name in it, at most */
   --gutter:       clamp(1.25rem, 4.5vw, 4.5rem);
                    /* "Page gutter" (Layout) — fluid; a clamp() in spacing: is silently dropped. */
 

@@ -545,9 +545,10 @@ away. The words are in `app/data/faq.ts`. This is the only page that says "you" 
 - One row on every page: the written name on the left, linking home; Shop, About,
   Contact and Cart on the right in `label`. The landing omits Shop. The landing and an open
   piece omit the name, since it is on the page. Not sticky. No footer.
-- **Breadcrumbs** (`Breadcrumbs`) sit above the title on every page but the landing:
-  "Home / Keychain", in `grey-400`, underlined when pointed at. With a piece open,
-  the large written name links home too.
+- **Breadcrumbs** (`Breadcrumbs`) sit in that same row, on the left after the written name,
+  on every page but the landing: "Home / Keychain", in `grey-400`, underlined when pointed
+  at. Up to 720px the row has no room, so they sit above the title. With a piece open, the
+  large written name links home too.
 - The cart shows its count as a number. Every target is at least 44px, and the
   row fits a 320px viewport.
 - The current page is marked by a dashed underline, never a pill.
